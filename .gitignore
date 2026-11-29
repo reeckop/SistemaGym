@@ -3,3 +3,5 @@
 /gym-negocio/target/
 /gym-presentacion/target/
 /gym-persistencia/nbproject/
+
+/twilio.properties

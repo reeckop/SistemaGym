@@ -16,15 +16,11 @@ import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.IRegistroIngresoServicios;
 import gym.servicios.interfaces.IProductoServicios;
 import gym.servicios.interfaces.IVentaServicios;
-import gym.servicios.servicios.ProductoServicios;
-import gym.servicios.servicios.VentaServicios;
-import gym.persistencia.unitofwork.UnitOfWorkFactory;
 import gym.ventas.pantalla_ventas_principal;
 import gym.cursos.pantalla_cursos_principal;
 import gym.servicios.interfaces.ICursoServicios;
 import gym.servicios.interfaces.IInscripcionServicios;
-import gym.servicios.servicios.CursoServicios;
-import gym.servicios.servicios.InscripcionServicios;
+import gym.servicios.servicios.NotificacionSmsServicios;
 
 /**
  * Muestra las opciones principales del sistema del gimnasio.
@@ -81,6 +77,7 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_cursos = new javax.swing.JButton();
         btn_ventas = new javax.swing.JButton();
         btn_reportes = new javax.swing.JButton();
+        btn_notificaciones = new javax.swing.JButton();
         btn_control_acceso = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -153,6 +150,16 @@ public class pantalla_principal extends javax.swing.JFrame {
             }
         });
 
+        btn_notificaciones.setBackground(new java.awt.Color(220, 0, 0));
+        btn_notificaciones.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btn_notificaciones.setForeground(new java.awt.Color(255, 255, 255));
+        btn_notificaciones.setText("Notificaciones");
+        btn_notificaciones.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_notificacionesActionPerformed(evt);
+            }
+        });
+
         btn_control_acceso.setBackground(new java.awt.Color(0, 204, 255));
         btn_control_acceso.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btn_control_acceso.setForeground(new java.awt.Color(255, 255, 255));
@@ -173,7 +180,8 @@ public class pantalla_principal extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(25, 25, 25)
                         .addComponent(jLabel2)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btn_notificaciones))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(17, 17, 17)
                         .addComponent(btn_registro_cliente)
@@ -209,7 +217,9 @@ public class pantalla_principal extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(btn_notificaciones))
                 .addGap(58, 58, 58)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_registro_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -267,12 +277,17 @@ public class pantalla_principal extends javax.swing.JFrame {
         ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
     }//GEN-LAST:event_btn_control_accesoActionPerformed
 
+    private void btn_notificacionesActionPerformed(java.awt.event.ActionEvent evt) {
+
+    }
+
   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_control_acceso;
     private javax.swing.JButton btn_cursos;
     private javax.swing.JButton btn_membresias;
+    private javax.swing.JButton btn_notificaciones;
     private javax.swing.JButton btn_registro_cliente;
     private javax.swing.JButton btn_reportes;
     private javax.swing.JButton btn_ventas;

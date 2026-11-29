@@ -358,7 +358,10 @@ public class pantalla_cursos_agregar extends JFrame {
             Path origen = Path.of(rutaImagen);
             String nombreArchivo = origen.getFileName().toString();
             int puntoExtension = nombreArchivo.lastIndexOf('.');
-            String extension = puntoExtension >= 0 ? nombreArchivo.substring(puntoExtension).toLowerCase(Locale.ROOT) : ".png";
+            String extension = ".png";
+            if (puntoExtension >= 0) {
+                extension = nombreArchivo.substring(puntoExtension).toLowerCase(Locale.ROOT);
+            }
             String nuevoNombre = "curso-" + new ObjectId().toHexString() + extension;
             Path destino = Path.of("gym-presentacion", "src", "main", "resources", "gym", "cursos", nuevoNombre);
 

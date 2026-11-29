@@ -92,7 +92,14 @@ public class InscripcionServicios implements IInscripcionServicios {
         boolean horarioExiste = false;
         if (cursos != null) for (gym.persistencia.entidades.Curso curso : cursos) {
             if (curso == null || curso.getHorarios() == null) continue;
-            boolean horarioPertenece = curso.getHorarios().stream().anyMatch(h -> h != null && nueva.getHorario().getIdHorario().equals(h.getIdHorario()));
+            boolean horarioPertenece = false;
+            for (gym.persistencia.entidades.Horario horario : curso.getHorarios()) {
+                if (horario != null
+                        && nueva.getHorario().getIdHorario().equals(horario.getIdHorario())) {
+                    horarioPertenece = true;
+                    break;
+                }
+            }
             if (horarioPertenece) {
                 horarioExiste = true;
                 if (inscritosHorario >= curso.getCupo()) throw new NegocioException("El curso ya no tiene cupo en ese horario.");

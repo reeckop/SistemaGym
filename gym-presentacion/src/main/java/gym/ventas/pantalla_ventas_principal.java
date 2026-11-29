@@ -9,6 +9,9 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.io.File;
+import java.net.URL;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -21,7 +24,7 @@ import javax.swing.JPanel;
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_ventas_principal extends JFrame {
+public class pantalla_ventas_principal extends javax.swing.JFrame {
     static final Color FONDO = new Color(17, 17, 17);
     static final Color ROJO = new Color(225, 0, 0);
     static final Color TEXTO = Color.WHITE;
@@ -33,8 +36,7 @@ public class pantalla_ventas_principal extends JFrame {
     private final CarritoVentas carrito = new CarritoVentas();
     private JButton carritoBoton;
 
-    public pantalla_ventas_principal(JFrame pantallaAnterior, IProductoServicios productoServicios,
-            IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
+    public pantalla_ventas_principal(JFrame pantallaAnterior, IProductoServicios productoServicios, IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
         this.pantallaAnterior = pantallaAnterior;
         this.productoServicios = productoServicios;
         this.ventaServicios = ventaServicios;
@@ -94,9 +96,7 @@ public class pantalla_ventas_principal extends JFrame {
         JLabel encabezado = new JLabel(categoria, JLabel.CENTER);
         encabezado.setForeground(TEXTO);
         encabezado.setFont(new Font("Arial", Font.BOLD, 22));
-        JPanel imagen = ImagenesVentas.crearPanel(
-                "/gym/ventas/productos/" + archivoImagen, FONDO);
-        imagen.setPreferredSize(new Dimension(300, 320));
+        JLabel imagen = crearImagenCategoria(archivoImagen);
         tarjeta.add(encabezado, BorderLayout.NORTH);
         tarjeta.add(imagen, BorderLayout.CENTER);
         JButton seleccionar = boton("SELECCIONAR");
@@ -111,6 +111,46 @@ public class pantalla_ventas_principal extends JFrame {
         });
         tarjeta.add(seleccionar, BorderLayout.SOUTH);
         return tarjeta;
+    }
+
+    private JLabel crearImagenCategoria(String archivoImagen) {
+        String ruta = "/gym/ventas/productos/" + archivoImagen;
+        ImageIcon icono = cargarImagen(ruta, 300, 320);
+        JLabel imagen = new JLabel(icono, JLabel.CENTER);
+        imagen.setOpaque(true);
+        imagen.setBackground(FONDO);
+        imagen.setPreferredSize(new Dimension(300, 320));
+        return imagen;
+    }
+
+    private ImageIcon cargarImagen(String ruta, int ancho, int alto) {
+        URL recurso = getClass().getResource(ruta);
+        ImageIcon icono = null;
+        if (recurso != null) {
+            icono = new ImageIcon(recurso);
+        } else {
+            File archivo = new File(ruta);
+            if (archivo.isFile()) {
+                icono = new ImageIcon(archivo.getAbsolutePath());
+            }
+        }
+
+        if (icono == null || icono.getIconWidth() <= 0 || icono.getIconHeight() <= 0) {
+            URL predeterminada = getClass().getResource("/gym/ventas/productos/accesorios.jpg");
+            if (predeterminada == null) {
+                return null;
+            }
+            icono = new ImageIcon(predeterminada);
+        }
+
+        double escala = Math.min(
+                (double) ancho / icono.getIconWidth(),
+                (double) alto / icono.getIconHeight());
+        int anchoAjustado = Math.max(1, (int) (icono.getIconWidth() * escala));
+        int altoAjustado = Math.max(1, (int) (icono.getIconHeight() * escala));
+        Image imagen = icono.getImage().getScaledInstance(
+                anchoAjustado, altoAjustado, Image.SCALE_SMOOTH);
+        return new ImageIcon(imagen);
     }
 
     void abrirCarrito() {

@@ -18,7 +18,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FlowLayout;
-import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.net.URL;
@@ -235,41 +234,47 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
     }
 
     private JPanel crearPanelImagen(String ruta) {
-        URL recurso = ruta == null ? null : getClass().getResource(ruta);
+        URL recurso = null;
+        if (ruta != null) {
+            recurso = getClass().getResource(ruta);
+        }
         if (recurso == null) {
             recurso = getClass().getResource("/gym/ventas/productos/accesorios.jpg");
         }
 
-        final Image imagen = new ImageIcon(recurso).getImage();
-        JPanel panel = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics grafico) {
-                super.paintComponent(grafico);
-                int anchoImagen = imagen.getWidth(this);
-                int altoImagen = imagen.getHeight(this);
-                if (anchoImagen <= 0 || altoImagen <= 0) {
-                    return;
-                }
-
-                double escala = Math.max(
-                        (double) getWidth() / anchoImagen,
-                        (double) getHeight() / altoImagen);
-                int ancho = (int) Math.round(anchoImagen * escala);
-                int alto = (int) Math.round(altoImagen * escala);
-                int x = (getWidth() - ancho) / 2;
-                int y = (getHeight() - alto) / 2;
-                grafico.drawImage(imagen, x, y, ancho, alto, this);
-            }
-        };
+        JPanel panel = new JPanel(new BorderLayout());
+        JLabel imagen = new JLabel();
+        imagen.setHorizontalAlignment(JLabel.CENTER);
+        if (recurso != null) {
+            ImageIcon icono = ajustarImagen(new ImageIcon(recurso), 480, 210);
+            imagen.setIcon(icono);
+        } else {
+            imagen.setText("Sin imagen");
+            imagen.setForeground(Color.WHITE);
+        }
+        panel.add(imagen, java.awt.BorderLayout.CENTER);
         panel.setBackground(new Color(24, 24, 24));
         panel.setPreferredSize(new Dimension(480, 210));
         return panel;
     }
 
+    private ImageIcon ajustarImagen(ImageIcon iconoOriginal, int anchoMaximo, int altoMaximo) {
+        int anchoOriginal = iconoOriginal.getIconWidth();
+        int altoOriginal = iconoOriginal.getIconHeight();
+        double proporcion = Math.min(
+                (double) anchoMaximo / anchoOriginal,
+                (double) altoMaximo / altoOriginal);
+        int ancho = (int) (anchoOriginal * proporcion);
+        int alto = (int) (altoOriginal * proporcion);
+        Image imagen = iconoOriginal.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
+        return new ImageIcon(imagen);
+    }
+
     private String imagenCurso(CursoDTO curso) {
-        String nombre = curso.getNombre() == null
-                ? ""
-                : curso.getNombre().toLowerCase(java.util.Locale.ROOT);
+        String nombre = "";
+        if (curso.getNombre() != null) {
+            nombre = curso.getNombre().toLowerCase(java.util.Locale.ROOT);
+        }
 
         if (nombre.contains("spinning")) {
             return "/gym/cursos/spinning.png";

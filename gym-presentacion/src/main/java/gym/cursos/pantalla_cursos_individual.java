@@ -70,7 +70,11 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
         setSize(760, 500);
         setLocationRelativeTo(anterior);
         nombre_curso.setText(curso.getNombre().toUpperCase());
-        horarios = horarioElegido == null ? java.util.List.of() : java.util.List.of(horarioElegido);
+        if (horarioElegido == null) {
+            horarios = java.util.List.of();
+        } else {
+            horarios = java.util.List.of(horarioElegido);
+        }
         configurarHorario(0, campo_txt_fecha_hora1, btn_seleccionar1);
         configurarHorario(1, campo_txt_fecha_hora2, btn_seleccionar2);
         campo_txt_fecha_hora2.setVisible(false);

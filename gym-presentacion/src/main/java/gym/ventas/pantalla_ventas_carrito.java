@@ -28,7 +28,7 @@ import javax.swing.JTextArea;
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_ventas_carrito extends JFrame {
+public class pantalla_ventas_carrito extends javax.swing.JFrame {
     private final pantalla_ventas_principal pantallaPrincipal;
     private final CarritoVentas carrito;
     private final IVentaServicios ventaServicios;
@@ -38,9 +38,7 @@ public class pantalla_ventas_carrito extends JFrame {
     private final JLabel descuento = new JLabel("$0.00");
     private final JLabel total = new JLabel();
 
-    public pantalla_ventas_carrito(pantalla_ventas_principal pantallaPrincipal,
-            CarritoVentas carrito, IVentaServicios ventaServicios,
-            IClienteServicios clienteServicios) {
+    public pantalla_ventas_carrito(pantalla_ventas_principal pantallaPrincipal, CarritoVentas carrito, IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
         this.pantallaPrincipal = pantallaPrincipal;
         this.carrito = carrito;
         this.ventaServicios = ventaServicios;
@@ -155,7 +153,10 @@ public class pantalla_ventas_carrito extends JFrame {
 
     private void abrirPago() {
         ClienteDTO clienteSeleccionado = (ClienteDTO) clientes.getSelectedItem();
-        String idCliente = clienteSeleccionado == null ? null : clienteSeleccionado.getIdCliente();
+        String idCliente = null;
+        if (clienteSeleccionado != null) {
+            idCliente = clienteSeleccionado.getIdCliente();
+        }
         pantalla_metodos_pago pantalla = new pantalla_metodos_pago(
                 this, pantallaPrincipal, ventaServicios, carrito, idCliente);
         ControlNavegacion.obtenerInstancia().abrir(this, pantalla);

@@ -6,6 +6,9 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Image;
+import java.io.File;
+import java.net.URL;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.ImageIcon;
@@ -18,11 +21,10 @@ import javax.swing.JPanel;
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_venta_accesorio_agregado extends JFrame {
+public class pantalla_venta_accesorio_agregado extends javax.swing.JFrame {
     private final pantalla_ventas_accesorios pantallaProductos;
 
-    public pantalla_venta_accesorio_agregado(pantalla_ventas_accesorios pantallaProductos,
-            ProductoDTO producto, int cantidad) {
+    public pantalla_venta_accesorio_agregado(pantalla_ventas_accesorios pantallaProductos, ProductoDTO producto, int cantidad) {
         this.pantallaProductos = pantallaProductos;
         setTitle("Producto agregado");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -40,11 +42,10 @@ public class pantalla_venta_accesorio_agregado extends JFrame {
 
         JPanel resumen = new JPanel(new BorderLayout(10, 8));
         resumen.setBackground(pantalla_ventas_principal.FONDO);
-        JLabel imagen = new JLabel(ImagenesVentas.obtener(producto, 100, 90));
+        JLabel imagen = new JLabel(cargarIconoProducto(producto, 100, 90));
         imagen.setOpaque(true);
         imagen.setBackground(Color.WHITE);
-        JLabel texto = new JLabel("<html>" + producto.getNombre() + "<br>Cantidad: " + cantidad +
-                "<br>Subtotal: $" + String.format(java.util.Locale.US, "%.2f", producto.getPrecio() * cantidad) + "</html>");
+        JLabel texto = new JLabel("<html>" + producto.getNombre() + "<br>Cantidad: " + cantidad + "<br>Subtotal: $" + String.format(java.util.Locale.US, "%.2f", producto.getPrecio() * cantidad) + "</html>");
         texto.setForeground(Color.WHITE);
         resumen.add(imagen, BorderLayout.WEST);
         resumen.add(texto, BorderLayout.CENTER);
@@ -72,5 +73,88 @@ public class pantalla_venta_accesorio_agregado extends JFrame {
         botones.add(carritoBoton);
         botones.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));
         add(botones, BorderLayout.SOUTH);
+    }
+
+    private ImageIcon cargarIconoProducto(ProductoDTO producto, int ancho, int alto) {
+        String ruta = rutaImagenProducto(producto);
+        ImageIcon icono = cargarIcono(ruta, ancho, alto);
+        if (icono != null) {
+            return icono;
+        }
+
+        String rutaCategoria = "/gym/ventas/productos/" + imagenCategoria(producto.getCategoria());
+        return cargarIcono(rutaCategoria, ancho, alto);
+    }
+
+    private String rutaImagenProducto(ProductoDTO producto) {
+        String nombre = "";
+        if (producto.getNombre() != null) {
+            nombre = producto.getNombre().toLowerCase(java.util.Locale.ROOT);
+        }
+
+        if (nombre.contains("mancuerna") || nombre.contains("dumbbell")) {
+            return "mancuernas.png";
+        }
+        if (nombre.contains("cuerda") || nombre.contains("jump rope")) {
+            return "cuerda.png";
+        }
+        if (nombre.contains("creatina")) {
+            return "creatina.png";
+        }
+        if (nombre.contains("whey") || nombre.contains("proteína") || nombre.contains("proteina")) {
+            return "whey.png";
+        }
+        if (nombre.contains("playera") || nombre.contains("camiseta") || nombre.contains("shirt")) {
+            return "playera.png";
+        }
+        if (nombre.contains("guante")) {
+            return "guantes.png";
+        }
+        return producto.getImagen();
+    }
+
+    private String imagenCategoria(String categoria) {
+        String valor = "";
+        if (categoria != null) {
+            valor = categoria.toLowerCase(java.util.Locale.ROOT);
+        }
+        if (valor.contains("suplement") || valor.contains("prote")) {
+            return "suplementos.jpg";
+        }
+        if (valor.contains("ropa") || valor.contains("shirt") || valor.contains("playera")) {
+            return "ropa.jpg";
+        }
+        return "accesorios.jpg";
+    }
+
+    private ImageIcon cargarIcono(String ruta, int ancho, int alto) {
+        if (ruta == null || ruta.isBlank()) {
+            return null;
+        }
+
+        String rutaRecurso = ruta;
+        if (!ruta.startsWith("/")) {
+            rutaRecurso = "/gym/ventas/productos/" + ruta;
+        }
+        URL recurso = getClass().getResource(rutaRecurso);
+        ImageIcon icono = null;
+        if (recurso != null) {
+            icono = new ImageIcon(recurso);
+        } else {
+            File archivo = new File(ruta);
+            if (archivo.isFile()) {
+                icono = new ImageIcon(archivo.getAbsolutePath());
+            }
+        }
+
+        if (icono == null || icono.getIconWidth() <= 0 || icono.getIconHeight() <= 0) {
+            return null;
+        }
+
+        double escala = Math.min((double) ancho / icono.getIconWidth(), (double) alto / icono.getIconHeight());
+        int anchoAjustado = Math.max(1, (int) (icono.getIconWidth() * escala));
+        int altoAjustado = Math.max(1, (int) (icono.getIconHeight() * escala));
+        Image imagen = icono.getImage().getScaledInstance(anchoAjustado, altoAjustado, Image.SCALE_SMOOTH);
+        return new ImageIcon(imagen);
     }
 }

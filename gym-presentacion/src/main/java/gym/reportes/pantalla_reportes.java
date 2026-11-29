@@ -27,8 +27,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.TreeSet;
 import java.util.concurrent.ExecutionException;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -99,9 +102,19 @@ public class pantalla_reportes extends JFrame {
         pack();
         setMinimumSize(new Dimension(770, 710));
         getRootPane().setDefaultButton(generar);
-        generar.addActionListener(evento -> generarReporte());
+        generar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evento) {
+                generarReporte();
+            }
+        });
         exportar.setEnabled(false);
-        exportar.addActionListener(evento -> exportarReporte());
+        exportar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evento) {
+                exportarReporte();
+            }
+        });
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowOpened(WindowEvent evento) {
@@ -248,29 +261,42 @@ public class pantalla_reportes extends JFrame {
         new SwingWorker<List<FilaReporte>, Void>() {
             @Override
             protected List<FilaReporte> doInBackground() throws Exception {
-                return ventaServicios.consultarVentas().stream()
-                        .filter(venta -> venta.getPago() == null || venta.getPago().getEstado() == null
-                                || venta.getPago().getEstado() == EstadoPago.COMPLETADO)
-                        .map(FilaReporte::deVenta)
-                        .sorted(Comparator.comparing(FilaReporte::fecha,
-                                Comparator.nullsLast(Comparator.reverseOrder())))
-                        .toList();
+                List<FilaReporte> filas = new ArrayList<>();
+                List<gym.servicios.dto.VentaDTO> ventas = ventaServicios.consultarVentas();
+                for (gym.servicios.dto.VentaDTO venta : ventas) {
+                    if (venta.getPago() == null || venta.getPago().getEstado() == null
+                            || venta.getPago().getEstado() == EstadoPago.COMPLETADO) {
+                        filas.add(FilaReporte.deVenta(venta));
+                    }
+                }
+
+                Collections.sort(filas, new Comparator<FilaReporte>() {
+                    @Override
+                    public int compare(FilaReporte primera, FilaReporte segunda) {
+                        if (primera.fecha() == null && segunda.fecha() == null) {
+                            return 0;
+                        }
+                        if (primera.fecha() == null) {
+                            return 1;
+                        }
+                        if (segunda.fecha() == null) {
+                            return -1;
+                        }
+                        return segunda.fecha().compareTo(primera.fecha());
+                    }
+                });
+                return filas;
             }
 
             @Override
             protected void done() {
                 try {
                     List<FilaReporte> ventas = get();
-                    actualizarOpciones(tipo, "Todos", ventas.stream().map(FilaReporte::tipo).toList());
-                    actualizarOpciones(metodo, "Todos", ventas.stream().map(FilaReporte::metodo).toList());
-                    actualizarOpciones(membresia, "Todas", ventas.stream().map(FilaReporte::membresia).toList());
-                    mostrar(ventas.stream()
-                            .filter(fila -> id.isEmpty() || id.equalsIgnoreCase("Todos") || id.equalsIgnoreCase(fila.usuario()))
-                            .filter(fila -> tipoElegido == null || tipoElegido.equals(fila.tipo()))
-                            .filter(fila -> metodoElegido == null || metodoElegido.equalsIgnoreCase(fila.metodo()))
-                            .filter(fila -> membresiaElegida == null || membresiaElegida.equalsIgnoreCase(fila.membresia()))
-                            .filter(fila -> fila.enPeriodo(desde, hasta))
-                            .toList());
+                    actualizarOpciones(tipo, "Todos", obtenerTipos(ventas));
+                    actualizarOpciones(metodo, "Todos", obtenerMetodos(ventas));
+                    actualizarOpciones(membresia, "Todas", obtenerMembresias(ventas));
+                    mostrar(filtrarVentas(ventas, id, tipoElegido, metodoElegido,
+                            membresiaElegida, desde, hasta));
                     estado.setText(resultados.isEmpty() ? "No hay ventas para los filtros seleccionados." : "");
                 } catch (ExecutionException ex) {
                     estado.setText("No se pudieron consultar las ventas. Intenta generar el reporte de nuevo.");
@@ -301,8 +327,59 @@ public class pantalla_reportes extends JFrame {
         totalTienda.setText(importe(total("Tienda")) + " MXN");
     }
 
+    private List<String> obtenerTipos(List<FilaReporte> ventas) {
+        List<String> tipos = new ArrayList<>();
+        for (FilaReporte fila : ventas) {
+            tipos.add(fila.tipo());
+        }
+        return tipos;
+    }
+
+    private List<String> obtenerMetodos(List<FilaReporte> ventas) {
+        List<String> metodos = new ArrayList<>();
+        for (FilaReporte fila : ventas) {
+            metodos.add(fila.metodo());
+        }
+        return metodos;
+    }
+
+    private List<String> obtenerMembresias(List<FilaReporte> ventas) {
+        List<String> membresias = new ArrayList<>();
+        for (FilaReporte fila : ventas) {
+            membresias.add(fila.membresia());
+        }
+        return membresias;
+    }
+
+    private List<FilaReporte> filtrarVentas(List<FilaReporte> ventas, String id,
+            String tipoElegido, String metodoElegido, String membresiaElegida,
+            LocalDate desde, LocalDate hasta) {
+        List<FilaReporte> filtradas = new ArrayList<>();
+        for (FilaReporte fila : ventas) {
+            boolean coincideUsuario = id.isEmpty() || id.equalsIgnoreCase("Todos")
+                    || id.equalsIgnoreCase(fila.usuario());
+            boolean coincideTipo = tipoElegido == null || tipoElegido.equals(fila.tipo());
+            boolean coincideMetodo = metodoElegido == null
+                    || metodoElegido.equalsIgnoreCase(fila.metodo());
+            boolean coincideMembresia = membresiaElegida == null
+                    || membresiaElegida.equalsIgnoreCase(fila.membresia());
+
+            if (coincideUsuario && coincideTipo && coincideMetodo && coincideMembresia
+                    && fila.enPeriodo(desde, hasta)) {
+                filtradas.add(fila);
+            }
+        }
+        return filtradas;
+    }
+
     private double total(String tipoVenta) {
-        return resultados.stream().filter(fila -> tipoVenta.equals(fila.tipo())).mapToDouble(FilaReporte::total).sum();
+        double suma = 0;
+        for (FilaReporte fila : resultados) {
+            if (tipoVenta.equals(fila.tipo())) {
+                suma += fila.total();
+            }
+        }
+        return suma;
     }
 
     private void exportarReporte() {
@@ -428,11 +505,20 @@ public class pantalla_reportes extends JFrame {
             }
         });
         ListCellRenderer<? super String> original = selector.getRenderer();
-        selector.setRenderer((JList<? extends String> lista, String valor, int indice, boolean elegido, boolean foco) -> {
-            Component item = original.getListCellRendererComponent(lista, valor, indice, elegido, foco);
-            item.setBackground(elegido && indice >= 0 ? new Color(0x572726) : CAMPO);
-            item.setForeground(TEXTO);
-            return item;
+        selector.setRenderer(new ListCellRenderer<String>() {
+            @Override
+            public Component getListCellRendererComponent(JList<? extends String> lista,
+                    String valor, int indice, boolean elegido, boolean foco) {
+                Component item = original.getListCellRendererComponent(
+                        lista, valor, indice, elegido, foco);
+                if (elegido && indice >= 0) {
+                    item.setBackground(new Color(0x572726));
+                } else {
+                    item.setBackground(CAMPO);
+                }
+                item.setForeground(TEXTO);
+                return item;
+            }
         });
         estiloCampo(selector);
         return selector;
@@ -471,12 +557,18 @@ public class pantalla_reportes extends JFrame {
         selector.removeAllItems();
         selector.addItem(todos);
         // Conserva el filtro elegido aunque ya no aparezca en las ventas nuevas.
-        var valores = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-        opciones.stream().filter(opcion -> !opcion.isBlank()).forEach(valores::add);
+        TreeSet<String> valores = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        for (String opcion : opciones) {
+            if (opcion != null && !opcion.isBlank()) {
+                valores.add(opcion);
+            }
+        }
         if (anterior != null) {
             valores.add(anterior);
         }
-        valores.forEach(selector::addItem);
+        for (String valor : valores) {
+            selector.addItem(valor);
+        }
         if (anterior != null) {
             for (int i = 1; i < selector.getItemCount(); i++) {
                 if (anterior.equalsIgnoreCase(selector.getItemAt(i))) {
@@ -504,11 +596,16 @@ public class pantalla_reportes extends JFrame {
     }
 
     private static Color colorMembresia(String nombre) {
-        return switch (nombre.toLowerCase(Locale.ROOT)) {
-            case "oro" -> new Color(0xFFC433);
-            case "plata" -> new Color(0xC2CFDC);
-            case "bronce" -> new Color(0xFFA055);
-            default -> TEXTO;
-        };
+        String valor = nombre.toLowerCase(Locale.ROOT);
+        if (valor.equals("oro")) {
+            return new Color(0xFFC433);
+        }
+        if (valor.equals("plata")) {
+            return new Color(0xC2CFDC);
+        }
+        if (valor.equals("bronce")) {
+            return new Color(0xFFA055);
+        }
+        return TEXTO;
     }
 }

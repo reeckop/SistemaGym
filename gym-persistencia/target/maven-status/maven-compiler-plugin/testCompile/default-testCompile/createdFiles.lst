@@ -1,7 +1,6 @@
 gym\persistencia\daoTest\MembresiaDAOTest.class
 gym\persistencia\daoTest\CursoDAOTest.class
 gym\persistencia\daoTest\InscripcionDAOTest.class
-gym\persistencia\daoTest\NotificacionDAOTest.class
 gym\persistencia\daoTest\AccesoDAOTest.class
 gym\persistencia\daoTest\ProductosDAOTest.class
 gym\persistencia\daoTest\ClienteDAOTest.class

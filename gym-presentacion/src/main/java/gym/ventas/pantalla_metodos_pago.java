@@ -13,7 +13,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
 import java.time.LocalDateTime;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -28,7 +28,7 @@ import org.bson.types.ObjectId;
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_metodos_pago extends JFrame {
+public class pantalla_metodos_pago extends javax.swing.JFrame {
     private final StripeSimulado pasarelaPago = new StripeSimulado();
     private final pantalla_ventas_carrito pantallaCarrito;
     private final pantalla_ventas_principal pantallaPrincipal;
@@ -52,7 +52,7 @@ public class pantalla_metodos_pago extends JFrame {
         setTitle("Métodos de pago | Fit Life Gym");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(680, 410);
-        setMinimumSize(new Dimension(580, 360));
+        setMinimumSize(new Dimension(600, 380));
         setLocationRelativeTo(pantallaCarrito);
         getContentPane().setBackground(pantalla_ventas_principal.FONDO);
         setLayout(new BorderLayout(12, 12));
@@ -63,21 +63,17 @@ public class pantalla_metodos_pago extends JFrame {
         titulo.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, pantalla_ventas_principal.ROJO));
         add(titulo, BorderLayout.NORTH);
 
-        JPanel metodos = new JPanel(new GridLayout(1, 2, 26, 12));
+        JPanel metodos = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 62));
         metodos.setBackground(pantalla_ventas_principal.FONDO);
-        metodos.setBorder(BorderFactory.createEmptyBorder(48, 54, 38, 54));
-        JButton efectivo = pantalla_ventas_principal.boton("💵  Efectivo");
-        efectivo.setFont(new Font("Arial", Font.BOLD, 21));
-        efectivo.setBackground(new Color(85, 85, 85));
+        metodos.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        JButton efectivo = crearBotonMetodo("Efectivo");
         efectivo.addActionListener(new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 procesarPago("Efectivo");
             }
         });
-        JButton tarjeta = pantalla_ventas_principal.boton("💳  Tarjeta (simular Stripe)");
-        tarjeta.setFont(new Font("Arial", Font.BOLD, 21));
-        tarjeta.setBackground(new Color(85, 85, 85));
+        JButton tarjeta = crearBotonMetodo("Tarjeta (simular Stripe)");
         tarjeta.addActionListener(new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
@@ -108,6 +104,16 @@ public class pantalla_metodos_pago extends JFrame {
         abajo.add(monto, BorderLayout.WEST);
         abajo.add(derecha, BorderLayout.EAST);
         add(abajo, BorderLayout.SOUTH);
+    }
+
+    private JButton crearBotonMetodo(String texto) {
+        JButton boton = pantalla_ventas_principal.boton(texto);
+        boton.setFont(new Font("Arial", Font.BOLD, 17));
+        boton.setBackground(new Color(75, 75, 75));
+        boton.setBorder(BorderFactory.createLineBorder(pantalla_ventas_principal.ROJO));
+        boton.setPreferredSize(new Dimension(225, 58));
+        boton.setFocusPainted(false);
+        return boton;
     }
 
     private void procesarPago(String nombreMetodo) {
@@ -147,7 +153,11 @@ public class pantalla_metodos_pago extends JFrame {
                 detalles.add(new DetalleVentaDTO(item.getProducto(), item.getCantidad(),
                         item.getProducto().getPrecio(), item.obtenerSubtotal()));
             }
-            ventaServicios.procesarVenta(idCliente == null || idCliente.isBlank() ? null : idCliente, detalles, pago);
+            String clienteDeLaVenta = idCliente;
+            if (clienteDeLaVenta != null && clienteDeLaVenta.isBlank()) {
+                clienteDeLaVenta = null;
+            }
+            ventaServicios.procesarVenta(clienteDeLaVenta, detalles, pago);
 
             JOptionPane.showMessageDialog(this,
                     "¡Pago registrado correctamente!\nTotal: " + String.format(java.util.Locale.US, "$%.2f", carrito.obtenerTotal()),

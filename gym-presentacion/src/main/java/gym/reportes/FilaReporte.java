@@ -16,11 +16,25 @@ record FilaReporte(String usuario, String nombre, String membresia, LocalDateTim
     };
 
     static FilaReporte deVenta(VentaDTO venta) {
-        List<DetalleVentaDTO> detalles = Objects.requireNonNullElse(venta.getDetalles(), List.of());
+        List<DetalleVentaDTO> detalles = venta.getDetalles();
+        if (detalles == null) {
+            detalles = List.of();
+        }
         PagoDTO pago = venta.getPago();
-        String metodo = pago == null || pago.getMetodoPago() == null ? "" : texto(pago.getMetodoPago().getNombre());
-        Integer cantidad = detalles.isEmpty() ? null : detalles.stream().filter(Objects::nonNull)
-                .mapToInt(DetalleVentaDTO::getCantidad).sum();
+        String metodo = "";
+        if (pago != null && pago.getMetodoPago() != null) {
+            metodo = texto(pago.getMetodoPago().getNombre());
+        }
+
+        Integer cantidad = null;
+        if (!detalles.isEmpty()) {
+            cantidad = 0;
+            for (DetalleVentaDTO detalle : detalles) {
+                if (detalle != null) {
+                    cantidad += detalle.getCantidad();
+                }
+            }
+        }
         String tipo = tipoVenta(detalles);
         if (venta.isCompraMembresia()) {
             tipo = "Membresía";
@@ -59,7 +73,10 @@ record FilaReporte(String usuario, String nombre, String membresia, LocalDateTim
         if (membresia) {
             return "Membresía";
         }
-        return tienda ? "Tienda" : "Sin clasificar";
+        if (tienda) {
+            return "Tienda";
+        }
+        return "Sin clasificar";
     }
 
     private static String texto(String valor) {

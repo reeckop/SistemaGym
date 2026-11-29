@@ -13,6 +13,9 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Image;
+import java.io.File;
+import java.net.URL;
 import java.util.List;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -105,9 +108,12 @@ public class pantalla_membresias extends javax.swing.JFrame {
 
         imagen.setHorizontalAlignment(JLabel.CENTER);
 
-        ImageIcon icono = ImagenMembresia.cargar(membresia.getImagen(), 140, 140);
-        if (icono != null) imagen.setIcon(icono);
-        else imagen.setText("Sin imagen");
+        ImageIcon icono = cargarImagenMembresia(membresia.getImagen(), 140, 140);
+        if (icono != null) {
+            imagen.setIcon(icono);
+        } else {
+            imagen.setText("Sin imagen");
+        }
 
         // Nombre
         JLabel nombre = new JLabel(membresia.getNombre());
@@ -139,8 +145,7 @@ public class pantalla_membresias extends javax.swing.JFrame {
         editar.addActionListener(new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
-                EditarMembresia pantalla = new EditarMembresia(
-                        membresiaServicios, pantalla_membresias.this, membresia);
+                EditarMembresia pantalla = new EditarMembresia(membresiaServicios, pantalla_membresias.this, membresia);
                 ControlNavegacion.obtenerInstancia().abrir(pantalla_membresias.this, pantalla);
             }
         });
@@ -155,6 +160,39 @@ public class pantalla_membresias extends javax.swing.JFrame {
         tarjeta.add(editar);
 
         return tarjeta;
+    }
+
+    private ImageIcon cargarImagenMembresia(String ruta, int ancho, int alto) {
+        if (ruta == null || ruta.isBlank()) {
+            return null;
+        }
+
+        String rutaRecurso = ruta;
+        if (!ruta.startsWith("/")) {
+            rutaRecurso = "/gym/membresias/" + ruta;
+        }
+        URL recurso = getClass().getResource(rutaRecurso);
+        ImageIcon icono = null;
+
+        if (recurso != null) {
+            icono = new ImageIcon(recurso);
+        } else {
+            File archivo = new File(ruta);
+            if (archivo.isFile()) {
+                icono = new ImageIcon(archivo.getAbsolutePath());
+            }
+        }
+
+        if (icono == null || icono.getIconWidth() <= 0 || icono.getIconHeight() <= 0) {
+            return null;
+        }
+
+        double escala = Math.min((double) ancho / icono.getIconWidth(), (double) alto / icono.getIconHeight());
+        int anchoAjustado = Math.max(1, (int) (icono.getIconWidth() * escala));
+        int altoAjustado = Math.max(1, (int) (icono.getIconHeight() * escala));
+        Image imagen = icono.getImage().getScaledInstance(anchoAjustado, altoAjustado, Image.SCALE_SMOOTH);
+
+        return new ImageIcon(imagen);
     }
 
     /**

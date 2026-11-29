@@ -11,6 +11,7 @@ import gym.membresias.pantalla_membresias;
 import gym.servicios.dto.EmpleadoDTO;
 import gym.servicios.interfaces.IMembresiaServicios;
 import gym.registro_cliente.pantalla_registro_cliente;
+import gym.reportes.pantalla_reportes;
 import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.IRegistroIngresoServicios;
 import gym.servicios.interfaces.IProductoServicios;
@@ -273,6 +274,7 @@ public class pantalla_principal extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_ventasActionPerformed
 
     private void btn_reportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_reportesActionPerformed
+        ControlNavegacion.obtenerInstancia().abrir(this, new pantalla_reportes(ventaServicios));
     }//GEN-LAST:event_btn_reportesActionPerformed
 
     private void btn_control_accesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_control_accesoActionPerformed

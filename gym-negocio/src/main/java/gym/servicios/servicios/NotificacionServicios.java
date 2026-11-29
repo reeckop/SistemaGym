@@ -5,6 +5,7 @@
 package gym.servicios.servicios;
 
 import gym.excepciones.NegocioException;
+import gym.excepciones.RecursoNoEncontradoException;
 import gym.persistencia.entidades.Cliente;
 import gym.persistencia.entidades.Notificacion;
 import gym.persistencia.excepciones.PersistenciaException;
@@ -16,6 +17,7 @@ import gym.servicios.interfaces.INotificacionServicios;
 import gym.servicios.mappers.Mappers;
 import java.util.ArrayList;
 import java.util.List;
+import org.bson.types.ObjectId;
 
 /**
  * Gestiona las reglas de negocio de notificación.
@@ -43,12 +45,20 @@ public class NotificacionServicios implements INotificacionServicios {
             Cliente cliente = unitOfWork.clienteDAO().obtenerPorId(notificacion.getIdCliente());
 
             if (cliente == null) {
-                throw new NegocioException("El cliente no existe.");
+                throw new RecursoNoEncontradoException("El cliente no existe.");
             }
 
-            unitOfWork.notificacionDAO().guardar(Mappers.convertirAEntidad(notificacion, cliente));
+            Notificacion entidad = Mappers.convertirAEntidad(notificacion, cliente);
+            if (entidad.getIdNotificacion() == null) {
+                entidad.setIdNotificacion(new ObjectId().toHexString());
+            }
+            unitOfWork.notificacionDAO().guardar(entidad);
             unitOfWork.commit();
+            notificacion.setIdNotificacion(entidad.getIdNotificacion());
 
+        } catch (NegocioException e) {
+            unitOfWork.rollback();
+            throw e;
         } catch (PersistenciaException e) {
             unitOfWork.rollback();
             throw new NegocioException("No fue posible registrar la notificacion.", e);
@@ -66,11 +76,16 @@ public class NotificacionServicios implements INotificacionServicios {
             Cliente cliente = unitOfWork.clienteDAO().obtenerPorId(notificacion.getIdCliente());
 
             if (cliente == null) {
-                throw new NegocioException("El cliente no existe.");
+                throw new RecursoNoEncontradoException("El cliente no existe.");
             }
 
-            unitOfWork.notificacionDAO().actualizarNotificacion(Mappers.convertirAEntidad(notificacion, cliente));
+            if (!unitOfWork.notificacionDAO().actualizarNotificacion(Mappers.convertirAEntidad(notificacion, cliente))) {
+                throw new RecursoNoEncontradoException("La notificación no existe.");
+            }
             unitOfWork.commit();
+        } catch (NegocioException e) {
+            unitOfWork.rollback();
+            throw e;
 
         } catch (PersistenciaException e) {
             unitOfWork.rollback();
@@ -155,11 +170,15 @@ public class NotificacionServicios implements INotificacionServicios {
         if (notificacion.getIdCliente() == null || notificacion.getIdCliente().isBlank()) {
             throw new NegocioException("El ID del cliente es obligatorio.");
         }
+        validarId(notificacion.getIdCliente());
+        if (notificacion.getIdNotificacion() != null) {
+            validarId(notificacion.getIdNotificacion());
+        }
     }
 
     private void validarId(String id) throws NegocioException {
-        if (id == null || id.isBlank()) {
-            throw new NegocioException("El ID de notificacion es obligatorio.");
+        if (id == null || !ObjectId.isValid(id)) {
+            throw new NegocioException("El identificador debe contener 24 caracteres hexadecimales.");
         }
     }
 }

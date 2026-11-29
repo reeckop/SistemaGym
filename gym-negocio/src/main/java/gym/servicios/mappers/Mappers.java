@@ -6,6 +6,7 @@ package gym.servicios.mappers;
 
 import gym.persistencia.entidades.Beneficio;
 import gym.persistencia.entidades.Cliente;
+import gym.persistencia.entidades.CompraMembresia;
 import gym.persistencia.entidades.Curso;
 import gym.persistencia.entidades.DetalleVenta;
 import gym.persistencia.entidades.Empleado;
@@ -429,16 +430,39 @@ public class Mappers {
             }
         }
 
-        return new VentaDTO(
+        Cliente cliente = entidad.getCliente();
+        VentaDTO dto = new VentaDTO(
                 entidad.getIdVenta(),
                 entidad.getFechaHora(),
                 entidad.getSubtotal(),
                 entidad.getDescuento(),
                 entidad.getTotal(),
-                entidad.getCliente() == null ? null : entidad.getCliente().getIdCliente(),
+                cliente == null ? null : cliente.getIdCliente(),
                 detalles,
                 convertirADTO(entidad.getPago())
         );
+        if (cliente != null) {
+            dto.setNombreCliente(nombreCompleto(cliente));
+            if (cliente.getMembresia() != null) {
+                dto.setNombreMembresia(cliente.getMembresia().getNombre());
+            }
+        }
+        return dto;
+    }
+
+    public static VentaDTO convertirADTO(CompraMembresia compra, Cliente cliente) {
+        PagoDTO pago = convertirADTO(compra.getPago());
+        var dto = new VentaDTO(compra.getIdCompra(), pago.getFechaHora(), pago.getMonto(), 0,
+                pago.getMonto(), cliente.getIdCliente(), List.of(), pago);
+        dto.setNombreCliente(nombreCompleto(cliente));
+        dto.setNombreMembresia(compra.getNombreMembresia());
+        dto.setCompraMembresia(true);
+        return dto;
+    }
+
+    private static String nombreCompleto(Cliente cliente) {
+        return (java.util.Objects.toString(cliente.getNombre(), "") + " "
+                + java.util.Objects.toString(cliente.getApellido(), "")).strip();
     }
 
     // NOTIFICACION

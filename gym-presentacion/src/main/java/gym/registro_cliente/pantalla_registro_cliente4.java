@@ -12,6 +12,7 @@ import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.servicios.ClienteServicios;
 import gym.servicios.pagos.ResultadoPago;
 import gym.servicios.pagos.StripeSimulado;
+import java.util.UUID;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
@@ -31,6 +32,7 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
     private final pantalla_principal pantallaPrincipal;
     private final IClienteServicios clienteServicios;
     private final StripeSimulado pasarelaPago = new StripeSimulado();
+    private final String idCompra = UUID.randomUUID().toString();
 
     public pantalla_registro_cliente4(ClienteDTO cliente, MembresiaDTO membresia, pantalla_membresias_Cliente pantallaAnterior, pantalla_principal pantallaPrincipal) {
         initComponents();
@@ -69,11 +71,8 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
                     return;
                 }
 
-                // Asignar la membresía al cliente
-                cliente.setIdMembresia(membresia.getIdMembresia());
-
-                // Actualizar el cliente en MongoDB
-                clienteServicios.actualizarCliente(cliente);
+                clienteServicios.confirmarCompraMembresia(cliente.getIdCliente(), membresia.getIdMembresia(),
+                        idCompra, membresia.getPrecio(), metodoPago);
 
                 JOptionPane.showMessageDialog(this,"¡Pago simulado aprobado!\nLa membresía ha sido asignada al cliente.", "Pago exitoso", JOptionPane.INFORMATION_MESSAGE);
 

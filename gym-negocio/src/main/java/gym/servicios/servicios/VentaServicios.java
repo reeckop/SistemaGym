@@ -6,6 +6,8 @@ package gym.servicios.servicios;
 
 import gym.excepciones.NegocioException;
 import gym.persistencia.entidades.Cliente;
+import gym.persistencia.entidades.ClienteConComprasMembresia;
+import gym.persistencia.entidades.CompraMembresia;
 import gym.persistencia.entidades.DetalleVenta;
 import gym.persistencia.entidades.Pago;
 import gym.persistencia.entidades.Producto;
@@ -270,6 +272,13 @@ public class VentaServicios implements IVentaServicios {
                 }
             }
 
+            for (ClienteConComprasMembresia cliente : unitOfWork.clienteDAO().obtenerClientesConComprasMembresia()) {
+                for (CompraMembresia compra : cliente.getComprasMembresia()) {
+                    if (compra != null && compra.getPago() != null) {
+                        ventasDTO.add(Mappers.convertirADTO(compra, cliente));
+                    }
+                }
+            }
             unitOfWork.commit();
             return ventasDTO;
 

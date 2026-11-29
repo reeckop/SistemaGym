@@ -19,6 +19,9 @@ public class VentaDTO {
     private double descuento;
     private double total;
     private String idCliente;
+    private String nombreCliente;
+    private String nombreMembresia;
+    private boolean compraMembresia;
     private List<DetalleVentaDTO> detalles;
     private PagoDTO pago;
 
@@ -82,6 +85,30 @@ public class VentaDTO {
 
     public void setIdCliente(String idCliente) {
         this.idCliente = idCliente;
+    }
+
+    public String getNombreCliente() {
+        return nombreCliente;
+    }
+
+    public void setNombreCliente(String nombreCliente) {
+        this.nombreCliente = nombreCliente;
+    }
+
+    public String getNombreMembresia() {
+        return nombreMembresia;
+    }
+
+    public void setNombreMembresia(String nombreMembresia) {
+        this.nombreMembresia = nombreMembresia;
+    }
+
+    public boolean isCompraMembresia() {
+        return compraMembresia;
+    }
+
+    public void setCompraMembresia(boolean compraMembresia) {
+        this.compraMembresia = compraMembresia;
     }
 
     public List<DetalleVentaDTO> getDetalles() {

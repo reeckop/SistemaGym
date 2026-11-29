@@ -6,7 +6,12 @@ package gym.servicios.servicios;
 
 import gym.excepciones.NegocioException;
 import gym.persistencia.entidades.Cliente;
+import gym.persistencia.entidades.CompraMembresia;
 import gym.persistencia.entidades.Membresia;
+import gym.persistencia.entidades.MetodoPago;
+import gym.persistencia.entidades.Pago;
+import gym.persistencia.enums.EstadoMembresia;
+import gym.persistencia.enums.EstadoPago;
 import gym.persistencia.excepciones.PersistenciaException;
 import gym.persistencia.unitofwork.IUnitOfWork;
 import gym.persistencia.unitofwork.IUnitOfWorkFactory;
@@ -17,8 +22,10 @@ import java.util.ArrayList;
 import java.util.List;
 import gym.servicios.interfaces.IClienteServicios;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.regex.Pattern;
+import org.bson.types.ObjectId;
 
 /**
  * Gestiona las reglas de negocio de cliente.
@@ -114,6 +121,35 @@ public class ClienteServicios implements IClienteServicios {
         } catch (PersistenciaException e) {
             unitOfWork.rollback();
             throw new NegocioException("Error al actualizar el cliente.", e);
+        }
+    }
+
+    @Override
+    public void confirmarCompraMembresia(String idCliente, String idMembresia, String idCompra, double monto, String metodo)
+            throws NegocioException {
+        if (idCliente == null || !ObjectId.isValid(idCliente)
+                || idMembresia == null || idMembresia.isBlank() || idCompra == null || idCompra.isBlank()
+                || !Double.isFinite(monto) || monto <= 0 || metodo == null || metodo.isBlank()) {
+            throw new NegocioException("Los datos de la compra de membresía no son válidos.");
+        }
+
+        IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
+        try {
+            Membresia membresia = obtenerMembresia(unitOfWork, idMembresia);
+            if (membresia.getEstado() != EstadoMembresia.ACTIVA || Double.compare(membresia.getPrecio(), monto) != 0) {
+                throw new NegocioException("El plan o el precio cambió. Vuelve a seleccionar la membresía.");
+            }
+            LocalDateTime fecha = LocalDateTime.now();
+            Pago pago = new Pago(null, monto, fecha, EstadoPago.COMPLETADO, new MetodoPago(null, metodo));
+            var compra = new CompraMembresia(idCompra, membresia.getNombre(), pago);
+            unitOfWork.clienteDAO().guardarCompraMembresia(idCliente, membresia, fecha.toLocalDate(), compra);
+            unitOfWork.commit();
+        } catch (NegocioException e) {
+            unitOfWork.rollback();
+            throw e;
+        } catch (PersistenciaException e) {
+            unitOfWork.rollback();
+            throw new NegocioException("No fue posible registrar la compra de membresía.", e);
         }
     }
 
@@ -217,5 +253,3 @@ public class ClienteServicios implements IClienteServicios {
         throw new NegocioException("No se encontro la membresia indicada.");
     }
 }
-
-    

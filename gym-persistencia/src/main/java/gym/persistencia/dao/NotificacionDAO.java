@@ -32,9 +32,9 @@ public class NotificacionDAO extends BaseDAO implements INotificacionDAO {
     public void guardar(Notificacion notificacion) throws PersistenciaException {
         try {
             MongoCollection<Notificacion> coleccion = obtenerColeccion(NOMBRE_COLECCION, Notificacion.class);
-            coleccion.insertOne(notificacion);
+            coleccion.insertOne(obtenerSesion(), notificacion);
         } catch (MongoException e) {
-            throw new PersistenciaException("Error al guardar la notificacion.");
+            throw new PersistenciaException("Error al guardar la notificacion.", e);
         }
     }
 
@@ -42,9 +42,10 @@ public class NotificacionDAO extends BaseDAO implements INotificacionDAO {
     public List<Notificacion> obtenerPorCliente(String idCliente) throws PersistenciaException {
         try {
             MongoCollection<Notificacion> coleccion = obtenerColeccion(NOMBRE_COLECCION, Notificacion.class);
-            return coleccion.find(Filters.eq("cliente._id", new ObjectId(idCliente))).into(new ArrayList<>());
+            return coleccion.find(obtenerSesion(), Filters.eq("cliente._id", new ObjectId(idCliente)))
+                    .into(new ArrayList<>());
         } catch (MongoException e) {
-            throw new PersistenciaException("Error al obtener las notificaciones del cliente.");
+            throw new PersistenciaException("Error al obtener las notificaciones del cliente.", e);
         }
     }
 
@@ -52,19 +53,21 @@ public class NotificacionDAO extends BaseDAO implements INotificacionDAO {
     public List<Notificacion> obtenerTodas() throws PersistenciaException {
         try {
             MongoCollection<Notificacion> coleccion = obtenerColeccion(NOMBRE_COLECCION, Notificacion.class);
-            return coleccion.find().into(new ArrayList<>());
+            return coleccion.find(obtenerSesion()).into(new ArrayList<>());
         } catch (MongoException e) {
-            throw new PersistenciaException("Error al obtener todas las notificaciones.");
+            throw new PersistenciaException("Error al obtener todas las notificaciones.", e);
         }
     }
 
     @Override
-    public void actualizarNotificacion(Notificacion notificacion) throws PersistenciaException {
+    public boolean actualizarNotificacion(Notificacion notificacion) throws PersistenciaException {
         try {
             MongoCollection<Notificacion> coleccion = obtenerColeccion(NOMBRE_COLECCION, Notificacion.class);
-            coleccion.replaceOne(Filters.eq("_id", new ObjectId(notificacion.getIdNotificacion())), notificacion);
+            return coleccion.replaceOne(obtenerSesion(),
+                    Filters.eq("_id", new ObjectId(notificacion.getIdNotificacion())), notificacion)
+                    .getMatchedCount() > 0;
         } catch (MongoException e) {
-            throw new PersistenciaException("Error al actualizar la notificacion.");
+            throw new PersistenciaException("Error al actualizar la notificacion.", e);
         }
     }
     

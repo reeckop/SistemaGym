@@ -16,6 +16,8 @@ import java.util.List;
 public interface IClienteServicios {
     void registrarCliente(ClienteDTO cliente) throws NegocioException;
     void actualizarCliente(ClienteDTO cliente) throws NegocioException;
+    void confirmarCompraMembresia(String idCliente, String idMembresia, String idCompra, double monto, String metodo)
+            throws NegocioException;
     ClienteDTO consultarCliente(String id) throws NegocioException;
     List<ClienteDTO> consultarTodosLosClientes() throws NegocioException;
 

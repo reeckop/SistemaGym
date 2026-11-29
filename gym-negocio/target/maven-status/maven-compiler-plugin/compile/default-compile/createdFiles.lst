@@ -44,3 +44,4 @@ gym\servicios\dto\CursoDTO.class
 gym\servicios\servicios\BeneficioServicios.class
 gym\servicios\interfaces\IProductoServicios.class
 gym\servicios\servicios\CursoServicios.class
+gym\excepciones\RecursoNoEncontradoException.class

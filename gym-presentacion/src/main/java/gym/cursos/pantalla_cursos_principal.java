@@ -22,6 +22,7 @@ import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -192,11 +193,18 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         if (listaHorarios != null) {
             for (final gym.servicios.dto.HorarioDTO horario : listaHorarios) {
                 if (horario == null || horario.getFecha() == null
-                        || horario.getHoraInicio() == null || horario.getHoraFin() == null) {
+                        || horario.getHoraInicio() == null || horario.getHoraFin() == null
+                        || horario.getFecha().isBefore(LocalDate.now())
+                        || !horario.getHoraInicio().isBefore(horario.getHoraFin())) {
                     continue;
                 }
                 horarios.add(crearBotonHorario(curso, horario));
             }
+        }
+        if (horarios.getComponentCount() == 0) {
+            JLabel sinHorarios = new JLabel("No hay horarios próximos disponibles.", JLabel.CENTER);
+            sinHorarios.setForeground(Color.LIGHT_GRAY);
+            horarios.add(sinHorarios);
         }
 
         tarjeta.add(nombre, BorderLayout.NORTH);
@@ -208,7 +216,8 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
 
     private javax.swing.JButton crearBotonHorario(
             final CursoDTO curso, final gym.servicios.dto.HorarioDTO horario) {
-        String texto = horario.getFecha().format(java.time.format.DateTimeFormatter.ofPattern("d 'de' MMMM"))
+        String texto = horario.getFecha().format(java.time.format.DateTimeFormatter.ofPattern(
+                "d 'de' MMMM", new java.util.Locale("es", "MX")))
                 + ": " + horario.getHoraInicio() + " - " + horario.getHoraFin();
         javax.swing.JButton elegir = new javax.swing.JButton(texto + "   |   Seleccionar");
         elegir.setBackground(new Color(205, 0, 0));

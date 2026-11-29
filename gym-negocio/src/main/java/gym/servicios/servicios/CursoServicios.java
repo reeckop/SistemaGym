@@ -15,6 +15,8 @@ import gym.servicios.interfaces.ICursoServicios;
 import gym.servicios.mappers.Mappers;
 import java.util.ArrayList;
 import java.util.List;
+import java.text.Normalizer;
+import java.util.Locale;
 
 /**
  * Gestiona las reglas de negocio de curso.
@@ -39,12 +41,38 @@ public class CursoServicios implements ICursoServicios {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
 
         try {
+            validarNombreUnico(curso, unitOfWork.cursoDAO().obtenerTodos());
             unitOfWork.cursoDAO().guardar(Mappers.convertirAEntidad(curso));
             unitOfWork.commit();
+        } catch (NegocioException e) {
+            unitOfWork.rollback();
+            throw e;
         } catch (PersistenciaException e) {
             unitOfWork.rollback();
             throw new NegocioException("No fue posible registrar el curso.", e);
         }
+    }
+
+    private void validarNombreUnico(CursoDTO curso, List<Curso> cursos) throws NegocioException {
+        String nombreNormalizado = normalizarNombre(curso.getNombre());
+        if (cursos == null) {
+            return;
+        }
+        for (Curso existente : cursos) {
+            if (existente == null || existente.getNombre() == null) {
+                continue;
+            }
+            if (nombreNormalizado.equals(normalizarNombre(existente.getNombre()))) {
+                throw new NegocioException("Ya existe un curso con esa disciplina y ese nombre.");
+            }
+        }
+    }
+
+    private String normalizarNombre(String nombre) {
+        String texto = nombre == null ? "" : nombre.trim().replaceAll("\\s+", " ");
+        String sinAcentos = Normalizer.normalize(texto, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        return sinAcentos.toLowerCase(Locale.ROOT);
     }
 
     @Override
@@ -107,9 +135,20 @@ public class CursoServicios implements ICursoServicios {
                 }
                 if (existente == null) {
                     unitOfWork.cursoDAO().guardar(Mappers.convertirAEntidad(inicial));
-                } else if (!inicial.getImagen().equals(existente.getImagen())) {
-                    existente.setImagen(inicial.getImagen());
-                    unitOfWork.cursoDAO().actualizar(existente);
+                } else {
+                    boolean actualizarCurso = false;
+                    if (!inicial.getImagen().equals(existente.getImagen())) {
+                        existente.setImagen(inicial.getImagen());
+                        actualizarCurso = true;
+                    }
+                    if (!tieneHorarioVigente(existente.getHorarios())) {
+                        Curso cursoInicial = Mappers.convertirAEntidad(inicial);
+                        existente.setHorarios(cursoInicial.getHorarios());
+                        actualizarCurso = true;
+                    }
+                    if (actualizarCurso) {
+                        unitOfWork.cursoDAO().actualizar(existente);
+                    }
                 }
             }
 
@@ -151,6 +190,21 @@ public class CursoServicios implements ICursoServicios {
             cursos.add(new CursoDTO(String.format("673000000000000000000%03d", i + 1), catalogo[i][0], Double.parseDouble(catalogo[i][1]), Integer.parseInt(catalogo[i][2]), catalogo[i][3], horarios));
         }
         return cursos;
+    }
+
+    private boolean tieneHorarioVigente(List<gym.persistencia.entidades.Horario> horarios) {
+        if (horarios == null || horarios.isEmpty()) {
+            return false;
+        }
+        for (gym.persistencia.entidades.Horario horario : horarios) {
+            if (horario != null && horario.getFecha() != null
+                    && horario.getHoraInicio() != null && horario.getHoraFin() != null
+                    && !horario.getFecha().isBefore(java.time.LocalDate.now())
+                    && horario.getHoraInicio().isBefore(horario.getHoraFin())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void validarCurso(CursoDTO curso) throws NegocioException {

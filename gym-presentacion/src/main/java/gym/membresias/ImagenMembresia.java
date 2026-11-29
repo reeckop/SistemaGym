@@ -5,7 +5,7 @@ import java.io.File;
 import javax.swing.ImageIcon;
 
 /**
- * Carga y ajusta las imágenes de las membresías.
+ * Carga y ajusta las imagenes de las membresias para que no se vean todas estiradas o Feas.
  *
  * @author PC GAMER MASTER RACE
  */

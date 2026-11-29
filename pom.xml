@@ -17,7 +17,6 @@
         <module>gym-infraestructura</module>
         <module>gym-persistencia</module>
         <module>gym-negocio</module>
-        <module>gym-api-notificaciones</module>
         <module>gym-presentacion</module>
     </modules>
 

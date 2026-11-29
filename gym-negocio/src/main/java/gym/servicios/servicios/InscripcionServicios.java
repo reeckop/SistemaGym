@@ -63,9 +63,11 @@ public class InscripcionServicios implements IInscripcionServicios {
     private void validarDisponibilidad(IUnitOfWork unitOfWork, InscripcionDTO nueva) throws PersistenciaException, NegocioException {
         if (nueva.getHorario() == null || nueva.getHorario().getIdHorario() == null || nueva.getHorario().getFecha() == null
                 || nueva.getHorario().getHoraInicio() == null || nueva.getHorario().getHoraFin() == null
-                || !nueva.getHorario().getHoraInicio().isBefore(nueva.getHorario().getHoraFin())
-                || nueva.getHorario().getFecha().isBefore(java.time.LocalDate.now())) {
+                || !nueva.getHorario().getHoraInicio().isBefore(nueva.getHorario().getHoraFin())) {
             throw new NegocioException("Selecciona un horario válido con hora de inicio anterior a la hora de fin.");
+        }
+        if (nueva.getHorario().getFecha().isBefore(java.time.LocalDate.now())) {
+            throw new NegocioException("Este horario ya pasó. Actualiza la lista de cursos y selecciona una fecha próxima.");
         }
         List<Inscripcion> existentes = unitOfWork.inscripcionDAO().obtenerTodos();
         int inscritosHorario = 0;

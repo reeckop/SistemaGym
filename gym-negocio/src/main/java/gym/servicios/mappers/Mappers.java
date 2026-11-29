@@ -14,7 +14,6 @@ import gym.persistencia.entidades.Horario;
 import gym.persistencia.entidades.Inscripcion;
 import gym.persistencia.entidades.Membresia;
 import gym.persistencia.entidades.MetodoPago;
-import gym.persistencia.entidades.Notificacion;
 import gym.persistencia.entidades.Pago;
 import gym.persistencia.entidades.Producto;
 import gym.persistencia.entidades.RegistroIngreso;
@@ -28,7 +27,6 @@ import gym.servicios.dto.HorarioDTO;
 import gym.servicios.dto.InscripcionDTO;
 import gym.servicios.dto.MembresiaDTO;
 import gym.servicios.dto.MetodoPagoDTO;
-import gym.servicios.dto.NotificacionDTO;
 import gym.servicios.dto.PagoDTO;
 import gym.servicios.dto.ProductoDTO;
 import gym.servicios.dto.RegistroIngresoDTO;
@@ -465,33 +463,6 @@ public class Mappers {
                 + java.util.Objects.toString(cliente.getApellido(), "")).strip();
     }
 
-    // NOTIFICACION
-    public static Notificacion convertirAEntidad(NotificacionDTO dto, Cliente cliente) {
-        if (dto == null) return null;
-
-        return new Notificacion(
-                dto.getIdNotificacion(),
-                dto.getTipo(),
-                dto.getMensaje(),
-                dto.getFechaHora(),
-                dto.getEstado() == null ? null : gym.persistencia.enums.EstadoNotificacion.valueOf(dto.getEstado().name()),
-                cliente
-        );
-    }
-
-    public static NotificacionDTO convertirADTO(Notificacion entidad) {
-        if (entidad == null) return null;
-
-        return new NotificacionDTO(
-                entidad.getIdNotificacion(),
-                entidad.getTipo(),
-                entidad.getMensaje(),
-                entidad.getFechaHora(),
-                entidad.getEstado() == null ? null : gym.servicios.enums.EstadoNotificacion.valueOf(entidad.getEstado().name()),
-                entidad.getCliente() == null ? null : entidad.getCliente().getIdCliente()
-        );
-    }
-    
     // EMPLEADO
     public static Empleado convertirAEntidad(EmpleadoDTO empleado) {
         Empleado entidad = new Empleado();

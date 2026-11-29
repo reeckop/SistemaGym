@@ -6,7 +6,7 @@ import gym.servicios.enums.EstadoMembresia;
 import java.util.List;
 
 /**
- *  Catálogo base para que siempre existan las opciones Bronce, Plata y Oro.
+ *  Catalogo base Membresias Bronce, Plata y Oro.
  *
  * @author PC GAMER MASTER RACE
  */
@@ -33,8 +33,7 @@ public final class MembresiasPredeterminadas {
         return MEMBRESIAS;
     }
 
-    private static MembresiaDTO crear(String id, String nombre, double precio, String imagen,
-            List<BeneficioDTO> beneficios) {
+    private static MembresiaDTO crear(String id, String nombre, double precio, String imagen, List<BeneficioDTO> beneficios) {
         return new MembresiaDTO(id, nombre, precio, imagen, EstadoMembresia.ACTIVA, null, null, beneficios);
     }
 }

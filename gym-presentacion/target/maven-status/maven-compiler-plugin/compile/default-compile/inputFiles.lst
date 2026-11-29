@@ -14,6 +14,7 @@ C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\m
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\membresias\pantalla_confirmacion_membresia.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\membresias\pantalla_membresias.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\navegacion\ControlNavegacion.java
+C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\notificaciones\pantalla_notificaciones.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\registrar_empleado\pantalla_confirmar_empleadoN.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\registrar_empleado\pantalla_registro_empleado.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\registro_cliente\pantalla_membresias_Cliente.java
@@ -21,6 +22,8 @@ C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\m
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\registro_cliente\pantalla_registro_cliente.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\registro_cliente\pantalla_registro_cliente2.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\registro_cliente\pantalla_registro_cliente4.java
+C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\reportes\ExportadorReporte.java
+C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\reportes\FilaReporte.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\reportes\pantalla_reportes.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\ventas\CarritoVentas.java
 C:\Users\PC GAMER MASTER RACE\Documents\GitHub\SistemaGym\gym-presentacion\src\main\java\gym\ventas\ImagenesVentas.java

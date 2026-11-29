@@ -71,6 +71,8 @@ public class pantalla_cursos_agregar extends JFrame {
         setSize(760, 600);
         setLocationRelativeTo(pantallaAnterior);
 
+        configurarSelectorDisciplina();
+
         JPanel fondo = new JPanel(new BorderLayout(16, 16));
         fondo.setBackground(new Color(16, 16, 16));
         fondo.setBorder(BorderFactory.createEmptyBorder(24, 32, 24, 32));
@@ -84,7 +86,7 @@ public class pantalla_cursos_agregar extends JFrame {
         JPanel campos = new JPanel(new GridLayout(0, 2, 12, 12));
         campos.setOpaque(false);
         agregarCampo(campos, "Nombre del curso", campoNombre);
-        agregarCampo(campos, "Disciplina", comboDisciplina);
+        agregarCampo(campos, "Disciplina (elige o escribe una nueva)", comboDisciplina);
         agregarCampo(campos, "Precio ($)", campoPrecio);
         agregarCampo(campos, "Cupo", campoCupo);
         agregarCampo(campos, "Días", comboDias);
@@ -126,6 +128,84 @@ public class pantalla_cursos_agregar extends JFrame {
         fondo.add(acciones, BorderLayout.SOUTH);
     }
 
+    private void configurarSelectorDisciplina() {
+        comboDisciplina.setEditable(true);
+        comboDisciplina.setBackground(new Color(40, 40, 40));
+        comboDisciplina.setForeground(Color.WHITE);
+        comboDisciplina.setSelectedItem("Box");
+
+        java.awt.Component editor = comboDisciplina.getEditor().getEditorComponent();
+        if (editor instanceof JTextField) {
+            editor.setBackground(new Color(40, 40, 40));
+            editor.setForeground(Color.WHITE);
+        }
+
+        cargarDisciplinasGuardadas();
+    }
+
+    private void cargarDisciplinasGuardadas() {
+        try {
+            List<CursoDTO> cursos = cursoServicios.consultarTodosLosCursos();
+            if (cursos == null) {
+                return;
+            }
+            for (CursoDTO curso : cursos) {
+                if (curso != null && curso.getNombre() != null) {
+                    agregarDisciplinaSiNoExiste(extraerDisciplina(curso.getNombre()));
+                }
+            }
+        } catch (NegocioException evento) {
+            mostrarError("No se pudieron cargar las disciplinas guardadas: " + evento.getMessage());
+        }
+    }
+
+    private String extraerDisciplina(String nombreCurso) {
+        int separador = nombreCurso.indexOf(" - ");
+        if (separador > 0) {
+            return nombreCurso.substring(0, separador).trim();
+        }
+        return nombreCurso.trim();
+    }
+
+    private void agregarDisciplinaSiNoExiste(String disciplina) {
+        if (disciplina == null || disciplina.trim().isEmpty()) {
+            return;
+        }
+        String nombreNormalizado = normalizarTexto(disciplina);
+        for (int indice = 0; indice < comboDisciplina.getItemCount(); indice++) {
+            if (nombreNormalizado.equals(normalizarTexto(comboDisciplina.getItemAt(indice)))) {
+                return;
+            }
+        }
+        comboDisciplina.addItem(disciplina.trim());
+    }
+
+    private String obtenerDisciplina() {
+        Object valor = comboDisciplina.getEditor().getItem();
+        if (valor == null) {
+            return "";
+        }
+        String disciplina = valor.toString().trim().replaceAll("\\s+", " ");
+        for (int indice = 0; indice < comboDisciplina.getItemCount(); indice++) {
+            String opcion = comboDisciplina.getItemAt(indice);
+            if (normalizarTexto(opcion).equals(normalizarTexto(disciplina))) {
+                return opcion;
+            }
+        }
+        return disciplina;
+    }
+
+    private String normalizarTexto(String texto) {
+        if (texto == null) {
+            return "";
+        }
+        String sinAcentos = java.text.Normalizer.normalize(
+                texto.trim().replaceAll("\\s+", " "),
+                java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        return sinAcentos.toLowerCase(Locale.ROOT);
+    }
+
     private void agregarCampo(JPanel panel, String texto, java.awt.Component campo) {
         JLabel etiqueta = new JLabel(texto);
         etiqueta.setForeground(Color.WHITE);
@@ -160,6 +240,24 @@ public class pantalla_cursos_agregar extends JFrame {
             if (nombre.isEmpty()) {
                 throw new IllegalArgumentException("Escribe el nombre del curso.");
             }
+            nombre = nombre.replaceAll("\\s+", " ");
+            if (nombre.length() > 60) {
+                throw new IllegalArgumentException("El nombre del curso no puede superar 60 caracteres.");
+            }
+            if (!tieneLetras(nombre)) {
+                throw new IllegalArgumentException("El nombre del curso debe incluir letras.");
+            }
+
+            String disciplina = obtenerDisciplina();
+            if (disciplina.isEmpty()) {
+                throw new IllegalArgumentException("Selecciona o escribe una disciplina.");
+            }
+            if (disciplina.length() > 40) {
+                throw new IllegalArgumentException("La disciplina no puede superar 40 caracteres.");
+            }
+            if (!tieneLetras(disciplina)) {
+                throw new IllegalArgumentException("La disciplina debe incluir letras.");
+            }
 
             double precio = Double.parseDouble(campoPrecio.getText().trim());
             int cupo = Integer.parseInt(campoCupo.getText().trim());
@@ -174,15 +272,15 @@ public class pantalla_cursos_agregar extends JFrame {
                 throw new IllegalArgumentException("La fecha no coincide con los días seleccionados.");
             }
 
-            String categoria = (String) comboDisciplina.getSelectedItem();
             CursoDTO curso = new CursoDTO(
                     new ObjectId().toHexString(),
-                    categoria + " - " + nombre,
+                    disciplina + " - " + nombre,
                     precio,
                     cupo,
                     guardarImagenLocal(),
                     horarios);
             cursoServicios.registrarCurso(curso);
+            agregarDisciplinaSiNoExiste(disciplina);
 
             JOptionPane.showMessageDialog(this, "Curso guardado correctamente.");
             pantallaAnterior.recargarCursos();
@@ -211,6 +309,15 @@ public class pantalla_cursos_agregar extends JFrame {
         if (fecha.equals(LocalDate.now()) && !horaInicio.isAfter(LocalTime.now())) {
             throw new IllegalArgumentException("La hora de inicio debe ser posterior a la hora actual.");
         }
+    }
+
+    private boolean tieneLetras(String texto) {
+        for (int indice = 0; indice < texto.length(); indice++) {
+            if (Character.isLetter(texto.charAt(indice))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private List<HorarioDTO> crearHorarios(LocalDate fechaInicial, LocalTime horaInicio, LocalTime horaFin) {

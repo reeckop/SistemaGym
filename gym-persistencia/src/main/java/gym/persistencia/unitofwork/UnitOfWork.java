@@ -14,7 +14,6 @@ import gym.persistencia.dao.CursoDAO;
 import gym.persistencia.dao.EmpleadoDAO;
 import gym.persistencia.dao.InscripcionDAO;
 import gym.persistencia.dao.MembresiaDAO;
-import gym.persistencia.dao.NotificacionDAO;
 import gym.persistencia.dao.PagoDAO;
 import gym.persistencia.dao.ProductosDAO;
 import gym.persistencia.dao.VentasDAO;
@@ -25,7 +24,6 @@ import gym.persistencia.interfaces.ICursoDAO;
 import gym.persistencia.interfaces.IEmpleadoDAO;
 import gym.persistencia.interfaces.IInscripcionDAO;
 import gym.persistencia.interfaces.IMembresiaDAO;
-import gym.persistencia.interfaces.INotificacionDAO;
 import gym.persistencia.interfaces.IPagoDAO;
 import gym.persistencia.interfaces.IProductoDAO;
 import gym.persistencia.interfaces.IVentaDAO;
@@ -44,7 +42,6 @@ public class UnitOfWork implements IUnitOfWork {
     private final ICursoDAO cursoDAO;
     private final IInscripcionDAO inscripcionDAO;
     private final IMembresiaDAO membresiaDAO;
-    private final INotificacionDAO notificacionDAO;
     private final IProductoDAO productoDAO;
     private final IVentaDAO ventaDAO;
     private final IPagoDAO pagoDAO;
@@ -59,7 +56,6 @@ public class UnitOfWork implements IUnitOfWork {
         cursoDAO = new CursoDAO(sesion);
         inscripcionDAO = new InscripcionDAO(sesion);
         membresiaDAO = new MembresiaDAO(sesion);
-        notificacionDAO = new NotificacionDAO(sesion);
         productoDAO = new ProductosDAO(sesion);
         ventaDAO = new VentasDAO(sesion);
         pagoDAO = new PagoDAO(sesion);
@@ -90,11 +86,6 @@ public class UnitOfWork implements IUnitOfWork {
     @Override
     public IMembresiaDAO membresiaDAO() {
         return membresiaDAO;
-    }
-
-    @Override
-    public INotificacionDAO notificacionDAO() {
-        return notificacionDAO;
     }
 
     @Override

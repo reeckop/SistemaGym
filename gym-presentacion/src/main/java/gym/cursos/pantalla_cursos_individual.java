@@ -15,6 +15,7 @@ import gym.servicios.interfaces.IInscripcionServicios;
 import gym.servicios.servicios.ClienteServicios;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  * Permite elegir un horario e inscribir a un cliente en el curso.
@@ -151,7 +152,8 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
         }
         HorarioDTO horario = horarios.get(indice);
         campo.setEditable(false);
-        campo.setText(horario.getFecha().format(DateTimeFormatter.ofPattern("d 'de' MMMM"))
+        campo.setText(horario.getFecha().format(DateTimeFormatter.ofPattern(
+                "d 'de' MMMM", new Locale("es", "MX")))
                 + "   " + horario.getHoraInicio() + " - " + horario.getHoraFin());
         boton.addActionListener(new java.awt.event.ActionListener() {
             @Override

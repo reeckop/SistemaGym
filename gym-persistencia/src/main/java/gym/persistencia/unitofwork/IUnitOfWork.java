@@ -11,7 +11,6 @@ import gym.persistencia.interfaces.ICursoDAO;
 import gym.persistencia.interfaces.IEmpleadoDAO;
 import gym.persistencia.interfaces.IInscripcionDAO;
 import gym.persistencia.interfaces.IMembresiaDAO;
-import gym.persistencia.interfaces.INotificacionDAO;
 import gym.persistencia.interfaces.IPagoDAO;
 import gym.persistencia.interfaces.IProductoDAO;
 import gym.persistencia.interfaces.IVentaDAO;
@@ -31,8 +30,6 @@ public interface IUnitOfWork {
     IInscripcionDAO inscripcionDAO();
 
     IMembresiaDAO membresiaDAO();
-
-    INotificacionDAO notificacionDAO();
 
     IProductoDAO productoDAO();
 

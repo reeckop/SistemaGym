@@ -11,7 +11,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
 /**
- * Carga y ajusta las imágenes de los productos de venta.
+ * Carga y ajusta las imagenes de los productos de venta.
  *
  * @author PC GAMER MASTER RACE
  */
@@ -32,8 +32,7 @@ final class ImagenesVentas {
         double escala = Math.min((double) ancho / anchoOriginal, (double) alto / altoOriginal);
         int anchoEscalado = (int) Math.round(anchoOriginal * escala);
         int altoEscalado = (int) Math.round(altoOriginal * escala);
-        return new ImageIcon(imagen.getScaledInstance(
-                anchoEscalado, altoEscalado, Image.SCALE_SMOOTH));
+        return new ImageIcon(imagen.getScaledInstance(anchoEscalado, altoEscalado, Image.SCALE_SMOOTH));
     }
 
     static JPanel crearPanel(String ruta, Color fondo) {
@@ -56,9 +55,7 @@ final class ImagenesVentas {
                     return;
                 }
 
-                double escala = Math.max(
-                        (double) getWidth() / anchoImagen,
-                        (double) getHeight() / altoImagen);
+                double escala = Math.max((double) getWidth() / anchoImagen, (double) getHeight() / altoImagen);
                 int ancho = (int) Math.round(anchoImagen * escala);
                 int alto = (int) Math.round(altoImagen * escala);
                 int x = (getWidth() - ancho) / 2;
@@ -75,8 +72,7 @@ final class ImagenesVentas {
     private static Image cargarImagenProducto(ProductoDTO producto) {
         String ruta = rutaImagenProducto(producto);
         if (ruta != null && !ruta.isBlank()) {
-            URL recurso = ImagenesVentas.class.getResource(
-                    ruta.startsWith("/") ? ruta : "/gym/ventas/productos/" + ruta);
+            URL recurso = ImagenesVentas.class.getResource(ruta.startsWith("/") ? ruta : "/gym/ventas/productos/" + ruta);
             if (recurso != null) {
                 return new ImageIcon(recurso).getImage();
             }
@@ -88,15 +84,12 @@ final class ImagenesVentas {
         }
 
         String imagenCategoria = imagenCategoria(producto.getCategoria());
-        URL recurso = ImagenesVentas.class.getResource(
-                "/gym/ventas/productos/" + imagenCategoria);
+        URL recurso = ImagenesVentas.class.getResource("/gym/ventas/productos/" + imagenCategoria);
         return new ImageIcon(recurso).getImage();
     }
 
     private static String rutaImagenProducto(ProductoDTO producto) {
-        String nombre = producto.getNombre() == null
-                ? ""
-                : producto.getNombre().toLowerCase(java.util.Locale.ROOT);
+        String nombre = producto.getNombre() == null ? "" : producto.getNombre().toLowerCase(java.util.Locale.ROOT);
 
         if (nombre.contains("mancuerna") || nombre.contains("dumbbell")) {
             return "/gym/ventas/productos/mancuernas.png";

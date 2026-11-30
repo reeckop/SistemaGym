@@ -5,7 +5,6 @@
 package gym.membresias;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.MembresiaDTO;
 import gym.servicios.interfaces.IMembresiaServicios;
 import javax.swing.JOptionPane;
@@ -151,7 +150,10 @@ public class pantalla_confirmacion_membresia extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_aceptar_confirmacionActionPerformed
 
     private void btn_volver_confirmacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_confirmacionActionPerformed
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+        this.dispose();
+        if (pantallaAnterior != null) {
+            pantallaAnterior.setVisible(true);
+        }
     }//GEN-LAST:event_btn_volver_confirmacionActionPerformed
 
     

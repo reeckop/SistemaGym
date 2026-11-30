@@ -5,7 +5,6 @@
 package gym.registro_cliente;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.login.pantalla_principal;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.dto.MembresiaDTO;
@@ -85,7 +84,10 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
         volver.addActionListener(new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_membresias_Cliente.this, pantallaAnterior);
+                pantalla_membresias_Cliente.this.dispose();
+                if (pantallaAnterior != null) {
+                    pantallaAnterior.setVisible(true);
+                }
             }
         });
         pie.add(volver);
@@ -180,7 +182,16 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 pantalla_registro_cliene3 pantalla = new pantalla_registro_cliene3(cliente, membresia, pantalla_membresias_Cliente.this, pantallaPrincipal);
-                ControlNavegacion.obtenerInstancia().abrir(pantalla_membresias_Cliente.this, pantalla);
+                pantalla_membresias_Cliente.this.setVisible(false);
+                pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+                pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent evento) {
+                        pantalla_membresias_Cliente.this.setVisible(true);
+                    }
+                });
+                pantalla.setLocationRelativeTo(pantalla_membresias_Cliente.this);
+                pantalla.setVisible(true);
             }
         });
 

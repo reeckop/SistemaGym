@@ -1,7 +1,17 @@
 package gym.ventas;
 
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
+
 import gym.excepciones.NegocioException;
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.ProductoDTO;
 import gym.servicios.interfaces.IProductoServicios;
 import gym.servicios.interfaces.IVentaServicios;
@@ -11,32 +21,27 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
+import java.util.Locale;
 
 /**
  *  Catálogo filtrado por categoría con opción para agregar productos.
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_ventas_accesorios extends javax.swing.JFrame {
+public class pantalla_ventas_accesorios extends JFrame {
     private final pantalla_ventas_principal pantallaPrincipal;
     private final String categoria;
     private final IProductoServicios productoServicios;
     private final IVentaServicios ventaServicios;
     private final CarritoVentas carrito;
     private JPanel productos;
-    private javax.swing.JButton carritoBoton;
+    private JButton carritoBoton;
 
     public pantalla_ventas_accesorios(pantalla_ventas_principal pantallaPrincipal, String categoria, IProductoServicios productoServicios, IVentaServicios ventaServicios, CarritoVentas carrito) {
         this.pantallaPrincipal = pantallaPrincipal;
@@ -74,16 +79,19 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
         JPanel acciones = new JPanel();
         acciones.setBackground(pantalla_ventas_principal.FONDO);
         JButton volver = pantalla_ventas_principal.boton("Volver a categorías");
-        volver.addActionListener(new java.awt.event.ActionListener() {
+        volver.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_ventas_accesorios.this, pantallaPrincipal);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_ventas_accesorios.this.dispose();
+                if (pantallaPrincipal != null) {
+                    pantallaPrincipal.setVisible(true);
+                }
             }
         });
         carritoBoton = pantalla_ventas_principal.boton("Carrito (" + carrito.obtenerCantidadTotal() + ")");
-        carritoBoton.addActionListener(new java.awt.event.ActionListener() {
+        carritoBoton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 abrirCarrito();
             }
         });
@@ -98,7 +106,9 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
             List<ProductoDTO> catalogo = productoServicios.consultarTodosLosProductos();
             List<ProductoDTO> filtrados = new ArrayList<>();
             for (ProductoDTO producto : catalogo) {
-                if (categoriaCoincide(producto.getCategoria())) filtrados.add(producto);
+                if (categoriaCoincide(producto.getCategoria())) {
+                    filtrados.add(producto);
+                }
             }
             if (filtrados.isEmpty()) {
                 JLabel vacio = new JLabel("No hay productos disponibles en esta categoría.", JLabel.CENTER);
@@ -109,7 +119,9 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
             } else {
                 int columnas = Math.min(3, filtrados.size());
                 productos.setLayout(new GridLayout(0, columnas, 16, 16));
-                for (ProductoDTO producto : filtrados) productos.add(crearTarjeta(producto));
+                for (ProductoDTO producto : filtrados) {
+                    productos.add(crearTarjeta(producto));
+                }
             }
         } catch (NegocioException e) {
             JLabel error = new JLabel("No se pudo cargar el catálogo: " + e.getMessage(), JLabel.CENTER);
@@ -134,7 +146,7 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
         JLabel nombre = new JLabel(producto.getNombre(), JLabel.CENTER);
         nombre.setForeground(Color.WHITE);
         nombre.setFont(new Font("Arial", Font.BOLD, 15));
-        JLabel precio = new JLabel(String.format(java.util.Locale.US, "$%.2f", producto.getPrecio()), JLabel.CENTER);
+        JLabel precio = new JLabel(String.format(Locale.US, "$%.2f", producto.getPrecio()), JLabel.CENTER);
         precio.setForeground(Color.WHITE);
         JSpinner cantidad = new JSpinner(new SpinnerNumberModel(1, 1, Math.max(producto.getStock(), 1), 1));
         cantidad.setEnabled(producto.getStock() > 0);
@@ -144,9 +156,9 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
         }
         JButton agregar = pantalla_ventas_principal.boton(textoBoton);
         agregar.setEnabled(producto.getStock() > 0);
-        agregar.addActionListener(new java.awt.event.ActionListener() {
+        agregar.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 agregarProducto(producto, (Integer) cantidad.getValue());
             }
         });
@@ -164,7 +176,7 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
     private String imagenCategoria(String categoriaProducto) {
         String valor = "";
         if (categoriaProducto != null) {
-            valor = categoriaProducto.toLowerCase(java.util.Locale.ROOT);
+            valor = categoriaProducto.toLowerCase(Locale.ROOT);
         }
 
         if (valor.contains("suplement") || valor.contains("prote")) {
@@ -179,7 +191,7 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
     private String rutaImagenProducto(ProductoDTO producto) {
         String nombre = "";
         if (producto.getNombre() != null) {
-            nombre = producto.getNombre().toLowerCase(java.util.Locale.ROOT);
+            nombre = producto.getNombre().toLowerCase(Locale.ROOT);
         }
 
         if (nombre.contains("mancuerna") || nombre.contains("dumbbell")) {
@@ -250,14 +262,21 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
     private void agregarProducto(ProductoDTO producto, int cantidad) {
         int enCarrito = contarUnidadesEnCarrito(producto);
         if (enCarrito + cantidad > producto.getStock()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "La cantidad supera las existencias disponibles (" + producto.getStock() + ").", "Stock insuficiente", javax.swing.JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "La cantidad supera las existencias disponibles (" + producto.getStock() + ").",
+                    "Stock insuficiente",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
         carrito.agregar(producto, cantidad);
         carritoBoton.setText("Carrito (" + carrito.obtenerCantidadTotal() + ")");
         pantallaPrincipal.actualizarCantidadCarrito();
-        pantalla_venta_accesorio_agregado confirmacion = new pantalla_venta_accesorio_agregado(this, producto, cantidad);
-        ControlNavegacion.obtenerInstancia().abrir(this, confirmacion);
+        JOptionPane.showMessageDialog(
+                this,
+                producto.getNombre() + " se agregó al carrito.",
+                "Producto agregado",
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
     private int contarUnidadesEnCarrito(ProductoDTO producto) {
@@ -273,6 +292,8 @@ public class pantalla_ventas_accesorios extends javax.swing.JFrame {
 
     void abrirCarrito() {
         pantalla_ventas_carrito pantalla = new pantalla_ventas_carrito(pantallaPrincipal, carrito, ventaServicios, pantallaPrincipal.obtenerClienteServicios());
-        ControlNavegacion.obtenerInstancia().reemplazar(this, pantalla);
+        this.dispose();
+        pantalla.setLocationRelativeTo(null);
+        pantalla.setVisible(true);
     }
 }

@@ -5,7 +5,6 @@
 package gym.control_aceeso;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.login.pantalla_principal;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.dto.MembresiaDTO;
@@ -144,7 +143,10 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "¡Entrada registrada correctamente!\n\n" + "Cliente: " + cliente.getNombre() + " " + cliente.getApellido() + "\nMembresía: " + membresia.getNombre(), "Acceso permitido", JOptionPane.INFORMATION_MESSAGE);
 
             // Regresar a la pantalla de búsqueda
-            ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+            this.dispose();
+            if (pantallaAnterior != null) {
+                pantallaAnterior.setVisible(true);
+            }
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al registrar la entrada: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -382,7 +384,10 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_entradaActionPerformed
 
     private void btn_volver_control_accesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_control_accesoActionPerformed
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+        this.dispose();
+        if (pantallaAnterior != null) {
+            pantallaAnterior.setVisible(true);
+        }
     }//GEN-LAST:event_btn_volver_control_accesoActionPerformed
 
     

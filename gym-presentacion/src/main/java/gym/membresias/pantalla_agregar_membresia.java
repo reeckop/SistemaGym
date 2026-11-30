@@ -8,7 +8,6 @@ import gym.servicios.dto.BeneficioDTO;
 import gym.servicios.dto.MembresiaDTO;
 import gym.servicios.enums.EstadoMembresia;
 import gym.servicios.interfaces.IMembresiaServicios;
-import gym.navegacion.ControlNavegacion;
 import java.awt.Color;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -50,7 +49,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         if (pantallaAnterior != null) {
             pantallaAnterior.cargarMembresias();
         }
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+        this.dispose();
+        if (pantallaAnterior != null) {
+            pantallaAnterior.setVisible(true);
+        }
     }
     
 
@@ -269,7 +271,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
             if (pantallaAnterior != null) {
                 pantallaAnterior.cargarMembresias();
             }
-            ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+            this.dispose();
+            if (pantallaAnterior != null) {
+                pantallaAnterior.setVisible(true);
+            }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Verifica los valores numéricos: " + e.getMessage());
         } catch (Exception e) {
@@ -642,7 +647,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
     }//GEN-LAST:event_checkB_sesiones_gratisActionPerformed
 
     private void btn_volver_agregar_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_agregar_membresiaActionPerformed
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+        this.dispose();
+        if (pantallaAnterior != null) {
+            pantallaAnterior.setVisible(true);
+        }
     }//GEN-LAST:event_btn_volver_agregar_membresiaActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

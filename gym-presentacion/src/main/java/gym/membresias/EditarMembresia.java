@@ -8,7 +8,6 @@ import gym.servicios.dto.BeneficioDTO;
 import gym.servicios.dto.MembresiaDTO;
 import gym.servicios.enums.EstadoMembresia;
 import gym.servicios.interfaces.IMembresiaServicios;
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.servicios.MembresiaServicios;
 import java.awt.Color;
 import java.awt.BorderLayout;
@@ -323,7 +322,10 @@ public class EditarMembresia extends javax.swing.JFrame {
             if (pantallaAnterior != null) {
                 pantallaAnterior.cargarMembresias();
             }
-            ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+            this.dispose();
+            if (pantallaAnterior != null) {
+                pantallaAnterior.setVisible(true);
+            }
 
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Verifica que los valores numéricos sean correctos.");
@@ -718,7 +720,10 @@ public class EditarMembresia extends javax.swing.JFrame {
                 if (pantallaAnterior != null) {
                     pantallaAnterior.cargarMembresias();
                 }
-                ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+                this.dispose();
+                if (pantallaAnterior != null) {
+                    pantallaAnterior.setVisible(true);
+                }
 
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(this, "No se pudo eliminar la membresía: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -727,7 +732,10 @@ public class EditarMembresia extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btn_volver_agregar_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_agregar_membresiaActionPerformed
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+        this.dispose();
+        if (pantallaAnterior != null) {
+            pantallaAnterior.setVisible(true);
+        }
     }//GEN-LAST:event_btn_volver_agregar_membresiaActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

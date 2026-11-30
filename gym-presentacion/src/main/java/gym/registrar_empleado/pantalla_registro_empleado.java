@@ -5,7 +5,6 @@
 package gym.registrar_empleado;
 
 import gym.login.iniciar_sesion;
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.EmpleadoDTO;
 import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.ICursoServicios;
@@ -335,12 +334,16 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
 
         pantalla_confirmar_empleadoN confirmacion = new pantalla_confirmar_empleadoN(empleadoServicios, empleado, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios);
 
-        ControlNavegacion.obtenerInstancia().reemplazar(this, confirmacion);
+        this.dispose();
+        confirmacion.setLocationRelativeTo(null);
+        confirmacion.setVisible(true);
     }//GEN-LAST:event_btn_aceptar_empleadoNActionPerformed
 
     private void btn_volver_empleadoNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_empleadoNActionPerformed
         iniciar_sesion pantalla = new iniciar_sesion(empleadoServicios, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios, empleado);
-        ControlNavegacion.obtenerInstancia().reemplazar(this, pantalla);
+        this.dispose();
+        pantalla.setLocationRelativeTo(null);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_volver_empleadoNActionPerformed
 
     private String generarNip() {

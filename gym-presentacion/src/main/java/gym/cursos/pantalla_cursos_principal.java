@@ -4,15 +4,25 @@
  */
 package gym.cursos;
 
+import javax.swing.BorderFactory;
+import javax.swing.GroupLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
+import javax.swing.LayoutStyle;
+import javax.swing.WindowConstants;
+
 import gym.excepciones.NegocioException;
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.CursoDTO;
+import gym.servicios.dto.HorarioDTO;
 import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.ICursoServicios;
 import gym.servicios.interfaces.IInscripcionServicios;
-import gym.servicios.servicios.ClienteServicios;
-import gym.servicios.servicios.CursoServicios;
-import gym.servicios.servicios.InscripcionServicios;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -20,56 +30,44 @@ import java.awt.Font;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import java.util.Locale;
 
 /**
  * Muestra el catálogo de cursos y sus horarios disponibles.
  *
  * @author drago
  */
-public class pantalla_cursos_principal extends javax.swing.JFrame {
+public class pantalla_cursos_principal extends JFrame {
 
-    private final javax.swing.JFrame pantallaAnterior;
+    private final JFrame pantallaAnterior;
     private final ICursoServicios cursoServicios;
     private final IInscripcionServicios inscripcionServicios;
     private final IClienteServicios clienteServicios;
-    private List<CursoDTO> cursos = List.of();
+    private List<CursoDTO> cursos;
     private String filtro = "Todos";
     private JPanel contenidoCursos;
     private JPanel tarjetasCursos;
 
     /**
-     * Creates new form pantalla_cursos_principal
+     * Prepara la pantalla y carga los cursos disponibles.
      */
-    public pantalla_cursos_principal() {
-        this(null, new CursoServicios(), new InscripcionServicios(), new ClienteServicios());
-    }
-
-    public pantalla_cursos_principal(
-            javax.swing.JFrame pantallaAnterior,
-            ICursoServicios cursoServicios,
-            IInscripcionServicios inscripcionServicios) {
-        this(pantallaAnterior, cursoServicios, inscripcionServicios, new ClienteServicios());
-    }
-
-    public pantalla_cursos_principal(
-            javax.swing.JFrame pantallaAnterior,
-            ICursoServicios cursoServicios,
-            IInscripcionServicios inscripcionServicios,
-            IClienteServicios clienteServicios) {
+    public pantalla_cursos_principal(JFrame pantallaAnterior, ICursoServicios cursoServicios, IInscripcionServicios inscripcionServicios, IClienteServicios clienteServicios) {
         this.pantallaAnterior = pantallaAnterior;
         this.cursoServicios = cursoServicios;
         this.inscripcionServicios = inscripcionServicios;
         this.clienteServicios = clienteServicios;
         initComponents();
         setTitle("Sistema Gym | Cursos");
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new Dimension(900, 620));
         setSize(1180, 760);
         JScrollPane.getViewport().setBackground(new Color(16, 16, 16));
@@ -78,15 +76,18 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         btn_cursos_volver.setText("Volver");
         btn_cursos_agregar.setText("+ Agregar curso");
         organizarPantalla();
-        btn_cursos_volver.addActionListener(new java.awt.event.ActionListener() {
+        btn_cursos_volver.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_cursos_principal.this, pantallaAnterior);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_cursos_principal.this.dispose();
+                if (pantallaAnterior != null) {
+                    pantallaAnterior.setVisible(true);
+                }
             }
         });
-        btn_cursos_agregar.addActionListener(new java.awt.event.ActionListener() {
+        btn_cursos_agregar.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 abrirFormulario();
             }
         });
@@ -102,6 +103,9 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         cargarCursos();
     }
 
+    /**
+     * Coloca el encabezado, los cursos y los botones en la ventana.
+     */
     private void organizarPantalla() {
         JPanel encabezado = new JPanel(new BorderLayout());
         encabezado.setBackground(new Color(16, 16, 16));
@@ -121,17 +125,22 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         setContentPane(contenido);
     }
 
+    /**
+     * Crea los botones para filtrar los cursos por disciplina.
+     */
     private JPanel filtros() {
         JPanel panel = new JPanel(new GridLayout(1, 5, 10, 0));
         panel.setOpaque(false);
-        for (String nombre : List.of("Todos", "Box", "Spinning", "Yoga", "Zumba")) {
-            javax.swing.JButton boton = new javax.swing.JButton(nombre);
+        String[] nombres = {"Todos", "Box", "Spinning", "Yoga", "Zumba"};
+
+        for (String nombre : nombres) {
+            JButton boton = new JButton(nombre);
             boton.setBackground(new Color(48, 48, 48));
             boton.setForeground(Color.WHITE);
             boton.setFocusPainted(false);
-            boton.addActionListener(new java.awt.event.ActionListener() {
+            boton.addActionListener(new ActionListener() {
                 @Override
-                public void actionPerformed(java.awt.event.ActionEvent evento) {
+                public void actionPerformed(ActionEvent evento) {
                     filtro = nombre;
                     mostrarTarjetas();
                 }
@@ -141,30 +150,45 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         return panel;
     }
 
+    /**
+     * Obtiene los cursos del servicio y actualiza la lista.
+     */
     private void cargarCursos() {
         try {
             cursos = cursoServicios.consultarTodosLosCursos();
             mostrarTarjetas();
         } catch (NegocioException evento) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    evento.getMessage(),
-                    "Cursos",
-                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, evento.getMessage(), "Cursos", JOptionPane.ERROR_MESSAGE);
         }
     }
 
+    /**
+     * Muestra las tarjetas que coinciden con el filtro seleccionado.
+     */
     private void mostrarTarjetas() {
         tarjetasCursos.removeAll();
         tarjetasCursos.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+
+        if (cursos == null) {
+            cursos = new ArrayList<>();
+        }
+
         for (CursoDTO curso : cursos) {
-            boolean perteneceAlFiltro = curso.getNombre().toLowerCase(java.util.Locale.ROOT)
-                    .contains(filtro.toLowerCase(java.util.Locale.ROOT));
-            if ("Todos".equals(filtro) || perteneceAlFiltro) {
+            if (curso == null) {
+                continue;
+            }
+            if (curso.getNombre() == null) {
+                continue;
+            }
+
+            String nombreCurso = curso.getNombre().toLowerCase(Locale.ROOT);
+            String filtroSeleccionado = filtro.toLowerCase(Locale.ROOT);
+            if ("Todos".equals(filtro) || nombreCurso.contains(filtroSeleccionado)) {
                 tarjetasCursos.add(crearTarjeta(curso));
             }
         }
-        if (tarjetasCursos.getComponentCount()==0) {
+
+        if (tarjetasCursos.getComponentCount() == 0) {
             JLabel vacio = new JLabel("No hay cursos en esta categoría.", JLabel.CENTER);
             vacio.setForeground(Color.WHITE);
             tarjetasCursos.add(vacio);
@@ -173,12 +197,13 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         contenidoCursos.repaint();
     }
 
-    private JPanel crearTarjeta(final CursoDTO curso) {
+    /**
+     * Crea una tarjeta con la imagen y los horarios disponibles del curso.
+     */
+    private JPanel crearTarjeta(CursoDTO curso) {
         JPanel tarjeta = new JPanel(new BorderLayout(8, 8));
         tarjeta.setBackground(new Color(27, 27, 27));
-        tarjeta.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(68, 68, 68)),
-                BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        tarjeta.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(68, 68, 68)), BorderFactory.createEmptyBorder(12, 12, 12, 12)));
 
         JLabel nombre = new JLabel(curso.getNombre().toUpperCase(), JLabel.CENTER);
         nombre.setForeground(Color.WHITE);
@@ -188,20 +213,27 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
 
         JPanel horarios = new JPanel(new GridLayout(0, 1, 5, 5));
         horarios.setOpaque(false);
-        List<gym.servicios.dto.HorarioDTO> listaHorarios = curso.getHorarios();
+        List<HorarioDTO> listaHorarios = curso.getHorarios();
         if (listaHorarios != null) {
-            for (final gym.servicios.dto.HorarioDTO horario : listaHorarios) {
-                if (horario == null || horario.getFecha() == null
-                        || horario.getHoraInicio() == null || horario.getHoraFin() == null
-                        || horario.getFecha().isBefore(LocalDate.now())
-                        || !horario.getHoraInicio().isBefore(horario.getHoraFin())) {
+            for (HorarioDTO horario : listaHorarios) {
+                if (horario == null) {
+                    continue;
+                }
+                if (horario.getFecha() == null || horario.getHoraInicio() == null
+                        || horario.getHoraFin() == null) {
+                    continue;
+                }
+                if (horario.getFecha().isBefore(LocalDate.now())) {
+                    continue;
+                }
+                if (!horario.getHoraInicio().isBefore(horario.getHoraFin())) {
                     continue;
                 }
                 horarios.add(crearBotonHorario(curso, horario));
             }
         }
         if (horarios.getComponentCount() == 0) {
-            JLabel sinHorarios = new JLabel("No hay horarios próximos disponibles.", JLabel.CENTER);
+            JLabel sinHorarios = new JLabel("No hay horarios proximos disponibles.", JLabel.CENTER);
             sinHorarios.setForeground(Color.LIGHT_GRAY);
             horarios.add(sinHorarios);
         }
@@ -213,26 +245,38 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         return tarjeta;
     }
 
-    private javax.swing.JButton crearBotonHorario(
-            final CursoDTO curso, final gym.servicios.dto.HorarioDTO horario) {
-        String texto = horario.getFecha().format(java.time.format.DateTimeFormatter.ofPattern(
-                "d 'de' MMMM", new java.util.Locale("es", "MX")))
+    /**
+     * Crea el botón que abre la inscripción para un horario.
+     */
+    private JButton crearBotonHorario(CursoDTO curso, HorarioDTO horario) {
+        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("d 'de' MMMM", new Locale("es", "MX"));
+        String texto = horario.getFecha().format(formatoFecha)
                 + ": " + horario.getHoraInicio() + " - " + horario.getHoraFin();
-        javax.swing.JButton elegir = new javax.swing.JButton(texto + "   |   Seleccionar");
+        JButton elegir = new JButton(texto + "   |   Seleccionar");
         elegir.setBackground(new Color(205, 0, 0));
         elegir.setForeground(Color.WHITE);
-        elegir.addActionListener(new java.awt.event.ActionListener() {
+        elegir.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                pantalla_cursos_individual pantalla = new pantalla_cursos_individual(
-                        pantalla_cursos_principal.this, curso, horario,
-                        inscripcionServicios, clienteServicios);
-                ControlNavegacion.obtenerInstancia().abrir(pantalla_cursos_principal.this, pantalla);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_cursos_individual pantalla = new pantalla_cursos_individual(pantalla_cursos_principal.this, curso, horario, inscripcionServicios, clienteServicios);
+                pantalla_cursos_principal.this.setVisible(false);
+                pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                pantalla.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosing(WindowEvent evento) {
+                        pantalla_cursos_principal.this.setVisible(true);
+                    }
+                });
+                pantalla.setLocationRelativeTo(pantalla_cursos_principal.this);
+                pantalla.setVisible(true);
             }
         });
         return elegir;
     }
 
+    /**
+     * Carga la imagen del curso y muestra un texto si no está disponible.
+     */
     private JPanel crearPanelImagen(String ruta) {
         URL recurso = null;
         if (ruta != null) {
@@ -252,28 +296,32 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
             imagen.setText("Sin imagen");
             imagen.setForeground(Color.WHITE);
         }
-        panel.add(imagen, java.awt.BorderLayout.CENTER);
+        panel.add(imagen, BorderLayout.CENTER);
         panel.setBackground(new Color(24, 24, 24));
         panel.setPreferredSize(new Dimension(480, 210));
         return panel;
     }
 
+    /**
+     * Ajusta la imagen para que quepa en la tarjeta.
+     */
     private ImageIcon ajustarImagen(ImageIcon iconoOriginal, int anchoMaximo, int altoMaximo) {
         int anchoOriginal = iconoOriginal.getIconWidth();
         int altoOriginal = iconoOriginal.getIconHeight();
-        double proporcion = Math.min(
-                (double) anchoMaximo / anchoOriginal,
-                (double) altoMaximo / altoOriginal);
+        double proporcion = Math.min((double) anchoMaximo / anchoOriginal, (double) altoMaximo / altoOriginal);
         int ancho = (int) (anchoOriginal * proporcion);
         int alto = (int) (altoOriginal * proporcion);
         Image imagen = iconoOriginal.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
         return new ImageIcon(imagen);
     }
 
+    /**
+     * Busca una imagen conocida según el nombre del curso.
+     */
     private String imagenCurso(CursoDTO curso) {
         String nombre = "";
         if (curso.getNombre() != null) {
-            nombre = curso.getNombre().toLowerCase(java.util.Locale.ROOT);
+            nombre = curso.getNombre().toLowerCase(Locale.ROOT);
         }
 
         if (nombre.contains("spinning")) {
@@ -291,9 +339,21 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         return curso.getImagen();
     }
 
+    /**
+     * Abre el formulario para agregar un curso.
+     */
     private void abrirFormulario() {
         pantalla_cursos_agregar formulario = new pantalla_cursos_agregar(this, cursoServicios);
-        ControlNavegacion.obtenerInstancia().abrir(this, formulario);
+        this.setVisible(false);
+        formulario.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        formulario.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evento) {
+                pantalla_cursos_principal.this.setVisible(true);
+            }
+        });
+        formulario.setLocationRelativeTo(this);
+        formulario.setVisible(true);
     }
 
     void recargarCursos() {
@@ -309,14 +369,14 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jSeparator1 = new javax.swing.JSeparator();
-        btn_cursos_agregar = new javax.swing.JButton();
-        btn_cursos_volver = new javax.swing.JButton();
-        JScrollPane = new javax.swing.JScrollPane();
+        jPanel1 = new JPanel();
+        jLabel1 = new JLabel();
+        jSeparator1 = new JSeparator();
+        btn_cursos_agregar = new JButton();
+        btn_cursos_volver = new JButton();
+        JScrollPane = new JScrollPane();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
@@ -336,18 +396,18 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
         btn_cursos_volver.setForeground(new java.awt.Color(255, 255, 255));
         btn_cursos_volver.setText("Volver");
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        GroupLayout jPanel1Layout = new GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
+            jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1, GroupLayout.Alignment.TRAILING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                    .addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(0, 266, Short.MAX_VALUE)
-                        .addComponent(btn_cursos_agregar, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_cursos_agregar, GroupLayout.PREFERRED_SIZE, 173, GroupLayout.PREFERRED_SIZE)
                         .addGap(121, 121, 121)
-                        .addComponent(btn_cursos_volver, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btn_cursos_volver, GroupLayout.PREFERRED_SIZE, 131, GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(268, 268, 268)
                         .addComponent(jLabel1)
@@ -358,30 +418,30 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(JScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 267, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_cursos_volver, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_cursos_agregar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSeparator1, GroupLayout.PREFERRED_SIZE, 10, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(JScrollPane, GroupLayout.DEFAULT_SIZE, 267, Short.MAX_VALUE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_cursos_volver, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_cursos_agregar, GroupLayout.PREFERRED_SIZE, 32, GroupLayout.PREFERRED_SIZE))
                 .addGap(29, 29, 29))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        GroupLayout layout = new GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -390,11 +450,11 @@ public class pantalla_cursos_principal extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JScrollPane JScrollPane;
-    private javax.swing.JButton btn_cursos_agregar;
-    private javax.swing.JButton btn_cursos_volver;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JSeparator jSeparator1;
+    private JScrollPane JScrollPane;
+    private JButton btn_cursos_agregar;
+    private JButton btn_cursos_volver;
+    private JLabel jLabel1;
+    private JPanel jPanel1;
+    private JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
 }

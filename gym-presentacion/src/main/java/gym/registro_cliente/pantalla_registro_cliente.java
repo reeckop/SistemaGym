@@ -5,7 +5,6 @@
 package gym.registro_cliente;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.login.pantalla_principal;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.interfaces.IClienteServicios;
@@ -83,7 +82,16 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
             // Abrir pantalla de confirmación
             pantalla_registro_cliente2 pantalla = new pantalla_registro_cliente2(cliente, fechaHora, this, pantallaPrincipal);
 
-            ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+            this.setVisible(false);
+            pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosing(java.awt.event.WindowEvent evento) {
+                    pantalla_registro_cliente.this.setVisible(true);
+                }
+            });
+            pantalla.setLocationRelativeTo(this);
+            pantalla.setVisible(true);
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al registrar el cliente: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -91,7 +99,10 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
     }
     
     private void volver() {
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaPrincipal);
+        this.dispose();
+        if (pantallaPrincipal != null) {
+            pantallaPrincipal.setVisible(true);
+        }
     }
 
     /**

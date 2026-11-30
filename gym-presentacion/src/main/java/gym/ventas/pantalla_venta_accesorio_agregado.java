@@ -1,27 +1,30 @@
 package gym.ventas;
 
-import gym.navegacion.ControlNavegacion;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
 import gym.servicios.dto.ProductoDTO;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.File;
 import java.net.URL;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import java.util.Locale;
 
 /**
  *  Confirmación visual de un artículo agregado al carrito.
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_venta_accesorio_agregado extends javax.swing.JFrame {
+public class pantalla_venta_accesorio_agregado extends JFrame {
     private final pantalla_ventas_accesorios pantallaProductos;
 
     public pantalla_venta_accesorio_agregado(pantalla_ventas_accesorios pantallaProductos, ProductoDTO producto, int cantidad) {
@@ -45,7 +48,11 @@ public class pantalla_venta_accesorio_agregado extends javax.swing.JFrame {
         JLabel imagen = new JLabel(cargarIconoProducto(producto, 100, 90));
         imagen.setOpaque(true);
         imagen.setBackground(Color.WHITE);
-        JLabel texto = new JLabel("<html>" + producto.getNombre() + "<br>Cantidad: " + cantidad + "<br>Subtotal: $" + String.format(java.util.Locale.US, "%.2f", producto.getPrecio() * cantidad) + "</html>");
+        String subtotal = String.format(Locale.US, "%.2f", producto.getPrecio() * cantidad);
+        JLabel texto = new JLabel(
+                "<html>" + producto.getNombre()
+                        + "<br>Cantidad: " + cantidad
+                        + "<br>Subtotal: $" + subtotal + "</html>");
         texto.setForeground(Color.WHITE);
         resumen.add(imagen, BorderLayout.WEST);
         resumen.add(texto, BorderLayout.CENTER);
@@ -55,17 +62,23 @@ public class pantalla_venta_accesorio_agregado extends javax.swing.JFrame {
         JPanel botones = new JPanel();
         botones.setBackground(pantalla_ventas_principal.FONDO);
         JButton volver = pantalla_ventas_principal.boton("Volver");
-        volver.addActionListener(new java.awt.event.ActionListener() {
+        volver.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_venta_accesorio_agregado.this, pantallaProductos);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_venta_accesorio_agregado.this.dispose();
+                if (pantallaProductos != null) {
+                    pantallaProductos.setVisible(true);
+                }
             }
         });
         JButton carritoBoton = pantalla_ventas_principal.boton("Ver carrito");
-        carritoBoton.addActionListener(new java.awt.event.ActionListener() {
+        carritoBoton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_venta_accesorio_agregado.this, pantallaProductos);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_venta_accesorio_agregado.this.dispose();
+                if (pantallaProductos != null) {
+                    pantallaProductos.setVisible(true);
+                }
                 pantallaProductos.abrirCarrito();
             }
         });
@@ -89,7 +102,7 @@ public class pantalla_venta_accesorio_agregado extends javax.swing.JFrame {
     private String rutaImagenProducto(ProductoDTO producto) {
         String nombre = "";
         if (producto.getNombre() != null) {
-            nombre = producto.getNombre().toLowerCase(java.util.Locale.ROOT);
+            nombre = producto.getNombre().toLowerCase(Locale.ROOT);
         }
 
         if (nombre.contains("mancuerna") || nombre.contains("dumbbell")) {
@@ -116,7 +129,7 @@ public class pantalla_venta_accesorio_agregado extends javax.swing.JFrame {
     private String imagenCategoria(String categoria) {
         String valor = "";
         if (categoria != null) {
-            valor = categoria.toLowerCase(java.util.Locale.ROOT);
+            valor = categoria.toLowerCase(Locale.ROOT);
         }
         if (valor.contains("suplement") || valor.contains("prote")) {
             return "suplementos.jpg";

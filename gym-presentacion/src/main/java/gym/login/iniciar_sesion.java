@@ -5,7 +5,6 @@
 package gym.login;
 
 import gym.excepciones.NegocioException;
-import gym.navegacion.ControlNavegacion;
 import gym.registrar_empleado.pantalla_registro_empleado;
 import gym.servicios.dto.EmpleadoDTO;
 import gym.servicios.interfaces.IClienteServicios;
@@ -229,7 +228,9 @@ public class iniciar_sesion extends javax.swing.JFrame {
 
     private void btn_registrar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_empleadoActionPerformed
         pantalla_registro_empleado pantalla = new pantalla_registro_empleado(empleadoServicios, empleado, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios);
-        ControlNavegacion.obtenerInstancia().reemplazar(this, pantalla);
+        this.dispose();
+        pantalla.setLocationRelativeTo(null);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_registrar_empleadoActionPerformed
 
     private void btn_iniciar_sesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_iniciar_sesionActionPerformed
@@ -255,11 +256,15 @@ public class iniciar_sesion extends javax.swing.JFrame {
 
             pantalla_principal pantalla = new pantalla_principal(empleado, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios);
 
-            ControlNavegacion.obtenerInstancia().reemplazar(this, pantalla);
+            this.dispose();
+            pantalla.setLocationRelativeTo(null);
+            pantalla.setVisible(true);
 
         } catch (NegocioException e) {
             error_login pantalla = new error_login(empleadoServicios, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios, empleado);
-            ControlNavegacion.obtenerInstancia().reemplazar(this, pantalla);
+            this.dispose();
+            pantalla.setLocationRelativeTo(null);
+            pantalla.setVisible(true);
         }
     }//GEN-LAST:event_btn_iniciar_sesionActionPerformed
 

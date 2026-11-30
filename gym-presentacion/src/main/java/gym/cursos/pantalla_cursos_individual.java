@@ -4,6 +4,21 @@
  */
 package gym.cursos;
 
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.GroupLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JSeparator;
+import javax.swing.JTextField;
+import javax.swing.LayoutStyle;
+import javax.swing.WindowConstants;
+
 import gym.excepciones.NegocioException;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.dto.CursoDTO;
@@ -12,9 +27,15 @@ import gym.servicios.dto.InscripcionDTO;
 import gym.servicios.enums.EstadoInscripcion;
 import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.IInscripcionServicios;
-import gym.servicios.servicios.ClienteServicios;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -22,48 +43,24 @@ import java.util.Locale;
  *
  * @author drago
  */
-public class pantalla_cursos_individual extends javax.swing.JFrame {
+public class pantalla_cursos_individual extends JFrame {
 
     private CursoDTO curso;
     private IInscripcionServicios inscripcionServicios;
     private IClienteServicios clienteServicios;
-    private javax.swing.JComboBox<ClienteDTO> clientes = new javax.swing.JComboBox<>();
-    private java.util.List<HorarioDTO> horarios = java.util.List.of();
-    private javax.swing.JFrame anterior;
-
+    private JComboBox<ClienteDTO> clientes = new JComboBox<>();
+    private List<HorarioDTO> horarios;
+    private JFrame anterior;
     /**
-     * Creates new form pantalla_cursos_individual
+     * Prepara la ventana con el curso y el horario seleccionado.
      */
-    public pantalla_cursos_individual() {
-        initComponents();
-    }
-
-    public pantalla_cursos_individual(
-            javax.swing.JFrame anterior,
-            CursoDTO curso,
-            IInscripcionServicios inscripcionServicios) {
-        this(anterior, curso, primerHorario(curso), inscripcionServicios);
-    }
-
-    public pantalla_cursos_individual(
-            javax.swing.JFrame anterior,
-            CursoDTO curso,
-            HorarioDTO horarioElegido,
-            IInscripcionServicios inscripcionServicios) {
-        this(anterior, curso, horarioElegido, inscripcionServicios, new ClienteServicios());
-    }
-
-    public pantalla_cursos_individual(
-            javax.swing.JFrame anterior,
-            CursoDTO curso,
-            HorarioDTO horarioElegido,
-            IInscripcionServicios inscripcionServicios,
-            IClienteServicios clienteServicios) {
-        this();
+    public pantalla_cursos_individual(JFrame anterior, CursoDTO curso, HorarioDTO horarioElegido, IInscripcionServicios inscripcionServicios, IClienteServicios clienteServicios) {
         this.anterior = anterior;
         this.curso = curso;
         this.inscripcionServicios = inscripcionServicios;
         this.clienteServicios = clienteServicios;
+
+        initComponents();
 
         setTitle("Horarios | " + curso.getNombre());
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -71,70 +68,76 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
         setLocationRelativeTo(anterior);
         nombre_curso.setText(curso.getNombre().toUpperCase());
         if (horarioElegido == null) {
-            horarios = java.util.List.of();
+            horarios = new ArrayList<>();
         } else {
-            horarios = java.util.List.of(horarioElegido);
+            horarios = new ArrayList<>();
+            horarios.add(horarioElegido);
         }
         configurarHorario(0, campo_txt_fecha_hora1, btn_seleccionar1);
         configurarHorario(1, campo_txt_fecha_hora2, btn_seleccionar2);
         campo_txt_fecha_hora2.setVisible(false);
         btn_seleccionar2.setVisible(false);
 
-        javax.swing.JPanel original = (javax.swing.JPanel) getContentPane().getComponent(0);
-        javax.swing.JPanel raiz = new javax.swing.JPanel(new java.awt.BorderLayout());
-        raiz.setBackground(java.awt.Color.BLACK);
-        raiz.add(crearSelectorCliente(), java.awt.BorderLayout.NORTH);
-        raiz.add(original, java.awt.BorderLayout.CENTER);
+        JPanel original = (JPanel) getContentPane().getComponent(0);
+        JPanel raiz = new JPanel(new BorderLayout());
+        raiz.setBackground(Color.BLACK);
+        raiz.add(crearSelectorCliente(), BorderLayout.NORTH);
+        raiz.add(original, BorderLayout.CENTER);
 
-        javax.swing.JButton volver = new javax.swing.JButton("Volver a cursos");
-        volver.setBackground(new java.awt.Color(205, 0, 0));
-        volver.setForeground(java.awt.Color.WHITE);
-        volver.addActionListener(new java.awt.event.ActionListener() {
+        JButton volver = new JButton("Volver a cursos");
+        volver.setBackground(new Color(205, 0, 0));
+        volver.setForeground(Color.WHITE);
+        volver.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                gym.navegacion.ControlNavegacion.obtenerInstancia().regresar(pantalla_cursos_individual.this, anterior);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_cursos_individual.this.dispose();
+                if (anterior != null) {
+                    anterior.setVisible(true);
+                }
             }
         });
-        javax.swing.JPanel pie = new javax.swing.JPanel();
-        pie.setBackground(java.awt.Color.BLACK);
+        JPanel pie = new JPanel();
+        pie.setBackground(Color.BLACK);
         pie.add(volver);
-        raiz.add(pie, java.awt.BorderLayout.SOUTH);
+        raiz.add(pie, BorderLayout.SOUTH);
         setContentPane(raiz);
         cargarClientes();
     }
 
-    private javax.swing.JPanel crearSelectorCliente() {
-        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(12, 0));
-        panel.setBackground(java.awt.Color.BLACK);
-        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 24, 10, 24));
+    /**
+     * Crea el selector para elegir al cliente de la inscripción.
+     */
+    private JPanel crearSelectorCliente() {
+        JPanel panel = new JPanel(new BorderLayout(12, 0));
+        panel.setBackground(Color.BLACK);
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 24, 10, 24));
 
-        javax.swing.JLabel etiqueta = new javax.swing.JLabel("Cliente para inscribir:");
-        etiqueta.setForeground(java.awt.Color.WHITE);
-        panel.add(etiqueta, java.awt.BorderLayout.WEST);
+        JLabel etiqueta = new JLabel("Cliente para inscribir:");
+        etiqueta.setForeground(Color.WHITE);
+        panel.add(etiqueta, BorderLayout.WEST);
 
-        clientes.setBackground(new java.awt.Color(48, 48, 48));
-        clientes.setForeground(java.awt.Color.WHITE);
-        clientes.setRenderer(new javax.swing.DefaultListCellRenderer() {
+        clientes.setBackground(new Color(48, 48, 48));
+        clientes.setForeground(Color.WHITE);
+        clientes.setRenderer(new DefaultListCellRenderer() {
             @Override
-            public java.awt.Component getListCellRendererComponent(
-                    javax.swing.JList<?> lista, Object valor, int indice,
-                    boolean seleccionado, boolean tieneFoco) {
-                javax.swing.JLabel texto = (javax.swing.JLabel) super.getListCellRendererComponent(
-                        lista, valor, indice, seleccionado, tieneFoco);
+            public Component getListCellRendererComponent(JList<?> lista, Object valor, int indice, boolean seleccionado, boolean tieneFoco) {
+                JLabel texto = (JLabel) super.getListCellRendererComponent(lista, valor, indice, seleccionado, tieneFoco);
                 if (valor instanceof ClienteDTO) {
                     ClienteDTO cliente = (ClienteDTO) valor;
-                    texto.setText(cliente.getNombre() + " " + cliente.getApellido()
-                            + " | " + cliente.getIdCliente());
+                    texto.setText(cliente.getNombre() + " " + cliente.getApellido() + " | " + cliente.getIdCliente());
                 } else if (indice == -1) {
                     texto.setText("Selecciona un cliente");
                 }
                 return texto;
             }
         });
-        panel.add(clientes, java.awt.BorderLayout.CENTER);
+        panel.add(clientes, BorderLayout.CENTER);
         return panel;
     }
 
+    /**
+     * Carga los clientes disponibles en el selector.
+     */
     private void cargarClientes() {
         try {
             for (ClienteDTO cliente : clienteServicios.consultarTodosLosClientes()) {
@@ -142,45 +145,35 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
             }
             clientes.setSelectedIndex(-1);
         } catch (NegocioException excepcion) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "No se pudieron cargar los clientes: " + excepcion.getMessage(),
-                    "Clientes",
-                    javax.swing.JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "No se pudieron cargar los clientes: " + excepcion.getMessage(), "Clientes", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    private void configurarHorario(int indice, javax.swing.JTextField campo, javax.swing.JButton boton) {
+    /**
+     * Muestra el horario y prepara su botón de inscripción.
+     */
+    private void configurarHorario(int indice, JTextField campo, JButton boton) {
         if (indice >= horarios.size()) {
             return;
         }
         HorarioDTO horario = horarios.get(indice);
         campo.setEditable(false);
-        campo.setText(horario.getFecha().format(DateTimeFormatter.ofPattern(
-                "d 'de' MMMM", new Locale("es", "MX")))
-                + "   " + horario.getHoraInicio() + " - " + horario.getHoraFin());
-        boton.addActionListener(new java.awt.event.ActionListener() {
+        campo.setText(horario.getFecha().format(DateTimeFormatter.ofPattern("d 'de' MMMM", new Locale("es", "MX"))) + "   " + horario.getHoraInicio() + " - " + horario.getHoraFin());
+        boton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 inscribir(horario);
             }
         });
     }
 
-    private static HorarioDTO primerHorario(CursoDTO curso) {
-        if (curso == null || curso.getHorarios() == null || curso.getHorarios().isEmpty()) {
-            return null;
-        }
-        return curso.getHorarios().get(0);
-    }
-
+    /**
+     * Registra al cliente seleccionado en el horario indicado.
+     */
     private void inscribir(HorarioDTO horario) {
         ClienteDTO clienteSeleccionado = (ClienteDTO) clientes.getSelectedItem();
         if (clienteSeleccionado == null) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Selecciona al cliente que se inscribirá al curso.",
-                    "Inscripción",
-                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Selecciona al cliente que se inscribirá al curso.", "Inscripción", JOptionPane.WARNING_MESSAGE);
             return;
         }
         try {
@@ -191,13 +184,9 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
                     clienteSeleccionado.getIdCliente(),
                     horario);
             inscripcionServicios.registrarInscripcion(inscripcion);
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Inscripción registrada para " + curso.getNombre() + ".");
+            JOptionPane.showMessageDialog(this, "Inscripción registrada para " + curso.getNombre() + ".");
         } catch (NegocioException evento) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    evento.getMessage(),
-                    "No se pudo inscribir",
-                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, evento.getMessage(), "No se pudo inscribir", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -210,15 +199,15 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        nombre_curso = new javax.swing.JLabel();
-        jSeparator1 = new javax.swing.JSeparator();
-        campo_txt_fecha_hora1 = new javax.swing.JTextField();
-        campo_txt_fecha_hora2 = new javax.swing.JTextField();
-        btn_seleccionar1 = new javax.swing.JButton();
-        btn_seleccionar2 = new javax.swing.JButton();
+        jPanel1 = new JPanel();
+        nombre_curso = new JLabel();
+        jSeparator1 = new JSeparator();
+        campo_txt_fecha_hora1 = new JTextField();
+        campo_txt_fecha_hora2 = new JTextField();
+        btn_seleccionar1 = new JButton();
+        btn_seleccionar2 = new JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
@@ -231,13 +220,13 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
         campo_txt_fecha_hora1.setBackground(new java.awt.Color(51, 51, 51));
         campo_txt_fecha_hora1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         campo_txt_fecha_hora1.setForeground(new java.awt.Color(255, 255, 255));
-        campo_txt_fecha_hora1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        campo_txt_fecha_hora1.setHorizontalAlignment(JTextField.CENTER);
         campo_txt_fecha_hora1.setText("9 de septiembre  12:00 - 2:00 PM");
 
         campo_txt_fecha_hora2.setBackground(new java.awt.Color(51, 51, 51));
         campo_txt_fecha_hora2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         campo_txt_fecha_hora2.setForeground(new java.awt.Color(255, 255, 255));
-        campo_txt_fecha_hora2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        campo_txt_fecha_hora2.setHorizontalAlignment(JTextField.CENTER);
         campo_txt_fecha_hora2.setText("9 de septiembre  2:00 - 4:00 PM");
         campo_txt_fecha_hora2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -255,54 +244,54 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
         btn_seleccionar2.setForeground(new java.awt.Color(255, 255, 255));
         btn_seleccionar2.setText("SELECCIONAR");
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        GroupLayout jPanel1Layout = new GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
+            jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1, GroupLayout.Alignment.TRAILING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(300, 300, 300)
                         .addComponent(nombre_curso))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(71, 71, 71)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(campo_txt_fecha_hora1, javax.swing.GroupLayout.DEFAULT_SIZE, 410, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
+                            .addComponent(campo_txt_fecha_hora1, GroupLayout.DEFAULT_SIZE, 410, Short.MAX_VALUE)
                             .addComponent(campo_txt_fecha_hora2))
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(btn_seleccionar1, javax.swing.GroupLayout.DEFAULT_SIZE, 129, Short.MAX_VALUE)
-                            .addComponent(btn_seleccionar2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btn_seleccionar1, GroupLayout.DEFAULT_SIZE, 129, Short.MAX_VALUE)
+                            .addComponent(btn_seleccionar2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(74, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(nombre_curso)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSeparator1, GroupLayout.PREFERRED_SIZE, 10, GroupLayout.PREFERRED_SIZE)
                 .addGap(31, 31, 31)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btn_seleccionar1, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btn_seleccionar1, GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
                     .addComponent(campo_txt_fecha_hora1))
                 .addGap(26, 26, 26)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btn_seleccionar2, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btn_seleccionar2, GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
                     .addComponent(campo_txt_fecha_hora2))
                 .addContainerGap(129, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        GroupLayout layout = new GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -314,12 +303,12 @@ public class pantalla_cursos_individual extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btn_seleccionar1;
-    private javax.swing.JButton btn_seleccionar2;
-    private javax.swing.JTextField campo_txt_fecha_hora1;
-    private javax.swing.JTextField campo_txt_fecha_hora2;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JLabel nombre_curso;
+    private JButton btn_seleccionar1;
+    private JButton btn_seleccionar2;
+    private JTextField campo_txt_fecha_hora1;
+    private JTextField campo_txt_fecha_hora2;
+    private JPanel jPanel1;
+    private JSeparator jSeparator1;
+    private JLabel nombre_curso;
     // End of variables declaration//GEN-END:variables
 }

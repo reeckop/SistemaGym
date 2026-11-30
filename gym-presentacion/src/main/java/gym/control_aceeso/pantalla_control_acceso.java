@@ -5,7 +5,6 @@
 package gym.control_aceeso;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.login.pantalla_principal;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.dto.MembresiaDTO;
@@ -69,7 +68,16 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
 
             pantalla_control_acceso2 pantalla = new pantalla_control_acceso2(cliente, membresia, this, pantallaPrincipal, registroIngresoServicios);
 
-            ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+            this.setVisible(false);
+            pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosing(java.awt.event.WindowEvent evento) {
+                    pantalla_control_acceso.this.setVisible(true);
+                }
+            });
+            pantalla.setLocationRelativeTo(this);
+            pantalla.setVisible(true);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "No se encontro el cliente o ocurrio un error: " + e.getMessage(), "Control de acceso", JOptionPane.ERROR_MESSAGE);
         }
@@ -198,7 +206,10 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaPrincipal);
+        this.dispose();
+        if (pantallaPrincipal != null) {
+            pantallaPrincipal.setVisible(true);
+        }
     }//GEN-LAST:event_btnVolverActionPerformed
 
     

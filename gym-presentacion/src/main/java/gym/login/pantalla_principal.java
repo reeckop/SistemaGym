@@ -5,7 +5,6 @@
 package gym.login;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.control_aceeso.pantalla_control_acceso;
 import gym.membresias.pantalla_membresias;
 import gym.servicios.dto.EmpleadoDTO;
@@ -20,7 +19,6 @@ import gym.ventas.pantalla_ventas_principal;
 import gym.cursos.pantalla_cursos_principal;
 import gym.servicios.interfaces.ICursoServicios;
 import gym.servicios.interfaces.IInscripcionServicios;
-import gym.servicios.servicios.NotificacionSmsServicios;
 
 /**
  * Muestra las opciones principales del sistema del gimnasio.
@@ -249,32 +247,87 @@ public class pantalla_principal extends javax.swing.JFrame {
     private void btn_registro_clienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registro_clienteActionPerformed
         pantalla_registro_cliente pantalla = new pantalla_registro_cliente(clienteServicios, this);
 
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_registro_clienteActionPerformed
 
     private void btn_membresiasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_membresiasActionPerformed
         pantalla_membresias pantalla = new pantalla_membresias(membresiaServicios, this);
 
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_membresiasActionPerformed
 
     private void btn_cursosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cursosActionPerformed
         pantalla_cursos_principal pantalla = new pantalla_cursos_principal(this, cursoServicios, inscripcionServicios, clienteServicios);
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_cursosActionPerformed
 
     private void btn_ventasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ventasActionPerformed
         pantalla_ventas_principal pantalla = new pantalla_ventas_principal(this, productoServicios, ventaServicios, clienteServicios);
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_ventasActionPerformed
 
     private void btn_reportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_reportesActionPerformed
-        ControlNavegacion.obtenerInstancia().abrir(this, new pantalla_reportes(ventaServicios));
+        pantalla_reportes pantalla = new pantalla_reportes(ventaServicios);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_reportesActionPerformed
 
     private void btn_control_accesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_control_accesoActionPerformed
         pantalla_control_acceso pantalla = new pantalla_control_acceso(this, clienteServicios, membresiaServicios, registroIngresoServicios);
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_control_accesoActionPerformed
 
     private void btn_notificacionesActionPerformed(java.awt.event.ActionEvent evt) {

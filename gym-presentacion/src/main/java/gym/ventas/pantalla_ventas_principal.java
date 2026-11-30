@@ -1,6 +1,13 @@
 package gym.ventas;
 
-import gym.navegacion.ControlNavegacion;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.WindowConstants;
+
 import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.IProductoServicios;
 import gym.servicios.interfaces.IVentaServicios;
@@ -10,21 +17,19 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.net.URL;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 /**
  *  Selector de categoría para el flujo de venta.
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_ventas_principal extends javax.swing.JFrame {
+public class pantalla_ventas_principal extends JFrame {
     static final Color FONDO = new Color(17, 17, 17);
     static final Color ROJO = new Color(225, 0, 0);
     static final Color TEXTO = Color.WHITE;
@@ -70,16 +75,19 @@ public class pantalla_ventas_principal extends javax.swing.JFrame {
         JPanel acciones = new JPanel();
         acciones.setBackground(FONDO);
         JButton volver = boton("Volver");
-        volver.addActionListener(new java.awt.event.ActionListener() {
+        volver.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_ventas_principal.this, pantallaAnterior);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_ventas_principal.this.dispose();
+                if (pantallaAnterior != null) {
+                    pantallaAnterior.setVisible(true);
+                }
             }
         });
         carritoBoton = boton("Carrito (" + carrito.obtenerCantidadTotal() + ")");
-        carritoBoton.addActionListener(new java.awt.event.ActionListener() {
+        carritoBoton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 abrirCarrito();
             }
         });
@@ -100,13 +108,22 @@ public class pantalla_ventas_principal extends javax.swing.JFrame {
         tarjeta.add(encabezado, BorderLayout.NORTH);
         tarjeta.add(imagen, BorderLayout.CENTER);
         JButton seleccionar = boton("SELECCIONAR");
-        seleccionar.addActionListener(new java.awt.event.ActionListener() {
+        seleccionar.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 pantalla_ventas_accesorios pantalla = new pantalla_ventas_accesorios(
                         pantalla_ventas_principal.this, categoria,
                         productoServicios, ventaServicios, carrito);
-                ControlNavegacion.obtenerInstancia().abrir(pantalla_ventas_principal.this, pantalla);
+                pantalla_ventas_principal.this.setVisible(false);
+                pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                pantalla.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosing(WindowEvent evento) {
+                        pantalla_ventas_principal.this.setVisible(true);
+                    }
+                });
+                pantalla.setLocationRelativeTo(pantalla_ventas_principal.this);
+                pantalla.setVisible(true);
             }
         });
         tarjeta.add(seleccionar, BorderLayout.SOUTH);
@@ -157,11 +174,22 @@ public class pantalla_ventas_principal extends javax.swing.JFrame {
         actualizarCantidadCarrito();
         pantalla_ventas_carrito pantalla = new pantalla_ventas_carrito(
                 this, carrito, ventaServicios, clienteServicios);
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evento) {
+                pantalla_ventas_principal.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }
 
     void actualizarCantidadCarrito() {
-        if (carritoBoton != null) carritoBoton.setText("Carrito (" + carrito.obtenerCantidadTotal() + ")");
+        if (carritoBoton != null) {
+            carritoBoton.setText("Carrito (" + carrito.obtenerCantidadTotal() + ")");
+        }
     }
 
     IClienteServicios obtenerClienteServicios() {
@@ -169,9 +197,16 @@ public class pantalla_ventas_principal extends javax.swing.JFrame {
     }
 
     void finalizarFlujo(JFrame carritoPantalla, JFrame pagoPantalla) {
-        if (pagoPantalla != null) pagoPantalla.dispose();
-        if (carritoPantalla != null) carritoPantalla.dispose();
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+        if (pagoPantalla != null) {
+            pagoPantalla.dispose();
+        }
+        if (carritoPantalla != null) {
+            carritoPantalla.dispose();
+        }
+        this.dispose();
+        if (pantallaAnterior != null) {
+            pantallaAnterior.setVisible(true);
+        }
     }
 
     static JButton boton(String texto) {

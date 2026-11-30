@@ -5,7 +5,6 @@
 package gym.membresias;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.login.pantalla_principal;
 import gym.servicios.dto.MembresiaDTO;
 import gym.servicios.interfaces.IMembresiaServicios;
@@ -146,7 +145,16 @@ public class pantalla_membresias extends javax.swing.JFrame {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 EditarMembresia pantalla = new EditarMembresia(membresiaServicios, pantalla_membresias.this, membresia);
-                ControlNavegacion.obtenerInstancia().abrir(pantalla_membresias.this, pantalla);
+                pantalla_membresias.this.setVisible(false);
+                pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+                pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent evento) {
+                        pantalla_membresias.this.setVisible(true);
+                    }
+                });
+                pantalla.setLocationRelativeTo(pantalla_membresias.this);
+                pantalla.setVisible(true);
             }
         });
 
@@ -302,11 +310,23 @@ public class pantalla_membresias extends javax.swing.JFrame {
     private void btn_agregar_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_agregar_membresiaActionPerformed
         pantalla_agregar_membresia pantalla = new pantalla_agregar_membresia(membresiaServicios, this);
 
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_membresias.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_agregar_membresiaActionPerformed
 
     private void btn_volver_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_membresiaActionPerformed
-        ControlNavegacion.obtenerInstancia().regresar(this, pantallaPrincipal);
+        this.dispose();
+        if (pantallaPrincipal != null) {
+            pantallaPrincipal.setVisible(true);
+        }
     }//GEN-LAST:event_btn_volver_membresiaActionPerformed
 
     

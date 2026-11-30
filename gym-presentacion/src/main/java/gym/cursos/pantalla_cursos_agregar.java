@@ -1,25 +1,7 @@
 package gym.cursos;
 
-import gym.excepciones.NegocioException;
-import gym.navegacion.ControlNavegacion;
-import gym.servicios.dto.CursoDTO;
-import gym.servicios.dto.HorarioDTO;
-import gym.servicios.interfaces.ICursoServicios;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 import javax.swing.BorderFactory;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
@@ -28,7 +10,29 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.filechooser.FileNameExtensionFilter;
+
+import gym.excepciones.NegocioException;
+import gym.servicios.dto.CursoDTO;
+import gym.servicios.dto.HorarioDTO;
+import gym.servicios.interfaces.ICursoServicios;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.DateTimeException;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.text.Normalizer;
 import org.bson.types.ObjectId;
 
 /**
@@ -80,7 +84,7 @@ public class pantalla_cursos_agregar extends JFrame {
 
         JLabel titulo = new JLabel("AGREGAR CURSO", JLabel.CENTER);
         titulo.setForeground(Color.WHITE);
-        titulo.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 26));
+        titulo.setFont(new Font("Arial", Font.BOLD, 26));
         fondo.add(titulo, BorderLayout.NORTH);
 
         JPanel campos = new JPanel(new GridLayout(0, 2, 12, 12));
@@ -120,7 +124,10 @@ public class pantalla_cursos_agregar extends JFrame {
         botonVolver.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_cursos_agregar.this, pantallaAnterior);
+                pantalla_cursos_agregar.this.dispose();
+                if (pantallaAnterior != null) {
+                    pantallaAnterior.setVisible(true);
+                }
             }
         });
         acciones.add(botonAceptar);
@@ -134,7 +141,7 @@ public class pantalla_cursos_agregar extends JFrame {
         comboDisciplina.setForeground(Color.WHITE);
         comboDisciplina.setSelectedItem("Box");
 
-        java.awt.Component editor = comboDisciplina.getEditor().getEditorComponent();
+        Component editor = comboDisciplina.getEditor().getEditorComponent();
         if (editor instanceof JTextField) {
             editor.setBackground(new Color(40, 40, 40));
             editor.setForeground(Color.WHITE);
@@ -199,14 +206,14 @@ public class pantalla_cursos_agregar extends JFrame {
         if (texto == null) {
             return "";
         }
-        String sinAcentos = java.text.Normalizer.normalize(
+        String sinAcentos = Normalizer.normalize(
                 texto.trim().replaceAll("\\s+", " "),
-                java.text.Normalizer.Form.NFD)
+                Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");
         return sinAcentos.toLowerCase(Locale.ROOT);
     }
 
-    private void agregarCampo(JPanel panel, String texto, java.awt.Component campo) {
+    private void agregarCampo(JPanel panel, String texto, Component campo) {
         JLabel etiqueta = new JLabel(texto);
         etiqueta.setForeground(Color.WHITE);
         panel.add(etiqueta);
@@ -244,9 +251,6 @@ public class pantalla_cursos_agregar extends JFrame {
             if (nombre.length() > 60) {
                 throw new IllegalArgumentException("El nombre del curso no puede superar 60 caracteres.");
             }
-            if (!tieneLetras(nombre)) {
-                throw new IllegalArgumentException("El nombre del curso debe incluir letras.");
-            }
 
             String disciplina = obtenerDisciplina();
             if (disciplina.isEmpty()) {
@@ -254,9 +258,6 @@ public class pantalla_cursos_agregar extends JFrame {
             }
             if (disciplina.length() > 40) {
                 throw new IllegalArgumentException("La disciplina no puede superar 40 caracteres.");
-            }
-            if (!tieneLetras(disciplina)) {
-                throw new IllegalArgumentException("La disciplina debe incluir letras.");
             }
 
             double precio = Double.parseDouble(campoPrecio.getText().trim());
@@ -283,11 +284,14 @@ public class pantalla_cursos_agregar extends JFrame {
             agregarDisciplinaSiNoExiste(disciplina);
 
             JOptionPane.showMessageDialog(this, "Curso guardado correctamente.");
-            pantallaAnterior.recargarCursos();
-            ControlNavegacion.obtenerInstancia().regresar(this, pantallaAnterior);
+            if (pantallaAnterior != null) {
+                pantallaAnterior.recargarCursos();
+                pantallaAnterior.setVisible(true);
+            }
+            this.dispose();
         } catch (NumberFormatException evento) {
             mostrarError("Precio y cupo deben ser números válidos.");
-        } catch (java.time.DateTimeException evento) {
+        } catch (DateTimeException evento) {
             mostrarError("Usa una fecha AAAA-MM-DD y horas HH:mm.");
         } catch (IllegalArgumentException evento) {
             mostrarError(evento.getMessage());
@@ -311,14 +315,6 @@ public class pantalla_cursos_agregar extends JFrame {
         }
     }
 
-    private boolean tieneLetras(String texto) {
-        for (int indice = 0; indice < texto.length(); indice++) {
-            if (Character.isLetter(texto.charAt(indice))) {
-                return true;
-            }
-        }
-        return false;
-    }
 
     private List<HorarioDTO> crearHorarios(LocalDate fechaInicial, LocalTime horaInicio, LocalTime horaFin) {
         List<HorarioDTO> horarios = new ArrayList<>();

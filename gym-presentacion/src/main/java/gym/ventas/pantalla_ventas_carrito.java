@@ -1,6 +1,18 @@
 package gym.ventas;
 
-import gym.navegacion.ControlNavegacion;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.WindowConstants;
+
 import gym.excepciones.NegocioException;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.interfaces.IVentaServicios;
@@ -12,23 +24,19 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
+import java.awt.Component;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.Locale;
 
 /**
  *  Revisión de productos, cliente y total antes del pago.
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_ventas_carrito extends javax.swing.JFrame {
+public class pantalla_ventas_carrito extends JFrame {
     private final pantalla_ventas_principal pantallaPrincipal;
     private final CarritoVentas carrito;
     private final IVentaServicios ventaServicios;
@@ -120,17 +128,20 @@ public class pantalla_ventas_carrito extends javax.swing.JFrame {
         acciones.setBackground(pantalla_ventas_principal.FONDO);
         JButton pagar = pantalla_ventas_principal.boton("+ ACEPTAR");
         pagar.setEnabled(!carrito.estaVacio());
-        pagar.addActionListener(new java.awt.event.ActionListener() {
+        pagar.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 abrirPago();
             }
         });
         JButton agregarMas = pantalla_ventas_principal.boton("Agregar más");
-        agregarMas.addActionListener(new java.awt.event.ActionListener() {
+        agregarMas.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_ventas_carrito.this, pantallaPrincipal);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_ventas_carrito.this.dispose();
+                if (pantallaPrincipal != null) {
+                    pantallaPrincipal.setVisible(true);
+                }
             }
         });
         acciones.add(pagar);
@@ -144,11 +155,11 @@ public class pantalla_ventas_carrito extends javax.swing.JFrame {
         for (CarritoVentas.Item item : carrito.obtenerItems()) {
             resumen.append(item.getProducto().getNombre())
                     .append("  x").append(item.getCantidad())
-                    .append("   $").append(String.format(java.util.Locale.US, "%.2f", item.obtenerSubtotal()))
+                    .append("   $").append(String.format(Locale.US, "%.2f", item.obtenerSubtotal()))
                     .append('\n');
         }
         productos.setText(resumen.toString());
-        total.setText(String.format(java.util.Locale.US, "$%.2f", carrito.obtenerTotal()));
+        total.setText(String.format(Locale.US, "$%.2f", carrito.obtenerTotal()));
     }
 
     private void abrirPago() {
@@ -159,7 +170,16 @@ public class pantalla_ventas_carrito extends javax.swing.JFrame {
         }
         pantalla_metodos_pago pantalla = new pantalla_metodos_pago(
                 this, pantallaPrincipal, ventaServicios, carrito, idCliente);
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evento) {
+                pantalla_ventas_carrito.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }
 
     private void cargarClientes() {
@@ -169,11 +189,11 @@ public class pantalla_ventas_carrito extends javax.swing.JFrame {
             }
             clientes.setSelectedIndex(-1);
         } catch (NegocioException excepcion) {
-            javax.swing.JOptionPane.showMessageDialog(
+            JOptionPane.showMessageDialog(
                     this,
                     "No se pudieron cargar los clientes. La venta podrá continuar sin cliente.",
                     "Clientes no disponibles",
-                    javax.swing.JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -182,7 +202,7 @@ public class pantalla_ventas_carrito extends javax.swing.JFrame {
         clientes.setForeground(Color.WHITE);
         clientes.setRenderer(new DefaultListCellRenderer() {
             @Override
-            public java.awt.Component getListCellRendererComponent(
+            public Component getListCellRendererComponent(
                     JList<?> lista, Object valor, int indice,
                     boolean seleccionado, boolean tieneFoco) {
                 JLabel etiqueta = (JLabel) super.getListCellRendererComponent(

@@ -4,7 +4,6 @@
  */
 package gym.login;
 
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.EmpleadoDTO;
 import gym.servicios.interfaces.IClienteServicios;
 import gym.servicios.interfaces.ICursoServicios;
@@ -144,7 +143,9 @@ public class error_login extends javax.swing.JFrame {
 
     private void btn_volverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volverActionPerformed
         iniciar_sesion pantalla = new iniciar_sesion(empleadoServicios, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios, empleado);
-        ControlNavegacion.obtenerInstancia().reemplazar(this, pantalla);
+        this.dispose();
+        pantalla.setLocationRelativeTo(null);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_volverActionPerformed
 
     

@@ -5,7 +5,6 @@
 package gym.registro_cliente;
 
 
-import gym.navegacion.ControlNavegacion;
 import gym.login.pantalla_principal;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.dto.MembresiaDTO;
@@ -395,7 +394,16 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
     private void btn_acepar_registro3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_acepar_registro3ActionPerformed
         pantalla_registro_cliente4 pantalla = new pantalla_registro_cliente4(cliente, membresia, pantallaAnterior, pantallaPrincipal);
 
-        ControlNavegacion.obtenerInstancia().abrir(this, pantalla);
+        this.setVisible(false);
+        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                pantalla_registro_cliene3.this.setVisible(true);
+            }
+        });
+        pantalla.setLocationRelativeTo(this);
+        pantalla.setVisible(true);
     }//GEN-LAST:event_btn_acepar_registro3ActionPerformed
 
     private void txtBeneficio1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBeneficio1ActionPerformed

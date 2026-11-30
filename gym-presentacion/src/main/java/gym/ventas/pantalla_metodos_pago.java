@@ -1,7 +1,13 @@
 package gym.ventas;
 
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+
 import gym.excepciones.NegocioException;
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.MetodoPagoDTO;
 import gym.servicios.dto.PagoDTO;
 import gym.servicios.dto.DetalleVentaDTO;
@@ -14,13 +20,12 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.time.LocalDateTime;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import org.bson.types.ObjectId;
 
 /**
@@ -28,7 +33,7 @@ import org.bson.types.ObjectId;
  *
  * @author PC GAMER MASTER RACE
  */
-public class pantalla_metodos_pago extends javax.swing.JFrame {
+public class pantalla_metodos_pago extends JFrame {
     private final StripeSimulado pasarelaPago = new StripeSimulado();
     private final pantalla_ventas_carrito pantallaCarrito;
     private final pantalla_ventas_principal pantallaPrincipal;
@@ -37,9 +42,7 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
     private final String idCliente;
     private boolean procesando;
 
-    public pantalla_metodos_pago(pantalla_ventas_carrito pantallaCarrito,
-            pantalla_ventas_principal pantallaPrincipal, IVentaServicios ventaServicios,
-            CarritoVentas carrito, String idCliente) {
+    public pantalla_metodos_pago(pantalla_ventas_carrito pantallaCarrito, pantalla_ventas_principal pantallaPrincipal, IVentaServicios ventaServicios, CarritoVentas carrito, String idCliente) {
         this.pantallaCarrito = pantallaCarrito;
         this.pantallaPrincipal = pantallaPrincipal;
         this.ventaServicios = ventaServicios;
@@ -67,16 +70,16 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
         metodos.setBackground(pantalla_ventas_principal.FONDO);
         metodos.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         JButton efectivo = crearBotonMetodo("Efectivo");
-        efectivo.addActionListener(new java.awt.event.ActionListener() {
+        efectivo.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 procesarPago("Efectivo");
             }
         });
         JButton tarjeta = crearBotonMetodo("Tarjeta (simular Stripe)");
-        tarjeta.addActionListener(new java.awt.event.ActionListener() {
+        tarjeta.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
+            public void actionPerformed(ActionEvent evento) {
                 procesarPago("Tarjeta");
             }
         });
@@ -86,15 +89,18 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
 
         JPanel abajo = new JPanel(new BorderLayout());
         abajo.setBackground(pantalla_ventas_principal.FONDO);
-        JLabel monto = new JLabel(String.format(java.util.Locale.US, "Total a pagar: $%.2f", carrito.obtenerTotal()));
+        JLabel monto = new JLabel(String.format(Locale.US, "Total a pagar: $%.2f", carrito.obtenerTotal()));
         monto.setForeground(Color.WHITE);
         monto.setFont(new Font("Arial", Font.BOLD, 18));
         monto.setBorder(BorderFactory.createEmptyBorder(0, 24, 12, 0));
         JButton volver = pantalla_ventas_principal.boton("Volver");
-        volver.addActionListener(new java.awt.event.ActionListener() {
+        volver.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent evento) {
-                ControlNavegacion.obtenerInstancia().regresar(pantalla_metodos_pago.this, pantallaCarrito);
+            public void actionPerformed(ActionEvent evento) {
+                pantalla_metodos_pago.this.dispose();
+                if (pantallaCarrito != null) {
+                    pantallaCarrito.setVisible(true);
+                }
             }
         });
         JPanel derecha = new JPanel();
@@ -117,16 +123,15 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
     }
 
     private void procesarPago(String nombreMetodo) {
-        if (procesando) return;
+        if (procesando) {
+            return;
+        }
         procesando = true;
         try {
             boolean simularAprobacion = true;
             if ("Tarjeta".equals(nombreMetodo)) {
                 Object[] opciones = {"Simular aprobación", "Simular rechazo", "Cancelar"};
-                int resultado = JOptionPane.showOptionDialog(this,
-                        "Stripe está en modo simulado; no se realizará ningún cobro real.",
-                        "Simulación de tarjeta", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
-                        null, opciones, opciones[0]);
+                int resultado = JOptionPane.showOptionDialog(this, "modo simulado; no se realizará ningún cobro real.", "Simulación de tarjeta", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
                 if (resultado == 2 || resultado == JOptionPane.CLOSED_OPTION) {
                     procesando = false;
                     return;
@@ -136,9 +141,7 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
             ResultadoPago resultadoPago = pasarelaPago.procesar(carrito.obtenerTotal(), simularAprobacion);
             if (resultadoPago == ResultadoPago.RECHAZADO) {
                 procesando = false;
-                JOptionPane.showMessageDialog(this,
-                        "Pago rechazado por Stripe (simulación). No se registró la venta ni se modificó el stock.",
-                        "Pago rechazado", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Pago rechazado. No se registró la venta ni se modificó el stock.", "Pago rechazado", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
@@ -148,10 +151,9 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
             pago.setFechaHora(LocalDateTime.now());
             pago.setEstado(EstadoPago.COMPLETADO);
             pago.setMetodoPago(new MetodoPagoDTO(new ObjectId().toHexString(), nombreMetodo));
-            java.util.List<DetalleVentaDTO> detalles = new java.util.ArrayList<>();
+            List<DetalleVentaDTO> detalles = new ArrayList<>();
             for (CarritoVentas.Item item : carrito.obtenerItems()) {
-                detalles.add(new DetalleVentaDTO(item.getProducto(), item.getCantidad(),
-                        item.getProducto().getPrecio(), item.obtenerSubtotal()));
+                detalles.add(new DetalleVentaDTO(item.getProducto(), item.getCantidad(), item.getProducto().getPrecio(), item.obtenerSubtotal()));
             }
             String clienteDeLaVenta = idCliente;
             if (clienteDeLaVenta != null && clienteDeLaVenta.isBlank()) {
@@ -159,17 +161,19 @@ public class pantalla_metodos_pago extends javax.swing.JFrame {
             }
             ventaServicios.procesarVenta(clienteDeLaVenta, detalles, pago);
 
-            JOptionPane.showMessageDialog(this,
-                    "¡Pago registrado correctamente!\nTotal: " + String.format(java.util.Locale.US, "$%.2f", carrito.obtenerTotal()),
-                    "Venta completada", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "¡Pago registrado correctamente!\nTotal: "
+                            + String.format(Locale.US, "$%.2f", carrito.obtenerTotal()),
+                    "Venta completada",
+                    JOptionPane.INFORMATION_MESSAGE);
             pantallaPrincipal.finalizarFlujo(pantallaCarrito, this);
         } catch (NegocioException e) {
             procesando = false;
             JOptionPane.showMessageDialog(this, e.getMessage(), "No se pudo completar la venta", JOptionPane.ERROR_MESSAGE);
         } catch (RuntimeException e) {
             procesando = false;
-            JOptionPane.showMessageDialog(this, "Ocurrió un error al procesar la venta: " + e.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ocurrió un error al procesar la venta: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

@@ -5,7 +5,6 @@
 package gym.registro_cliente;
 
 import gym.login.pantalla_principal;
-import gym.navegacion.ControlNavegacion;
 import gym.servicios.dto.ClienteDTO;
 import gym.servicios.dto.MembresiaDTO;
 import gym.servicios.interfaces.IClienteServicios;
@@ -77,7 +76,10 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this,"¡Pago simulado aprobado!\nLa membresía ha sido asignada al cliente.", "Pago exitoso", JOptionPane.INFORMATION_MESSAGE);
 
                 // Regresar a la pantalla principal
-                ControlNavegacion.obtenerInstancia().regresar(this, pantallaPrincipal);
+                this.dispose();
+                if (pantallaPrincipal != null) {
+                    pantallaPrincipal.setVisible(true);
+                }
 
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(this, "Error al procesar el pago: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -200,7 +202,10 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_tarjetaActionPerformed
 
     private void btn_volver4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver4ActionPerformed
-       ControlNavegacion.obtenerInstancia().regresar(this, pantallaPrincipal);
+       this.dispose();
+       if (pantallaPrincipal != null) {
+           pantallaPrincipal.setVisible(true);
+       }
     }//GEN-LAST:event_btn_volver4ActionPerformed
 
     

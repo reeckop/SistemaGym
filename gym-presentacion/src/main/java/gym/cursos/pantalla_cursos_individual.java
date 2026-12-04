@@ -25,8 +25,7 @@ import gym.servicios.dto.CursoDTO;
 import gym.servicios.dto.HorarioDTO;
 import gym.servicios.dto.InscripcionDTO;
 import gym.servicios.enums.EstadoInscripcion;
-import gym.servicios.interfaces.IClienteServicios;
-import gym.servicios.interfaces.IInscripcionServicios;
+import gym.navegacion.ControlNavegacion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -46,19 +45,17 @@ import java.util.Locale;
 public class pantalla_cursos_individual extends JFrame {
 
     private CursoDTO curso;
-    private IInscripcionServicios inscripcionServicios;
-    private IClienteServicios clienteServicios;
+    private final ControlNavegacion controlNavegacion;
     private JComboBox<ClienteDTO> clientes = new JComboBox<>();
     private List<HorarioDTO> horarios;
     private JFrame anterior;
     /**
      * Prepara la ventana con el curso y el horario seleccionado.
      */
-    public pantalla_cursos_individual(JFrame anterior, CursoDTO curso, HorarioDTO horarioElegido, IInscripcionServicios inscripcionServicios, IClienteServicios clienteServicios) {
+    public pantalla_cursos_individual(JFrame anterior, CursoDTO curso, HorarioDTO horarioElegido, ControlNavegacion controlNavegacion) {
         this.anterior = anterior;
         this.curso = curso;
-        this.inscripcionServicios = inscripcionServicios;
-        this.clienteServicios = clienteServicios;
+        this.controlNavegacion = controlNavegacion;
 
         initComponents();
 
@@ -94,10 +91,7 @@ public class pantalla_cursos_individual extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_cursos_individual.this.dispose();
-                if (anterior != null) {
-                    anterior.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_cursos_individual.this, anterior);
             }
         });
         JPanel pie = new JPanel();
@@ -153,7 +147,7 @@ public class pantalla_cursos_individual extends JFrame {
      */
     private void cargarClientes() {
         try {
-            for (ClienteDTO cliente : clienteServicios.consultarTodosLosClientes()) {
+            for (ClienteDTO cliente : controlNavegacion.cargarClientes()) {
                 clientes.addItem(cliente);
             }
             clientes.setSelectedIndex(-1);
@@ -200,7 +194,7 @@ public class pantalla_cursos_individual extends JFrame {
                     EstadoInscripcion.ACTIVA,
                     clienteSeleccionado.getIdCliente(),
                     horario);
-            inscripcionServicios.registrarInscripcion(inscripcion);
+            controlNavegacion.inscribirCliente(inscripcion);
             JOptionPane.showMessageDialog(this, "Inscripción registrada para " + curso.getNombre() + ".");
         } catch (NegocioException evento) {
             JOptionPane.showMessageDialog(this, evento.getMessage(), "No se pudo inscribir", JOptionPane.WARNING_MESSAGE);

@@ -13,8 +13,7 @@ import javax.swing.SpinnerNumberModel;
 
 import gym.excepciones.NegocioException;
 import gym.servicios.dto.ProductoDTO;
-import gym.servicios.interfaces.IProductoServicios;
-import gym.servicios.interfaces.IVentaServicios;
+import gym.navegacion.ControlNavegacion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -37,8 +36,7 @@ import java.util.Locale;
 public class pantalla_ventas_accesorios extends JFrame {
     private final pantalla_ventas_principal pantallaPrincipal;
     private final String categoria;
-    private final IProductoServicios productoServicios;
-    private final IVentaServicios ventaServicios;
+    private final ControlNavegacion controlNavegacion;
     private final CarritoVentas carrito;
     private JPanel productos;
     private JButton carritoBoton;
@@ -47,15 +45,13 @@ public class pantalla_ventas_accesorios extends JFrame {
      * Crea una instancia de pantalla ventas accesorios.
      * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
      * @param categoria valor de categoria que se utilizará en la operación.
-     * @param productoServicios valor de producto servicios que se utilizará en la operación.
-     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param controlNavegacion controlador de operaciones y pantallas
      * @param carrito valor de carrito que se utilizará en la operación.
      */
-    public pantalla_ventas_accesorios(pantalla_ventas_principal pantallaPrincipal, String categoria, IProductoServicios productoServicios, IVentaServicios ventaServicios, CarritoVentas carrito) {
+    public pantalla_ventas_accesorios(pantalla_ventas_principal pantallaPrincipal, String categoria, ControlNavegacion controlNavegacion, CarritoVentas carrito) {
         this.pantallaPrincipal = pantallaPrincipal;
         this.categoria = categoria;
-        this.productoServicios = productoServicios;
-        this.ventaServicios = ventaServicios;
+        this.controlNavegacion = controlNavegacion;
         this.carrito = carrito;
         construirPantalla();
         cargarProductos();
@@ -97,10 +93,7 @@ public class pantalla_ventas_accesorios extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_ventas_accesorios.this.dispose();
-                if (pantallaPrincipal != null) {
-                    pantallaPrincipal.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_ventas_accesorios.this, pantallaPrincipal);
             }
         });
         carritoBoton = pantalla_ventas_principal.boton("Carrito (" + carrito.obtenerCantidadTotal() + ")");
@@ -125,7 +118,7 @@ public class pantalla_ventas_accesorios extends JFrame {
      */
     private void cargarProductos() {
         try {
-            List<ProductoDTO> catalogo = productoServicios.consultarTodosLosProductos();
+            List<ProductoDTO> catalogo = controlNavegacion.cargarProductos();
             List<ProductoDTO> filtrados = new ArrayList<>();
             for (ProductoDTO producto : catalogo) {
                 if (categoriaCoincide(producto.getCategoria())) {
@@ -364,9 +357,7 @@ public class pantalla_ventas_accesorios extends JFrame {
      * Abre carrito.
      */
     void abrirCarrito() {
-        pantalla_ventas_carrito pantalla = new pantalla_ventas_carrito(pantallaPrincipal, carrito, ventaServicios, pantallaPrincipal.obtenerClienteServicios());
-        this.dispose();
-        pantalla.setLocationRelativeTo(null);
-        pantalla.setVisible(true);
+        dispose();
+        controlNavegacion.abrirCarrito(pantallaPrincipal, carrito);
     }
 }

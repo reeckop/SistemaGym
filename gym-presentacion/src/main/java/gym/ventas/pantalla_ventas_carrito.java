@@ -15,8 +15,7 @@ import javax.swing.WindowConstants;
 
 import gym.excepciones.NegocioException;
 import gym.servicios.dto.ClienteDTO;
-import gym.servicios.interfaces.IVentaServicios;
-import gym.servicios.interfaces.IClienteServicios;
+import gym.navegacion.ControlNavegacion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -27,8 +26,6 @@ import java.awt.Insets;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.util.Locale;
 
 /**
@@ -39,8 +36,7 @@ import java.util.Locale;
 public class pantalla_ventas_carrito extends JFrame {
     private final pantalla_ventas_principal pantallaPrincipal;
     private final CarritoVentas carrito;
-    private final IVentaServicios ventaServicios;
-    private final IClienteServicios clienteServicios;
+    private final ControlNavegacion controlNavegacion;
     private final JComboBox<ClienteDTO> clientes = new JComboBox<>();
     private final JTextArea productos = new JTextArea(8, 30);
     private final JLabel descuento = new JLabel("$0.00");
@@ -50,14 +46,12 @@ public class pantalla_ventas_carrito extends JFrame {
      * Crea una instancia de pantalla ventas carrito.
      * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
      * @param carrito valor de carrito que se utilizará en la operación.
-     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
-     * @param clienteServicios valor de cliente servicios que se utilizará en la operación.
+     * @param controlNavegacion controlador de operaciones y pantallas
      */
-    public pantalla_ventas_carrito(pantalla_ventas_principal pantallaPrincipal, CarritoVentas carrito, IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
+    public pantalla_ventas_carrito(pantalla_ventas_principal pantallaPrincipal, CarritoVentas carrito, ControlNavegacion controlNavegacion) {
         this.pantallaPrincipal = pantallaPrincipal;
         this.carrito = carrito;
-        this.ventaServicios = ventaServicios;
-        this.clienteServicios = clienteServicios;
+        this.controlNavegacion = controlNavegacion;
         construirPantalla();
         cargarClientes();
         actualizarResumen();
@@ -156,10 +150,7 @@ public class pantalla_ventas_carrito extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_ventas_carrito.this.dispose();
-                if (pantallaPrincipal != null) {
-                    pantallaPrincipal.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_ventas_carrito.this, pantallaPrincipal);
             }
         });
         acciones.add(pagar);
@@ -192,22 +183,7 @@ public class pantalla_ventas_carrito extends JFrame {
         if (clienteSeleccionado != null) {
             idCliente = clienteSeleccionado.getIdCliente();
         }
-        pantalla_metodos_pago pantalla = new pantalla_metodos_pago(
-                this, pantallaPrincipal, ventaServicios, carrito, idCliente);
-        this.setVisible(false);
-        pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        pantalla.addWindowListener(new WindowAdapter() {
-            /**
-             * Maneja el cierre de la ventana.
-             * @param evento evento que activa el método.
-             */
-            @Override
-            public void windowClosing(WindowEvent evento) {
-                pantalla_ventas_carrito.this.setVisible(true);
-            }
-        });
-        pantalla.setLocationRelativeTo(this);
-        pantalla.setVisible(true);
+        controlNavegacion.abrirPago(this, pantallaPrincipal, carrito, idCliente);
     }
 
     /**
@@ -215,7 +191,7 @@ public class pantalla_ventas_carrito extends JFrame {
      */
     private void cargarClientes() {
         try {
-            for (ClienteDTO cliente : clienteServicios.consultarTodosLosClientes()) {
+            for (ClienteDTO cliente : controlNavegacion.cargarClientes()) {
                 clientes.addItem(cliente);
             }
             clientes.setSelectedIndex(-1);

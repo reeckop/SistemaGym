@@ -19,6 +19,7 @@ import gym.ventas.pantalla_ventas_principal;
 import gym.cursos.pantalla_cursos_principal;
 import gym.servicios.interfaces.ICursoServicios;
 import gym.servicios.interfaces.IInscripcionServicios;
+import gym.navegacion.ControlNavegacion;
 
 /**
  * Muestra las opciones principales del sistema del gimnasio.
@@ -36,6 +37,7 @@ public class pantalla_principal extends javax.swing.JFrame {
     private final IVentaServicios ventaServicios;
     private final ICursoServicios cursoServicios;
     private final IInscripcionServicios inscripcionServicios;
+    private final ControlNavegacion controlNavegacion;
 
     /**
      * Creates new form pantalla_principal
@@ -50,6 +52,8 @@ public class pantalla_principal extends javax.swing.JFrame {
         this.ventaServicios = ventaServicios;
         this.cursoServicios = cursoServicios;
         this.inscripcionServicios = inscripcionServicios;
+        this.controlNavegacion = new ControlNavegacion(cursoServicios, inscripcionServicios,
+                clienteServicios, productoServicios, ventaServicios);
 
         setLocationRelativeTo(null);
 
@@ -323,21 +327,7 @@ public class pantalla_principal extends javax.swing.JFrame {
      * @param evt evento que activa el método.
      */
     private void btn_cursosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cursosActionPerformed
-        pantalla_cursos_principal pantalla = new pantalla_cursos_principal(this, cursoServicios, inscripcionServicios, clienteServicios);
-        this.setVisible(false);
-        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
-            /**
-             * Maneja el cierre de la ventana.
-             * @param evento evento que activa el método.
-             */
-            @Override
-            public void windowClosing(java.awt.event.WindowEvent evento) {
-                pantalla_principal.this.setVisible(true);
-            }
-        });
-        pantalla.setLocationRelativeTo(this);
-        pantalla.setVisible(true);
+        controlNavegacion.abrirCursos(this);
     }//GEN-LAST:event_btn_cursosActionPerformed
 
     /**
@@ -345,21 +335,7 @@ public class pantalla_principal extends javax.swing.JFrame {
      * @param evt evento que activa el método.
      */
     private void btn_ventasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ventasActionPerformed
-        pantalla_ventas_principal pantalla = new pantalla_ventas_principal(this, productoServicios, ventaServicios, clienteServicios);
-        this.setVisible(false);
-        pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
-            /**
-             * Maneja el cierre de la ventana.
-             * @param evento evento que activa el método.
-             */
-            @Override
-            public void windowClosing(java.awt.event.WindowEvent evento) {
-                pantalla_principal.this.setVisible(true);
-            }
-        });
-        pantalla.setLocationRelativeTo(this);
-        pantalla.setVisible(true);
+        controlNavegacion.abrirVentas(this);
     }//GEN-LAST:event_btn_ventasActionPerformed
 
     /**

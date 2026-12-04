@@ -8,9 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
-import gym.servicios.interfaces.IClienteServicios;
-import gym.servicios.interfaces.IProductoServicios;
-import gym.servicios.interfaces.IVentaServicios;
+import gym.navegacion.ControlNavegacion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -19,8 +17,6 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.io.File;
 import java.net.URL;
 
@@ -35,24 +31,18 @@ public class pantalla_ventas_principal extends JFrame {
     static final Color TEXTO = Color.WHITE;
 
     private final JFrame pantallaAnterior;
-    private final IProductoServicios productoServicios;
-    private final IClienteServicios clienteServicios;
-    private final IVentaServicios ventaServicios;
+    private final ControlNavegacion controlNavegacion;
     private final CarritoVentas carrito = new CarritoVentas();
     private JButton carritoBoton;
 
     /**
      * Crea una instancia de pantalla ventas principal.
      * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
-     * @param productoServicios valor de producto servicios que se utilizará en la operación.
-     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
-     * @param clienteServicios valor de cliente servicios que se utilizará en la operación.
+     * @param controlNavegacion controlador de operaciones y pantallas
      */
-    public pantalla_ventas_principal(JFrame pantallaAnterior, IProductoServicios productoServicios, IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
+    public pantalla_ventas_principal(JFrame pantallaAnterior, ControlNavegacion controlNavegacion) {
         this.pantallaAnterior = pantallaAnterior;
-        this.productoServicios = productoServicios;
-        this.ventaServicios = ventaServicios;
-        this.clienteServicios = clienteServicios;
+        this.controlNavegacion = controlNavegacion;
         construirPantalla();
     }
 
@@ -92,10 +82,7 @@ public class pantalla_ventas_principal extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_ventas_principal.this.dispose();
-                if (pantallaAnterior != null) {
-                    pantallaAnterior.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_ventas_principal.this, pantallaAnterior);
             }
         });
         carritoBoton = boton("Carrito (" + carrito.obtenerCantidadTotal() + ")");
@@ -140,23 +127,7 @@ public class pantalla_ventas_principal extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_ventas_accesorios pantalla = new pantalla_ventas_accesorios(
-                        pantalla_ventas_principal.this, categoria,
-                        productoServicios, ventaServicios, carrito);
-                pantalla_ventas_principal.this.setVisible(false);
-                pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                pantalla.addWindowListener(new WindowAdapter() {
-                    /**
-                     * Maneja el cierre de la ventana.
-                     * @param evento evento que activa el método.
-                     */
-                    @Override
-                    public void windowClosing(WindowEvent evento) {
-                        pantalla_ventas_principal.this.setVisible(true);
-                    }
-                });
-                pantalla.setLocationRelativeTo(pantalla_ventas_principal.this);
-                pantalla.setVisible(true);
+                controlNavegacion.abrirProductos(pantalla_ventas_principal.this, categoria, carrito);
             }
         });
         tarjeta.add(seleccionar, BorderLayout.SOUTH);
@@ -220,22 +191,7 @@ public class pantalla_ventas_principal extends JFrame {
      */
     void abrirCarrito() {
         actualizarCantidadCarrito();
-        pantalla_ventas_carrito pantalla = new pantalla_ventas_carrito(
-                this, carrito, ventaServicios, clienteServicios);
-        this.setVisible(false);
-        pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        pantalla.addWindowListener(new WindowAdapter() {
-            /**
-             * Maneja el cierre de la ventana.
-             * @param evento evento que activa el método.
-             */
-            @Override
-            public void windowClosing(WindowEvent evento) {
-                pantalla_ventas_principal.this.setVisible(true);
-            }
-        });
-        pantalla.setLocationRelativeTo(this);
-        pantalla.setVisible(true);
+        controlNavegacion.abrirCarrito(this, carrito);
     }
 
     /**
@@ -248,29 +204,11 @@ public class pantalla_ventas_principal extends JFrame {
     }
 
     /**
-     * Obtiene cliente servicios.
-     * @return valor solicitado.
+     * Devuelve la pantalla que abrió el módulo de ventas.
+     * @return pantalla anterior
      */
-    IClienteServicios obtenerClienteServicios() {
-        return clienteServicios;
-    }
-
-    /**
-     * Finaliza flujo.
-     * @param carritoPantalla valor de carrito pantalla que se utilizará en la operación.
-     * @param pagoPantalla valor de pago pantalla que se utilizará en la operación.
-     */
-    void finalizarFlujo(JFrame carritoPantalla, JFrame pagoPantalla) {
-        if (pagoPantalla != null) {
-            pagoPantalla.dispose();
-        }
-        if (carritoPantalla != null) {
-            carritoPantalla.dispose();
-        }
-        this.dispose();
-        if (pantallaAnterior != null) {
-            pantallaAnterior.setVisible(true);
-        }
+    public JFrame obtenerPantallaAnterior() {
+        return pantallaAnterior;
     }
 
     /**

@@ -20,9 +20,7 @@ import javax.swing.WindowConstants;
 import gym.excepciones.NegocioException;
 import gym.servicios.dto.CursoDTO;
 import gym.servicios.dto.HorarioDTO;
-import gym.servicios.interfaces.IClienteServicios;
-import gym.servicios.interfaces.ICursoServicios;
-import gym.servicios.interfaces.IInscripcionServicios;
+import gym.navegacion.ControlNavegacion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -32,8 +30,6 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -49,9 +45,7 @@ import java.util.Locale;
 public class pantalla_cursos_principal extends JFrame {
 
     private final JFrame pantallaAnterior;
-    private final ICursoServicios cursoServicios;
-    private final IInscripcionServicios inscripcionServicios;
-    private final IClienteServicios clienteServicios;
+    private final ControlNavegacion controlNavegacion;
     private List<CursoDTO> cursos;
     private String filtro = "Todos";
     private JPanel contenidoCursos;
@@ -60,11 +54,9 @@ public class pantalla_cursos_principal extends JFrame {
     /**
      * Prepara la pantalla y carga los cursos disponibles.
      */
-    public pantalla_cursos_principal(JFrame pantallaAnterior, ICursoServicios cursoServicios, IInscripcionServicios inscripcionServicios, IClienteServicios clienteServicios) {
+    public pantalla_cursos_principal(JFrame pantallaAnterior, ControlNavegacion controlNavegacion) {
         this.pantallaAnterior = pantallaAnterior;
-        this.cursoServicios = cursoServicios;
-        this.inscripcionServicios = inscripcionServicios;
-        this.clienteServicios = clienteServicios;
+        this.controlNavegacion = controlNavegacion;
         initComponents();
         setTitle("Sistema Gym | Cursos");
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -83,10 +75,7 @@ public class pantalla_cursos_principal extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_cursos_principal.this.dispose();
-                if (pantallaAnterior != null) {
-                    pantallaAnterior.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_cursos_principal.this, pantallaAnterior);
             }
         });
         btn_cursos_agregar.addActionListener(new ActionListener() {
@@ -167,7 +156,7 @@ public class pantalla_cursos_principal extends JFrame {
      */
     private void cargarCursos() {
         try {
-            cursos = cursoServicios.consultarTodosLosCursos();
+            cursos = controlNavegacion.cargarCursos();
             mostrarTarjetas();
         } catch (NegocioException evento) {
             JOptionPane.showMessageDialog(this, evento.getMessage(), "Cursos", JOptionPane.ERROR_MESSAGE);
@@ -274,21 +263,7 @@ public class pantalla_cursos_principal extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_cursos_individual pantalla = new pantalla_cursos_individual(pantalla_cursos_principal.this, curso, horario, inscripcionServicios, clienteServicios);
-                pantalla_cursos_principal.this.setVisible(false);
-                pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                pantalla.addWindowListener(new WindowAdapter() {
-                    /**
-                     * Maneja el cierre de la ventana.
-                     * @param evento evento que activa el método.
-                     */
-                    @Override
-                    public void windowClosing(WindowEvent evento) {
-                        pantalla_cursos_principal.this.setVisible(true);
-                    }
-                });
-                pantalla.setLocationRelativeTo(pantalla_cursos_principal.this);
-                pantalla.setVisible(true);
+                controlNavegacion.abrirInscripcion(pantalla_cursos_principal.this, curso, horario);
             }
         });
         return elegir;
@@ -363,21 +338,7 @@ public class pantalla_cursos_principal extends JFrame {
      * Abre el formulario para agregar un curso.
      */
     private void abrirFormulario() {
-        pantalla_cursos_agregar formulario = new pantalla_cursos_agregar(this, cursoServicios);
-        this.setVisible(false);
-        formulario.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        formulario.addWindowListener(new WindowAdapter() {
-            /**
-             * Maneja el cierre de la ventana.
-             * @param evento evento que activa el método.
-             */
-            @Override
-            public void windowClosing(WindowEvent evento) {
-                pantalla_cursos_principal.this.setVisible(true);
-            }
-        });
-        formulario.setLocationRelativeTo(this);
-        formulario.setVisible(true);
+        controlNavegacion.abrirFormularioCurso(this);
     }
 
     /**

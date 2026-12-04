@@ -14,7 +14,7 @@ import javax.swing.JTextField;
 import gym.excepciones.NegocioException;
 import gym.servicios.dto.CursoDTO;
 import gym.servicios.dto.HorarioDTO;
-import gym.servicios.interfaces.ICursoServicios;
+import gym.navegacion.ControlNavegacion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -43,7 +43,7 @@ import org.bson.types.ObjectId;
 public class pantalla_cursos_agregar extends JFrame {
 
     private final pantalla_cursos_principal pantallaAnterior;
-    private final ICursoServicios cursoServicios;
+    private final ControlNavegacion controlNavegacion;
 
     private final JTextField campoNombre = new JTextField();
     private final JTextField campoPrecio = new JTextField("150");
@@ -66,11 +66,11 @@ public class pantalla_cursos_agregar extends JFrame {
     /**
      * Crea una instancia de pantalla cursos agregar.
      * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
-     * @param cursoServicios valor de curso servicios que se utilizará en la operación.
+     * @param controlNavegacion controlador de operaciones y pantallas
      */
-    public pantalla_cursos_agregar(pantalla_cursos_principal pantallaAnterior, ICursoServicios cursoServicios) {
+    public pantalla_cursos_agregar(pantalla_cursos_principal pantallaAnterior, ControlNavegacion controlNavegacion) {
         this.pantallaAnterior = pantallaAnterior;
-        this.cursoServicios = cursoServicios;
+        this.controlNavegacion = controlNavegacion;
         construirPantalla();
     }
 
@@ -144,10 +144,7 @@ public class pantalla_cursos_agregar extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_cursos_agregar.this.dispose();
-                if (pantallaAnterior != null) {
-                    pantallaAnterior.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_cursos_agregar.this, pantallaAnterior);
             }
         });
         acciones.add(botonAceptar);
@@ -178,7 +175,7 @@ public class pantalla_cursos_agregar extends JFrame {
      */
     private void cargarDisciplinasGuardadas() {
         try {
-            List<CursoDTO> cursos = cursoServicios.consultarTodosLosCursos();
+            List<CursoDTO> cursos = controlNavegacion.cargarCursos();
             if (cursos == null) {
                 return;
             }
@@ -341,7 +338,7 @@ public class pantalla_cursos_agregar extends JFrame {
                     cupo,
                     guardarImagenLocal(),
                     horarios);
-            cursoServicios.registrarCurso(curso);
+            controlNavegacion.registrarCurso(curso);
             agregarDisciplinaSiNoExiste(disciplina);
 
             JOptionPane.showMessageDialog(this, "Curso guardado correctamente.");

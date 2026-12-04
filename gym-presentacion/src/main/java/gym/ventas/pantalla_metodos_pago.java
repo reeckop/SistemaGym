@@ -12,7 +12,7 @@ import gym.servicios.dto.MetodoPagoDTO;
 import gym.servicios.dto.PagoDTO;
 import gym.servicios.dto.DetalleVentaDTO;
 import gym.servicios.enums.EstadoPago;
-import gym.servicios.interfaces.IVentaServicios;
+import gym.navegacion.ControlNavegacion;
 import gym.servicios.pagos.ResultadoPago;
 import gym.servicios.pagos.StripeSimulado;
 import java.awt.BorderLayout;
@@ -37,7 +37,7 @@ public class pantalla_metodos_pago extends JFrame {
     private final StripeSimulado pasarelaPago = new StripeSimulado();
     private final pantalla_ventas_carrito pantallaCarrito;
     private final pantalla_ventas_principal pantallaPrincipal;
-    private final IVentaServicios ventaServicios;
+    private final ControlNavegacion controlNavegacion;
     private final CarritoVentas carrito;
     private final String idCliente;
     private boolean procesando;
@@ -46,14 +46,14 @@ public class pantalla_metodos_pago extends JFrame {
      * Crea una instancia de pantalla metodos pago.
      * @param pantallaCarrito valor de pantalla carrito que se utilizará en la operación.
      * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
-     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param controlNavegacion controlador de operaciones y pantallas
      * @param carrito valor de carrito que se utilizará en la operación.
      * @param idCliente identificador de cliente.
      */
-    public pantalla_metodos_pago(pantalla_ventas_carrito pantallaCarrito, pantalla_ventas_principal pantallaPrincipal, IVentaServicios ventaServicios, CarritoVentas carrito, String idCliente) {
+    public pantalla_metodos_pago(pantalla_ventas_carrito pantallaCarrito, pantalla_ventas_principal pantallaPrincipal, ControlNavegacion controlNavegacion, CarritoVentas carrito, String idCliente) {
         this.pantallaCarrito = pantallaCarrito;
         this.pantallaPrincipal = pantallaPrincipal;
-        this.ventaServicios = ventaServicios;
+        this.controlNavegacion = controlNavegacion;
         this.carrito = carrito;
         this.idCliente = idCliente;
         construirPantalla();
@@ -120,10 +120,7 @@ public class pantalla_metodos_pago extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent evento) {
-                pantalla_metodos_pago.this.dispose();
-                if (pantallaCarrito != null) {
-                    pantallaCarrito.setVisible(true);
-                }
+                controlNavegacion.regresar(pantalla_metodos_pago.this, pantallaCarrito);
             }
         });
         JPanel derecha = new JPanel();
@@ -191,7 +188,7 @@ public class pantalla_metodos_pago extends JFrame {
             if (clienteDeLaVenta != null && clienteDeLaVenta.isBlank()) {
                 clienteDeLaVenta = null;
             }
-            ventaServicios.procesarVenta(clienteDeLaVenta, detalles, pago);
+            controlNavegacion.procesarVenta(clienteDeLaVenta, detalles, pago);
 
             JOptionPane.showMessageDialog(
                     this,
@@ -199,7 +196,8 @@ public class pantalla_metodos_pago extends JFrame {
                             + String.format(Locale.US, "$%.2f", carrito.obtenerTotal()),
                     "Venta completada",
                     JOptionPane.INFORMATION_MESSAGE);
-            pantallaPrincipal.finalizarFlujo(pantallaCarrito, this);
+            controlNavegacion.finalizarVenta(this, pantallaCarrito,
+                    pantallaPrincipal, pantallaPrincipal.obtenerPantallaAnterior());
         } catch (NegocioException e) {
             procesando = false;
             JOptionPane.showMessageDialog(this, e.getMessage(), "No se pudo completar la venta", JOptionPane.ERROR_MESSAGE);

@@ -21,10 +21,19 @@ public class MembresiaDAO extends BaseDAO implements IMembresiaDAO {
 
     private static final String NOMBRE_COLECCION = "membresias";
 
+    /**
+     * Crea una instancia de membresia dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public MembresiaDAO(ClientSession sesion) {
         super(sesion);
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Membresia membresia) throws PersistenciaException {
         try {
@@ -35,6 +44,11 @@ public class MembresiaDAO extends BaseDAO implements IMembresiaDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Membresia membresia) throws PersistenciaException {
         try {
@@ -50,6 +64,11 @@ public class MembresiaDAO extends BaseDAO implements IMembresiaDAO {
         }
     }
 
+    /**
+     * Elimina la operación solicitada.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminar(String id) throws PersistenciaException {
         try {
@@ -60,6 +79,11 @@ public class MembresiaDAO extends BaseDAO implements IMembresiaDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Membresia> obtenerTodos() throws PersistenciaException {
         try {

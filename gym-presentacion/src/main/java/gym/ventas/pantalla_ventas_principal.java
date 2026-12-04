@@ -41,6 +41,13 @@ public class pantalla_ventas_principal extends JFrame {
     private final CarritoVentas carrito = new CarritoVentas();
     private JButton carritoBoton;
 
+    /**
+     * Crea una instancia de pantalla ventas principal.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     * @param productoServicios valor de producto servicios que se utilizará en la operación.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param clienteServicios valor de cliente servicios que se utilizará en la operación.
+     */
     public pantalla_ventas_principal(JFrame pantallaAnterior, IProductoServicios productoServicios, IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
         this.pantallaAnterior = pantallaAnterior;
         this.productoServicios = productoServicios;
@@ -49,6 +56,9 @@ public class pantalla_ventas_principal extends JFrame {
         construirPantalla();
     }
 
+    /**
+     * Construye la interfaz y configura la pantalla.
+     */
     private void construirPantalla() {
         setTitle("Ventas | Fit Life Gym");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -76,6 +86,10 @@ public class pantalla_ventas_principal extends JFrame {
         acciones.setBackground(FONDO);
         JButton volver = boton("Volver");
         volver.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_ventas_principal.this.dispose();
@@ -86,6 +100,10 @@ public class pantalla_ventas_principal extends JFrame {
         });
         carritoBoton = boton("Carrito (" + carrito.obtenerCantidadTotal() + ")");
         carritoBoton.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 abrirCarrito();
@@ -97,6 +115,13 @@ public class pantalla_ventas_principal extends JFrame {
         add(acciones, BorderLayout.SOUTH);
     }
 
+    /**
+     * Crea tarjeta.
+     * @param categoria valor de categoria que se utilizará en la operación.
+     * @param archivoImagen valor de archivo imagen que se utilizará en la operación.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private JPanel crearTarjeta(String categoria, String archivoImagen, String nombre) {
         JPanel tarjeta = new JPanel(new BorderLayout(8, 12));
         tarjeta.setBackground(new Color(28, 28, 28));
@@ -109,6 +134,10 @@ public class pantalla_ventas_principal extends JFrame {
         tarjeta.add(imagen, BorderLayout.CENTER);
         JButton seleccionar = boton("SELECCIONAR");
         seleccionar.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_ventas_accesorios pantalla = new pantalla_ventas_accesorios(
@@ -117,6 +146,10 @@ public class pantalla_ventas_principal extends JFrame {
                 pantalla_ventas_principal.this.setVisible(false);
                 pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 pantalla.addWindowListener(new WindowAdapter() {
+                    /**
+                     * Maneja el cierre de la ventana.
+                     * @param evento evento que activa el método.
+                     */
                     @Override
                     public void windowClosing(WindowEvent evento) {
                         pantalla_ventas_principal.this.setVisible(true);
@@ -130,6 +163,11 @@ public class pantalla_ventas_principal extends JFrame {
         return tarjeta;
     }
 
+    /**
+     * Crea imagen categoria.
+     * @param archivoImagen valor de archivo imagen que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private JLabel crearImagenCategoria(String archivoImagen) {
         String ruta = "/gym/ventas/productos/" + archivoImagen;
         ImageIcon icono = cargarImagen(ruta, 300, 320);
@@ -140,6 +178,13 @@ public class pantalla_ventas_principal extends JFrame {
         return imagen;
     }
 
+    /**
+     * Carga imagen.
+     * @param ruta valor de ruta que se utilizará en la operación.
+     * @param ancho valor de ancho que se utilizará en la operación.
+     * @param alto valor de alto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private ImageIcon cargarImagen(String ruta, int ancho, int alto) {
         URL recurso = getClass().getResource(ruta);
         ImageIcon icono = null;
@@ -170,6 +215,9 @@ public class pantalla_ventas_principal extends JFrame {
         return new ImageIcon(imagen);
     }
 
+    /**
+     * Abre carrito.
+     */
     void abrirCarrito() {
         actualizarCantidadCarrito();
         pantalla_ventas_carrito pantalla = new pantalla_ventas_carrito(
@@ -177,6 +225,10 @@ public class pantalla_ventas_principal extends JFrame {
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(WindowEvent evento) {
                 pantalla_ventas_principal.this.setVisible(true);
@@ -186,16 +238,28 @@ public class pantalla_ventas_principal extends JFrame {
         pantalla.setVisible(true);
     }
 
+    /**
+     * Actualiza cantidad carrito.
+     */
     void actualizarCantidadCarrito() {
         if (carritoBoton != null) {
             carritoBoton.setText("Carrito (" + carrito.obtenerCantidadTotal() + ")");
         }
     }
 
+    /**
+     * Obtiene cliente servicios.
+     * @return valor solicitado.
+     */
     IClienteServicios obtenerClienteServicios() {
         return clienteServicios;
     }
 
+    /**
+     * Finaliza flujo.
+     * @param carritoPantalla valor de carrito pantalla que se utilizará en la operación.
+     * @param pagoPantalla valor de pago pantalla que se utilizará en la operación.
+     */
     void finalizarFlujo(JFrame carritoPantalla, JFrame pagoPantalla) {
         if (pagoPantalla != null) {
             pagoPantalla.dispose();
@@ -209,6 +273,11 @@ public class pantalla_ventas_principal extends JFrame {
         }
     }
 
+    /**
+     * Crea un botón con el estilo de la pantalla.
+     * @param texto texto que se va a procesar.
+     * @return componente visual creado.
+     */
     static JButton boton(String texto) {
         JButton boton = new JButton(texto);
         boton.setBackground(ROJO);

@@ -43,6 +43,9 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     }
     
+    /**
+     * Busca cliente.
+     */
     private void buscarCliente() {
         String id = jTextField1.getText().trim();
 
@@ -71,6 +74,10 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
             this.setVisible(false);
             pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
             pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                /**
+                 * Maneja el cierre de la ventana.
+                 * @param evento evento que activa el método.
+                 */
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent evento) {
                     pantalla_control_acceso.this.setVisible(true);
@@ -125,6 +132,10 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
         btnAceptar.setForeground(new java.awt.Color(255, 255, 255));
         btnAceptar.setText("+ Aceptar");
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarActionPerformed(evt);
             }
@@ -135,6 +146,10 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
         btnVolver.setForeground(new java.awt.Color(255, 255, 255));
         btnVolver.setText("Volver");
         btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnVolverActionPerformed(evt);
             }
@@ -201,10 +216,18 @@ public class pantalla_control_acceso extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control aceptar.
+     * @param evt evento que activa el método.
+     */
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
         buscarCliente();
     }//GEN-LAST:event_btnAceptarActionPerformed
 
+    /**
+     * Atiende la acción del control volver.
+     * @param evt evento que activa el método.
+     */
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
         this.dispose();
         if (pantallaPrincipal != null) {

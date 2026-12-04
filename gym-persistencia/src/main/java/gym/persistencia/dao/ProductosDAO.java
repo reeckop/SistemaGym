@@ -25,10 +25,19 @@ public class ProductosDAO extends BaseDAO implements IProductoDAO {
 
     private static final String NOMBRE_COLECCION = "productos";
     
+    /**
+     * Crea una instancia de productos dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public ProductosDAO(ClientSession sesion) { 
         super(sesion); 
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Producto producto) throws PersistenciaException {
         try {
@@ -39,6 +48,11 @@ public class ProductosDAO extends BaseDAO implements IProductoDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Producto producto) throws PersistenciaException {
         try {
@@ -54,6 +68,11 @@ public class ProductosDAO extends BaseDAO implements IProductoDAO {
         }
     }
 
+    /**
+     * Elimina la operación solicitada.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminar(String id) throws PersistenciaException {
         try {
@@ -64,6 +83,12 @@ public class ProductosDAO extends BaseDAO implements IProductoDAO {
         }
     }
     
+    /**
+     * Obtiene por id.
+     * @param id valor de id que se utilizará en la operación.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public Producto obtenerPorId(String id) throws PersistenciaException {
         try {
@@ -76,6 +101,11 @@ public class ProductosDAO extends BaseDAO implements IProductoDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Producto> obtenerTodos() throws PersistenciaException {
         try {

@@ -24,10 +24,19 @@ public class PagoDAO extends BaseDAO implements IPagoDAO {
 
     private static final String NOMBRE_COLECCION = "pagos";
     
+    /**
+     * Crea una instancia de pago dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public PagoDAO(ClientSession sesion) { 
         super(sesion); 
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Pago pago) throws PersistenciaException {
         try {
@@ -38,6 +47,11 @@ public class PagoDAO extends BaseDAO implements IPagoDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Pago pago) throws PersistenciaException {
         try {
@@ -48,6 +62,12 @@ public class PagoDAO extends BaseDAO implements IPagoDAO {
         }
     }
 
+    /**
+     * Obtiene por id.
+     * @param id valor de id que se utilizará en la operación.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public Pago obtenerPorId(String id) throws PersistenciaException {
         try {
@@ -58,6 +78,11 @@ public class PagoDAO extends BaseDAO implements IPagoDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Pago> obtenerTodos() throws PersistenciaException {
         try {

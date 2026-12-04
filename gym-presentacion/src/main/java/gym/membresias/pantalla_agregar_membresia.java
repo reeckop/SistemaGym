@@ -45,6 +45,9 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
 
     private File imagenSeleccionada;
     
+    /**
+     * Actualiza la pantalla después de agregar una membresía.
+     */
     public void membresiaAgregada() {
         if (pantallaAnterior != null) {
             pantallaAnterior.cargarMembresias();
@@ -56,6 +59,11 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
     }
     
 
+    /**
+     * Crea una instancia de pantalla agregar membresia.
+     * @param servicios valor de servicios que se utilizará en la operación.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     */
     public pantalla_agregar_membresia(IMembresiaServicios servicios, pantalla_membresias pantallaAnterior) {
         initComponents();
 
@@ -69,12 +77,20 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         configurarApariencia();
 
         btn_seleccionar_Imagen_membreciaN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 seleccionarImagen();
             }
         });
         btn_aceptar_agregar_membresia.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 guardarMembresia();
@@ -82,6 +98,9 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         });
     }
     
+    /**
+     * Configura beneficios.
+     */
     private void configurarBeneficios() {
         campo_txt_descuentos_productos.setEnabled(false);
         campo_texto_sesiones_gratis.setEnabled(false);
@@ -98,6 +117,9 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
                 new ControlCampoBeneficio(checkB_invitaciones_mensuales, campo_texto_invitaciones_mensuales));
     }
 
+    /**
+     * Valida beneficios.
+     */
     private void validarBeneficios() {
         if (checkB_descuentos_productos.isSelected()) {
             validarValor(campo_txt_descuentos_productos, 100, "Descuento en productos");
@@ -116,6 +138,12 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         }
     }
 
+    /**
+     * Valida valor.
+     * @param campo valor de campo que se utilizará en la operación.
+     * @param maximo valor de maximo que se utilizará en la operación.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     */
     private void validarValor(JTextField campo, double maximo, String nombre) {
         if (campo.getText().trim().isEmpty()) {
             throw new NumberFormatException("Ingresa el valor de " + nombre);
@@ -132,6 +160,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         }
     }
 
+    /**
+     * Obtiene beneficios.
+     * @return lista con los resultados.
+     */
     private List<BeneficioDTO> obtenerBeneficios() {
         List<BeneficioDTO> beneficios = new ArrayList<>();
 
@@ -168,6 +200,9 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         return beneficios;
     }
     
+    /**
+     * Selecciona imagen.
+     */
     private void seleccionarImagen() {
         JFileChooser selector = new JFileChooser();
 
@@ -206,6 +241,11 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Guarda imagen.
+     * @return texto resultante.
+     * @throws IOException si ocurre un error durante la operación.
+     */
     private String guardarImagen() throws IOException {
         if (imagenSeleccionada == null) {
             return null;
@@ -228,6 +268,9 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         return destino.toString().replace("\\", "/");
     }
     
+    /**
+     * Guarda membresia.
+     */
     private void guardarMembresia() {
         try {
             String nombre = campo_txt_nombre_membresiaN.getText().trim();
@@ -282,6 +325,9 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Configura apariencia.
+     */
     private void configurarApariencia() {
         // Fondo transparente de los checkbox
         checkB_descuentos_productos.setOpaque(false);
@@ -394,6 +440,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         campo_txt_nombre_membresiaN.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         campo_txt_nombre_membresiaN.setToolTipText("");
         campo_txt_nombre_membresiaN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 campo_txt_nombre_membresiaNActionPerformed(evt);
             }
@@ -444,6 +494,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         checkB_descuentos_productos.setText("Descuentos en productos: ");
         checkB_descuentos_productos.setToolTipText("");
         checkB_descuentos_productos.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 checkB_descuentos_productosActionPerformed(evt);
             }
@@ -464,6 +518,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         checkB_sesiones_gratis.setForeground(new java.awt.Color(255, 255, 255));
         checkB_sesiones_gratis.setText("Sesiones gratuitas: ");
         checkB_sesiones_gratis.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 checkB_sesiones_gratisActionPerformed(evt);
             }
@@ -504,6 +562,10 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         btn_volver_agregar_membresia.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_agregar_membresia.setText("Volver");
         btn_volver_agregar_membresia.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_agregar_membresiaActionPerformed(evt);
             }
@@ -637,15 +699,31 @@ public class pantalla_agregar_membresia extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control nombre membresia n.
+     * @param evt evento que activa el método.
+     */
     private void campo_txt_nombre_membresiaNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_txt_nombre_membresiaNActionPerformed
     }//GEN-LAST:event_campo_txt_nombre_membresiaNActionPerformed
 
+    /**
+     * Atiende la acción del control check b descuentos productos.
+     * @param evt evento que activa el método.
+     */
     private void checkB_descuentos_productosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkB_descuentos_productosActionPerformed
     }//GEN-LAST:event_checkB_descuentos_productosActionPerformed
 
+    /**
+     * Atiende la acción del control check b sesiones gratis.
+     * @param evt evento que activa el método.
+     */
     private void checkB_sesiones_gratisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkB_sesiones_gratisActionPerformed
     }//GEN-LAST:event_checkB_sesiones_gratisActionPerformed
 
+    /**
+     * Atiende la acción del control volver agregar membresia.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_agregar_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_agregar_membresiaActionPerformed
         this.dispose();
         if (pantallaAnterior != null) {

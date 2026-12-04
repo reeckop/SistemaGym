@@ -35,14 +35,26 @@ import org.bson.types.ObjectId;
 public class ClienteServicios implements IClienteServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de cliente servicios.
+     */
     public ClienteServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de cliente servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public ClienteServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra cliente.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarCliente(ClienteDTO cliente) throws NegocioException {
         validarCliente(cliente);
@@ -79,6 +91,11 @@ public class ClienteServicios implements IClienteServicios {
         }
     }
 
+    /**
+     * Actualiza cliente.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarCliente(ClienteDTO cliente) throws NegocioException {
         validarCliente(cliente);
@@ -124,6 +141,15 @@ public class ClienteServicios implements IClienteServicios {
         }
     }
 
+    /**
+     * Confirma la compra de una membresía para el cliente indicado.
+     * @param idCliente identificador de cliente.
+     * @param idMembresia identificador de membresia.
+     * @param idCompra identificador de compra.
+     * @param monto valor de monto que se utilizará en la operación.
+     * @param metodo valor de metodo que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void confirmarCompraMembresia(String idCliente, String idMembresia, String idCompra, double monto, String metodo)
             throws NegocioException {
@@ -153,6 +179,12 @@ public class ClienteServicios implements IClienteServicios {
         }
     }
 
+    /**
+     * Consulta cliente.
+     * @param id valor de id que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public ClienteDTO consultarCliente(String id) throws NegocioException {
 
@@ -185,6 +217,11 @@ public class ClienteServicios implements IClienteServicios {
         }
     }
 
+    /**
+     * Consulta todos los clientes.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<ClienteDTO> consultarTodosLosClientes() throws NegocioException {
 
@@ -213,6 +250,11 @@ public class ClienteServicios implements IClienteServicios {
         }
     }
 
+    /**
+     * Valida cliente.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarCliente(ClienteDTO cliente) throws NegocioException {
 
         if (cliente == null) {
@@ -236,6 +278,14 @@ public class ClienteServicios implements IClienteServicios {
         }
     }
 
+    /**
+     * Obtiene membresia.
+     * @param unitOfWork valor de unit of work que se utilizará en la operación.
+     * @param idMembresia identificador de membresia.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private Membresia obtenerMembresia(IUnitOfWork unitOfWork, String idMembresia) throws PersistenciaException, NegocioException {
         if (idMembresia == null || idMembresia.isBlank()) {
             return null;

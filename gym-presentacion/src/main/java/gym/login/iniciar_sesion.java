@@ -119,6 +119,10 @@ public class iniciar_sesion extends javax.swing.JFrame {
         txtNip.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         txtNip.setMinimumSize(new java.awt.Dimension(220, 30));
         txtNip.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtNipActionPerformed(evt);
             }
@@ -140,6 +144,10 @@ public class iniciar_sesion extends javax.swing.JFrame {
         btn_iniciar_sesion.setText("Iniciar sesion");
         btn_iniciar_sesion.setBorder(null);
         btn_iniciar_sesion.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_iniciar_sesionActionPerformed(evt);
             }
@@ -151,6 +159,10 @@ public class iniciar_sesion extends javax.swing.JFrame {
         btn_registrar_empleado.setText("Registrar Empleado");
         btn_registrar_empleado.setBorder(null);
         btn_registrar_empleado.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_registrar_empleadoActionPerformed(evt);
             }
@@ -226,6 +238,10 @@ public class iniciar_sesion extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control registrar empleado.
+     * @param evt evento que activa el método.
+     */
     private void btn_registrar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_empleadoActionPerformed
         pantalla_registro_empleado pantalla = new pantalla_registro_empleado(empleadoServicios, empleado, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios);
         this.dispose();
@@ -233,6 +249,10 @@ public class iniciar_sesion extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_registrar_empleadoActionPerformed
 
+    /**
+     * Atiende la acción del control iniciar sesion.
+     * @param evt evento que activa el método.
+     */
     private void btn_iniciar_sesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_iniciar_sesionActionPerformed
        String nip = txtNip.getText().trim();
         String contrasena = new String(txt_contraseña.getPassword());
@@ -268,6 +288,10 @@ public class iniciar_sesion extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btn_iniciar_sesionActionPerformed
 
+    /**
+     * Atiende la acción del control nip.
+     * @param evt evento que activa el método.
+     */
     private void txtNipActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNipActionPerformed
     }//GEN-LAST:event_txtNipActionPerformed
 

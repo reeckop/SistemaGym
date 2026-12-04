@@ -77,6 +77,10 @@ public class pantalla_cursos_principal extends JFrame {
         btn_cursos_agregar.setText("+ Agregar curso");
         organizarPantalla();
         btn_cursos_volver.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_cursos_principal.this.dispose();
@@ -86,6 +90,10 @@ public class pantalla_cursos_principal extends JFrame {
             }
         });
         btn_cursos_agregar.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 abrirFormulario();
@@ -139,6 +147,10 @@ public class pantalla_cursos_principal extends JFrame {
             boton.setForeground(Color.WHITE);
             boton.setFocusPainted(false);
             boton.addActionListener(new ActionListener() {
+                /**
+                 * Procesa la acción realizada en el componente.
+                 * @param evento evento que activa el método.
+                 */
                 @Override
                 public void actionPerformed(ActionEvent evento) {
                     filtro = nombre;
@@ -256,12 +268,20 @@ public class pantalla_cursos_principal extends JFrame {
         elegir.setBackground(new Color(205, 0, 0));
         elegir.setForeground(Color.WHITE);
         elegir.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_cursos_individual pantalla = new pantalla_cursos_individual(pantalla_cursos_principal.this, curso, horario, inscripcionServicios, clienteServicios);
                 pantalla_cursos_principal.this.setVisible(false);
                 pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 pantalla.addWindowListener(new WindowAdapter() {
+                    /**
+                     * Maneja el cierre de la ventana.
+                     * @param evento evento que activa el método.
+                     */
                     @Override
                     public void windowClosing(WindowEvent evento) {
                         pantalla_cursos_principal.this.setVisible(true);
@@ -347,6 +367,10 @@ public class pantalla_cursos_principal extends JFrame {
         this.setVisible(false);
         formulario.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         formulario.addWindowListener(new WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(WindowEvent evento) {
                 pantalla_cursos_principal.this.setVisible(true);
@@ -356,6 +380,9 @@ public class pantalla_cursos_principal extends JFrame {
         formulario.setVisible(true);
     }
 
+    /**
+     * Vuelve a consultar y muestra los cursos disponibles.
+     */
     void recargarCursos() {
         cargarCursos();
     }

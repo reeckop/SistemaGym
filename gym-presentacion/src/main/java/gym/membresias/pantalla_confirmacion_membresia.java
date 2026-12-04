@@ -22,6 +22,12 @@ public class pantalla_confirmacion_membresia extends javax.swing.JFrame {
     private final MembresiaDTO membresia;
     private final pantalla_agregar_membresia pantallaAnterior;
 
+    /**
+     * Crea una instancia de pantalla confirmacion membresia.
+     * @param servicios valor de servicios que se utilizará en la operación.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     */
     public pantalla_confirmacion_membresia(IMembresiaServicios servicios, MembresiaDTO membresia,pantalla_agregar_membresia pantallaAnterior) {
         initComponents();
 
@@ -69,6 +75,10 @@ public class pantalla_confirmacion_membresia extends javax.swing.JFrame {
         btn_aceptar_confirmacion.setForeground(new java.awt.Color(255, 255, 255));
         btn_aceptar_confirmacion.setText("Aceptar");
         btn_aceptar_confirmacion.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_aceptar_confirmacionActionPerformed(evt);
             }
@@ -79,6 +89,10 @@ public class pantalla_confirmacion_membresia extends javax.swing.JFrame {
         btn_volver_confirmacion.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_confirmacion.setText("Volver");
         btn_volver_confirmacion.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_confirmacionActionPerformed(evt);
             }
@@ -134,6 +148,10 @@ public class pantalla_confirmacion_membresia extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control aceptar confirmacion.
+     * @param evt evento que activa el método.
+     */
     private void btn_aceptar_confirmacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_aceptar_confirmacionActionPerformed
         try {
             membresiaServicios.registrarMembresia(membresia);
@@ -149,6 +167,10 @@ public class pantalla_confirmacion_membresia extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btn_aceptar_confirmacionActionPerformed
 
+    /**
+     * Atiende la acción del control volver confirmacion.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_confirmacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_confirmacionActionPerformed
         this.dispose();
         if (pantallaAnterior != null) {

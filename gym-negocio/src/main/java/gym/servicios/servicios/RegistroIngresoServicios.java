@@ -25,14 +25,26 @@ import java.util.List;
 public class RegistroIngresoServicios implements IRegistroIngresoServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de registro ingreso servicios.
+     */
     public RegistroIngresoServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de registro ingreso servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public RegistroIngresoServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra ingreso.
+     * @param registro valor de registro que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarIngreso(RegistroIngresoDTO registro) throws NegocioException {
         validarRegistro(registro);
@@ -55,6 +67,12 @@ public class RegistroIngresoServicios implements IRegistroIngresoServicios {
         }
     }
 
+    /**
+     * Consulta ingresos por cliente.
+     * @param idCliente identificador de cliente.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<RegistroIngresoDTO> consultarIngresosPorCliente(String idCliente) throws NegocioException {
         validarId(idCliente);
@@ -83,6 +101,11 @@ public class RegistroIngresoServicios implements IRegistroIngresoServicios {
         }
     }
 
+    /**
+     * Consulta todos los ingresos.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<RegistroIngresoDTO> consultarTodosLosIngresos() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -108,6 +131,11 @@ public class RegistroIngresoServicios implements IRegistroIngresoServicios {
         }
     }
 
+    /**
+     * Valida registro.
+     * @param registro valor de registro que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarRegistro(RegistroIngresoDTO registro) throws NegocioException {
         if (registro == null) {
             throw new NegocioException("Los datos del registro son obligatorios.");
@@ -126,6 +154,11 @@ public class RegistroIngresoServicios implements IRegistroIngresoServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de cliente es obligatorio.");

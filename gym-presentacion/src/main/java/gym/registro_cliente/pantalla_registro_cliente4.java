@@ -33,6 +33,13 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
     private final StripeSimulado pasarelaPago = new StripeSimulado();
     private final String idCompra = UUID.randomUUID().toString();
 
+    /**
+     * Crea una instancia de pantalla registro cliente4.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     */
     public pantalla_registro_cliente4(ClienteDTO cliente, MembresiaDTO membresia, pantalla_membresias_Cliente pantallaAnterior, pantalla_principal pantallaPrincipal) {
         initComponents();
 
@@ -47,6 +54,10 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     }
     
+    /**
+     * Registra la compra de membresía con el método de pago seleccionado.
+     * @param metodoPago valor de metodo pago que se utilizará en la operación.
+     */
     private void confirmarPago(String metodoPago) {
         int respuesta = JOptionPane.showConfirmDialog(this, "Membresía: " + membresia.getNombre() + "\nPrecio: $" + membresia.getPrecio() + "\nMétodo de pago: " + metodoPago + "\n\n¿Deseas continuar?", "Pago de prueba", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 
@@ -118,6 +129,10 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
         btn_efectivo.setForeground(new java.awt.Color(255, 255, 255));
         btn_efectivo.setText("Efectivo");
         btn_efectivo.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_efectivoActionPerformed(evt);
             }
@@ -128,6 +143,10 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
         btn_tarjeta.setForeground(new java.awt.Color(255, 255, 255));
         btn_tarjeta.setText("Tarjeta (prueba)");
         btn_tarjeta.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_tarjetaActionPerformed(evt);
             }
@@ -138,6 +157,10 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
         btn_volver4.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver4.setText("Volver");
         btn_volver4.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver4ActionPerformed(evt);
             }
@@ -193,14 +216,26 @@ public class pantalla_registro_cliente4 extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control efectivo.
+     * @param evt evento que activa el método.
+     */
     private void btn_efectivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_efectivoActionPerformed
         confirmarPago("Efectivo");
     }//GEN-LAST:event_btn_efectivoActionPerformed
 
+    /**
+     * Atiende la acción del control tarjeta.
+     * @param evt evento que activa el método.
+     */
     private void btn_tarjetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_tarjetaActionPerformed
         confirmarPago("Tarjeta");
     }//GEN-LAST:event_btn_tarjetaActionPerformed
 
+    /**
+     * Atiende la acción del control volver4.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver4ActionPerformed
        this.dispose();
        if (pantallaPrincipal != null) {

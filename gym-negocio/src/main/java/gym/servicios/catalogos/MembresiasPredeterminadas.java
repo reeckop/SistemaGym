@@ -26,13 +26,29 @@ public final class MembresiasPredeterminadas {
                     new BeneficioDTO("300000000000000000000004", "Descuento en tienda", 10, "%")))
     );
 
+    /**
+     * Crea una instancia de membresias predeterminadas.
+     */
     private MembresiasPredeterminadas() {
     }
 
+    /**
+     * Obtiene todas.
+     * @return lista con los resultados.
+     */
     public static List<MembresiaDTO> obtenerTodas() {
         return MEMBRESIAS;
     }
 
+    /**
+     * Crea la operación solicitada.
+     * @param id valor de id que se utilizará en la operación.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     * @param precio valor de precio que se utilizará en la operación.
+     * @param imagen valor de imagen que se utilizará en la operación.
+     * @param beneficios valor de beneficios que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     private static MembresiaDTO crear(String id, String nombre, double precio, String imagen, List<BeneficioDTO> beneficios) {
         return new MembresiaDTO(id, nombre, precio, imagen, EstadoMembresia.ACTIVA, null, null, beneficios);
     }

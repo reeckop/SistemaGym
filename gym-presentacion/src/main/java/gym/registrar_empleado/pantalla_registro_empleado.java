@@ -38,6 +38,18 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
     
     private final EmpleadoDTO empleado;
     
+    /**
+     * Crea una instancia de pantalla registro empleado.
+     * @param empleadoServicios valor de empleado servicios que se utilizará en la operación.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @param membresiaServicios valor de membresia servicios que se utilizará en la operación.
+     * @param clienteServicios valor de cliente servicios que se utilizará en la operación.
+     * @param registroIngresoServicios valor de registro ingreso servicios que se utilizará en la operación.
+     * @param productoServicios valor de producto servicios que se utilizará en la operación.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param cursoServicios valor de curso servicios que se utilizará en la operación.
+     * @param inscripcionServicios valor de inscripcion servicios que se utilizará en la operación.
+     */
     public pantalla_registro_empleado(IEmpleadoServicios empleadoServicios, EmpleadoDTO empleado, IMembresiaServicios membresiaServicios, IClienteServicios clienteServicios, IRegistroIngresoServicios registroIngresoServicios, IProductoServicios productoServicios, IVentaServicios ventaServicios, ICursoServicios cursoServicios, IInscripcionServicios inscripcionServicios) {
         this.empleadoServicios = empleadoServicios;
         this.membresiaServicios = membresiaServicios;
@@ -176,6 +188,10 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
         btn_aceptar_empleadoN.setForeground(new java.awt.Color(255, 255, 255));
         btn_aceptar_empleadoN.setText("+ Aceptar");
         btn_aceptar_empleadoN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_aceptar_empleadoNActionPerformed(evt);
             }
@@ -185,6 +201,10 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
         btn_volver_empleadoN.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_empleadoN.setText("Volver");
         btn_volver_empleadoN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_empleadoNActionPerformed(evt);
             }
@@ -284,6 +304,10 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control aceptar empleado n.
+     * @param evt evento que activa el método.
+     */
     private void btn_aceptar_empleadoNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_aceptar_empleadoNActionPerformed
         String nombre = campo_txt_nombre_empleadoN.getText().trim();
         String apellido = campo_txt_apellido_empleadoN.getText().trim();
@@ -339,6 +363,10 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
         confirmacion.setVisible(true);
     }//GEN-LAST:event_btn_aceptar_empleadoNActionPerformed
 
+    /**
+     * Atiende la acción del control volver empleado n.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_empleadoNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_empleadoNActionPerformed
         iniciar_sesion pantalla = new iniciar_sesion(empleadoServicios, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios, empleado);
         this.dispose();
@@ -346,6 +374,10 @@ public class pantalla_registro_empleado extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_volver_empleadoNActionPerformed
 
+    /**
+     * Genera nip.
+     * @return texto resultante.
+     */
     private String generarNip() {
         int nip = ThreadLocalRandom.current().nextInt(100000, 1000000);
         return String.valueOf(nip);

@@ -25,14 +25,26 @@ import java.util.List;
 public class InscripcionServicios implements IInscripcionServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de inscripcion servicios.
+     */
     public InscripcionServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de inscripcion servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public InscripcionServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra inscripcion.
+     * @param inscripcion valor de inscripcion que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarInscripcion(InscripcionDTO inscripcion) throws NegocioException {
         validarInscripcion(inscripcion);
@@ -60,6 +72,13 @@ public class InscripcionServicios implements IInscripcionServicios {
         }
     }
 
+    /**
+     * Valida disponibilidad.
+     * @param unitOfWork valor de unit of work que se utilizará en la operación.
+     * @param nueva valor de nueva que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarDisponibilidad(IUnitOfWork unitOfWork, InscripcionDTO nueva) throws PersistenciaException, NegocioException {
         if (nueva.getHorario() == null || nueva.getHorario().getIdHorario() == null || nueva.getHorario().getFecha() == null
                 || nueva.getHorario().getHoraInicio() == null || nueva.getHorario().getHoraFin() == null
@@ -108,6 +127,11 @@ public class InscripcionServicios implements IInscripcionServicios {
         if (!horarioExiste) throw new NegocioException("El horario seleccionado ya no está disponible.");
     }
 
+    /**
+     * Actualiza inscripcion.
+     * @param inscripcion valor de inscripcion que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarInscripcion(InscripcionDTO inscripcion) throws NegocioException {
         validarInscripcion(inscripcion);
@@ -131,6 +155,11 @@ public class InscripcionServicios implements IInscripcionServicios {
         }
     }
 
+    /**
+     * Elimina inscripcion.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminarInscripcion(String id) throws NegocioException {
         validarId(id);
@@ -147,6 +176,11 @@ public class InscripcionServicios implements IInscripcionServicios {
         }
     }
 
+    /**
+     * Consulta todas las inscripciones.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<InscripcionDTO> consultarTodasLasInscripciones() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -172,6 +206,11 @@ public class InscripcionServicios implements IInscripcionServicios {
         }
     }
 
+    /**
+     * Valida inscripcion.
+     * @param inscripcion valor de inscripcion que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarInscripcion(InscripcionDTO inscripcion) throws NegocioException {
         if (inscripcion == null) {
             throw new NegocioException("Los datos de la inscripcion son obligatorios.");
@@ -190,6 +229,11 @@ public class InscripcionServicios implements IInscripcionServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de inscripcion es obligatorio.");

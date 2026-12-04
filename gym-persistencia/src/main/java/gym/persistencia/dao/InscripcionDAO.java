@@ -25,10 +25,19 @@ public class InscripcionDAO extends BaseDAO implements IInscripcionDAO {
 
     private static final String NOMBRE_COLECCION = "inscripciones";
 
+    /**
+     * Crea una instancia de inscripcion dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public InscripcionDAO(ClientSession sesion) {
         super(sesion);
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param inscripcion valor de inscripcion que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Inscripcion inscripcion) throws PersistenciaException {
         try {
@@ -39,6 +48,11 @@ public class InscripcionDAO extends BaseDAO implements IInscripcionDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param inscripcion valor de inscripcion que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Inscripcion inscripcion) throws PersistenciaException {
         try {
@@ -53,6 +67,11 @@ public class InscripcionDAO extends BaseDAO implements IInscripcionDAO {
         }
     }
 
+    /**
+     * Elimina la operación solicitada.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminar(String id) throws PersistenciaException {
         try {
@@ -63,6 +82,11 @@ public class InscripcionDAO extends BaseDAO implements IInscripcionDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Inscripcion> obtenerTodos() throws PersistenciaException {
         try {

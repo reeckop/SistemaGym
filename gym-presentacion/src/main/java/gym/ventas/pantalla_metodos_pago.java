@@ -42,6 +42,14 @@ public class pantalla_metodos_pago extends JFrame {
     private final String idCliente;
     private boolean procesando;
 
+    /**
+     * Crea una instancia de pantalla metodos pago.
+     * @param pantallaCarrito valor de pantalla carrito que se utilizará en la operación.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param carrito valor de carrito que se utilizará en la operación.
+     * @param idCliente identificador de cliente.
+     */
     public pantalla_metodos_pago(pantalla_ventas_carrito pantallaCarrito, pantalla_ventas_principal pantallaPrincipal, IVentaServicios ventaServicios, CarritoVentas carrito, String idCliente) {
         this.pantallaCarrito = pantallaCarrito;
         this.pantallaPrincipal = pantallaPrincipal;
@@ -51,6 +59,9 @@ public class pantalla_metodos_pago extends JFrame {
         construirPantalla();
     }
 
+    /**
+     * Construye la interfaz y configura la pantalla.
+     */
     private void construirPantalla() {
         setTitle("Métodos de pago | Fit Life Gym");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -71,6 +82,10 @@ public class pantalla_metodos_pago extends JFrame {
         metodos.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         JButton efectivo = crearBotonMetodo("Efectivo");
         efectivo.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 procesarPago("Efectivo");
@@ -78,6 +93,10 @@ public class pantalla_metodos_pago extends JFrame {
         });
         JButton tarjeta = crearBotonMetodo("Tarjeta (simular Stripe)");
         tarjeta.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 procesarPago("Tarjeta");
@@ -95,6 +114,10 @@ public class pantalla_metodos_pago extends JFrame {
         monto.setBorder(BorderFactory.createEmptyBorder(0, 24, 12, 0));
         JButton volver = pantalla_ventas_principal.boton("Volver");
         volver.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_metodos_pago.this.dispose();
@@ -112,6 +135,11 @@ public class pantalla_metodos_pago extends JFrame {
         add(abajo, BorderLayout.SOUTH);
     }
 
+    /**
+     * Crea boton metodo.
+     * @param texto texto que se va a procesar.
+     * @return componente visual creado.
+     */
     private JButton crearBotonMetodo(String texto) {
         JButton boton = pantalla_ventas_principal.boton(texto);
         boton.setFont(new Font("Arial", Font.BOLD, 17));
@@ -122,6 +150,10 @@ public class pantalla_metodos_pago extends JFrame {
         return boton;
     }
 
+    /**
+     * Procesa pago.
+     * @param nombreMetodo valor de nombre metodo que se utilizará en la operación.
+     */
     private void procesarPago(String nombreMetodo) {
         if (procesando) {
             return;

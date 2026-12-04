@@ -32,32 +32,61 @@ public abstract class BaseDAO {
 
     private final ClientSession sesion;
 
+    /**
+     * Crea una instancia de base dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public BaseDAO(ClientSession sesion) {
         this.sesion = sesion;
     }
 
+    /**
+     * Inicia sesion.
+     * @return resultado de la operación.
+     */
     public static ClientSession iniciarSesion() {
         return CLIENTE.startSession();
     }
 
+    /**
+     * Obtiene sesion.
+     * @return valor solicitado.
+     */
     protected ClientSession obtenerSesion() {
         return sesion;
     }
 
+    /**
+     * Obtiene base datos.
+     * @return valor solicitado.
+     */
     protected MongoDatabase obtenerBaseDatos() {
         return CLIENTE.getDatabase(BASE_DATOS).withCodecRegistry(CODEC_REGISTRY);
     }
 
+    /**
+     * Obtiene coleccion.
+     * @param nombreColeccion valor de nombre coleccion que se utilizará en la operación.
+     * @param tipoClase valor de tipo clase que se utilizará en la operación.
+     * @return valor solicitado.
+     */
     protected <T> MongoCollection<T> obtenerColeccion(String nombreColeccion, Class<T> tipoClase) {
         return obtenerBaseDatos().getCollection(nombreColeccion, tipoClase);
     }
 
+    /**
+     * Crea codecs.
+     * @return resultado de la operación.
+     */
     private static CodecRegistry crearCodecs() {
         CodecProvider pojoCodecProvider = PojoCodecProvider.builder().automatic(true).build();
 
         return fromRegistries(getDefaultCodecRegistry(), fromProviders(pojoCodecProvider));
     }
 
+    /**
+     * Cierra conexion.
+     */
     public static void cerrarConexion() {
         CLIENTE.close();
     }

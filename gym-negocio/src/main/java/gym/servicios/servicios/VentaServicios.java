@@ -33,14 +33,29 @@ import org.bson.types.ObjectId;
 public class VentaServicios implements IVentaServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de venta servicios.
+     */
     public VentaServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de venta servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public VentaServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Procesa venta.
+     * @param idCliente identificador de cliente.
+     * @param detalles valor de detalles que se utilizará en la operación.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @return texto resultante.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public String procesarVenta(String idCliente, List<DetalleVentaDTO> detalles, PagoDTO pago) throws NegocioException {
         if (idCliente != null && !idCliente.isBlank() && !ObjectId.isValid(idCliente)) {
@@ -102,6 +117,13 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Agrega producto.
+     * @param idVenta identificador de venta.
+     * @param idProducto identificador de producto.
+     * @param cantidad valor de cantidad que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void agregarProducto(String idVenta, String idProducto, int cantidad) throws NegocioException {
         validarId(idVenta);
@@ -143,6 +165,12 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Calcula total.
+     * @param idVenta identificador de venta.
+     * @return valor calculado.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public double calcularTotal(String idVenta) throws NegocioException {
         validarId(idVenta);
@@ -165,6 +193,13 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Calcula el descuento aplicable a la venta del cliente.
+     * @param idVenta identificador de venta.
+     * @param idCliente identificador de cliente.
+     * @return valor calculado.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public double aplicarDescuento(String idVenta, String idCliente) throws NegocioException {
         validarId(idVenta);
@@ -193,6 +228,11 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Confirma la venta y actualiza su estado.
+     * @param idVenta identificador de venta.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void confirmarVenta(String idVenta) throws NegocioException {
         validarId(idVenta);
@@ -229,6 +269,12 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Registra pago.
+     * @param idVenta identificador de venta.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarPago(String idVenta, PagoDTO pago) throws NegocioException {
         validarId(idVenta);
@@ -256,6 +302,11 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Consulta ventas.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<VentaDTO> consultarVentas() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -288,6 +339,10 @@ public class VentaServicios implements IVentaServicios {
         }
     }
 
+    /**
+     * Calcula importes.
+     * @param venta valor de venta que se utilizará en la operación.
+     */
     private void calcularImportes(Venta venta) {
         double subtotal = 0;
 
@@ -301,6 +356,14 @@ public class VentaServicios implements IVentaServicios {
         venta.setTotal(subtotal - venta.getDescuento());
     }
 
+    /**
+     * Obtiene venta.
+     * @param unitOfWork valor de unit of work que se utilizará en la operación.
+     * @param idVenta identificador de venta.
+     * @return valor solicitado.
+     * @throws NegocioException si ocurre un error durante la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     private Venta obtenerVenta(IUnitOfWork unitOfWork, String idVenta) throws NegocioException, PersistenciaException {
         validarId(idVenta);
 
@@ -313,30 +376,55 @@ public class VentaServicios implements IVentaServicios {
         return venta;
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de la venta es obligatorio.");
         }
     }
 
+    /**
+     * Valida id producto.
+     * @param idProducto identificador de producto.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarIdProducto(String idProducto) throws NegocioException {
         if (idProducto == null || idProducto.isBlank()) {
             throw new NegocioException("El ID del producto es obligatorio.");
         }
     }
 
+    /**
+     * Valida id cliente.
+     * @param idCliente identificador de cliente.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarIdCliente(String idCliente) throws NegocioException {
         if (idCliente == null || idCliente.isBlank()) {
             throw new NegocioException("El ID del cliente es obligatorio.");
         }
     }
 
+    /**
+     * Valida cantidad.
+     * @param cantidad valor de cantidad que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarCantidad(int cantidad) throws NegocioException {
         if (cantidad <= 0) {
             throw new NegocioException("La cantidad debe ser mayor a cero.");
         }
     }
 
+    /**
+     * Valida pago.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarPago(PagoDTO pago) throws NegocioException {
         if (pago == null) {
             throw new NegocioException("Los datos del pago son obligatorios.");

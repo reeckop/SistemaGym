@@ -122,6 +122,10 @@ public class pantalla_registro_cliente2 extends javax.swing.JFrame {
         btn_registro2.setForeground(new java.awt.Color(255, 255, 255));
         btn_registro2.setText("+ Aceptar");
         btn_registro2.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_registro2ActionPerformed(evt);
             }
@@ -195,6 +199,10 @@ public class pantalla_registro_cliente2 extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control registro2.
+     * @param evt evento que activa el método.
+     */
     private void btn_registro2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registro2ActionPerformed
         IMembresiaServicios membresiaServicios = new MembresiaServicios();
 
@@ -203,6 +211,10 @@ public class pantalla_registro_cliente2 extends javax.swing.JFrame {
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_registro_cliente2.this.setVisible(true);

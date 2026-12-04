@@ -88,6 +88,10 @@ public class pantalla_cursos_individual extends JFrame {
         volver.setBackground(new Color(205, 0, 0));
         volver.setForeground(Color.WHITE);
         volver.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_cursos_individual.this.dispose();
@@ -119,6 +123,15 @@ public class pantalla_cursos_individual extends JFrame {
         clientes.setBackground(new Color(48, 48, 48));
         clientes.setForeground(Color.WHITE);
         clientes.setRenderer(new DefaultListCellRenderer() {
+            /**
+             * Devuelve el valor de list cell renderer component.
+             * @param lista valor de lista que se utilizará en la operación.
+             * @param valor valor de valor que se utilizará en la operación.
+             * @param indice valor de indice que se utilizará en la operación.
+             * @param seleccionado valor de seleccionado que se utilizará en la operación.
+             * @param tieneFoco valor de tiene foco que se utilizará en la operación.
+             * @return valor solicitado.
+             */
             @Override
             public Component getListCellRendererComponent(JList<?> lista, Object valor, int indice, boolean seleccionado, boolean tieneFoco) {
                 JLabel texto = (JLabel) super.getListCellRendererComponent(lista, valor, indice, seleccionado, tieneFoco);
@@ -160,6 +173,10 @@ public class pantalla_cursos_individual extends JFrame {
         campo.setEditable(false);
         campo.setText(horario.getFecha().format(DateTimeFormatter.ofPattern("d 'de' MMMM", new Locale("es", "MX"))) + "   " + horario.getHoraInicio() + " - " + horario.getHoraFin());
         boton.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 inscribir(horario);
@@ -229,6 +246,10 @@ public class pantalla_cursos_individual extends JFrame {
         campo_txt_fecha_hora2.setHorizontalAlignment(JTextField.CENTER);
         campo_txt_fecha_hora2.setText("9 de septiembre  2:00 - 4:00 PM");
         campo_txt_fecha_hora2.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 campo_txt_fecha_hora2ActionPerformed(evt);
             }
@@ -297,6 +318,10 @@ public class pantalla_cursos_individual extends JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control fecha hora2.
+     * @param evt evento que activa el método.
+     */
     private void campo_txt_fecha_hora2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_txt_fecha_hora2ActionPerformed
     }//GEN-LAST:event_campo_txt_fecha_hora2ActionPerformed
 

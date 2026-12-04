@@ -24,14 +24,26 @@ import java.util.List;
 public class BeneficioServicios implements IBeneficioServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de beneficio servicios.
+     */
     public BeneficioServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de beneficio servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public BeneficioServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra beneficio.
+     * @param beneficio valor de beneficio que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarBeneficio(BeneficioDTO beneficio) throws NegocioException {
         validarBeneficio(beneficio);
@@ -47,6 +59,11 @@ public class BeneficioServicios implements IBeneficioServicios {
         }
     }
 
+    /**
+     * Actualiza beneficio.
+     * @param beneficio valor de beneficio que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarBeneficio(BeneficioDTO beneficio) throws NegocioException {
         validarBeneficio(beneficio);
@@ -68,6 +85,11 @@ public class BeneficioServicios implements IBeneficioServicios {
         }
     }
 
+    /**
+     * Elimina beneficio.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminarBeneficio(String id) throws NegocioException {
         validarId(id);
@@ -88,6 +110,12 @@ public class BeneficioServicios implements IBeneficioServicios {
         }
     }
 
+    /**
+     * Consulta beneficio.
+     * @param id valor de id que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public BeneficioDTO consultarBeneficio(String id) throws NegocioException {
         validarId(id);
@@ -112,6 +140,11 @@ public class BeneficioServicios implements IBeneficioServicios {
         }
     }
 
+    /**
+     * Consulta todos los beneficios.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<BeneficioDTO> consultarTodosLosBeneficios() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -137,6 +170,11 @@ public class BeneficioServicios implements IBeneficioServicios {
         }
     }
 
+    /**
+     * Valida beneficio.
+     * @param beneficio valor de beneficio que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarBeneficio(BeneficioDTO beneficio) throws NegocioException {
         if (beneficio == null) {
             throw new NegocioException("Los datos del beneficio son obligatorios.");
@@ -155,6 +193,11 @@ public class BeneficioServicios implements IBeneficioServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de beneficio es obligatorio.");

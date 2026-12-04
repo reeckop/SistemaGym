@@ -48,6 +48,9 @@ public class UnitOfWork implements IUnitOfWork {
     private final IBeneficioDAO beneficioDAO;
     private final IEmpleadoDAO empleadoDAO;
 
+    /**
+     * Crea una instancia de unit of work.
+     */
     public UnitOfWork() {
         sesion = BaseDAO.iniciarSesion();
 
@@ -63,56 +66,99 @@ public class UnitOfWork implements IUnitOfWork {
         empleadoDAO = new EmpleadoDAO(sesion);
     }
 
+    /**
+     * Devuelve el DAO de cliente asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IClienteDAO clienteDAO() {
         return clienteDAO;
     }
 
+    /**
+     * Devuelve el DAO de acceso asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IAccesoDAO accesoDAO() {
         return accesoDAO;
     }
 
+    /**
+     * Devuelve el DAO de curso asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public ICursoDAO cursoDAO() {
         return cursoDAO;
     }
 
+    /**
+     * Devuelve el DAO de inscripcion asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IInscripcionDAO inscripcionDAO() {
         return inscripcionDAO;
     }
 
+    /**
+     * Devuelve el DAO de membresia asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IMembresiaDAO membresiaDAO() {
         return membresiaDAO;
     }
 
+    /**
+     * Devuelve el DAO de producto asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IProductoDAO productoDAO() {
         return productoDAO;
     }
 
+    /**
+     * Devuelve el DAO de venta asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IVentaDAO ventaDAO() {
         return ventaDAO;
     }
 
+    /**
+     * Devuelve el DAO de pago asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IPagoDAO pagoDAO() {
         return pagoDAO;
     }
 
+    /**
+     * Devuelve el DAO de beneficio asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IBeneficioDAO beneficioDAO() {
         return beneficioDAO;
     }
     
+    /**
+     * Devuelve el DAO de empleado asociado a la unidad de trabajo.
+     * @return resultado de la operación.
+     */
     @Override
     public IEmpleadoDAO empleadoDAO() {
         return empleadoDAO;
     }
 
+    /**
+     * Confirma la transacción y cierra la sesión de persistencia.
+     */
     @Override
     public void commit() {
         try {
@@ -124,6 +170,9 @@ public class UnitOfWork implements IUnitOfWork {
         }
     }
 
+    /**
+     * Revierte la transacción y cierra la sesión de persistencia.
+     */
     @Override
     public void rollback() {
         try {
@@ -135,6 +184,9 @@ public class UnitOfWork implements IUnitOfWork {
         }
     }
 
+    /**
+     * Indica que la confirmación asíncrona aún no está implementada.
+     */
     @Override
     public void commitAsyc() {
         throw new UnsupportedOperationException("Operacion no implementada");

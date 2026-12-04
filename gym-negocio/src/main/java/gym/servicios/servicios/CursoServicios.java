@@ -26,14 +26,26 @@ import java.util.Locale;
 public class CursoServicios implements ICursoServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de curso servicios.
+     */
     public CursoServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de curso servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public CursoServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra curso.
+     * @param curso valor de curso que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarCurso(CursoDTO curso) throws NegocioException {
         validarCurso(curso);
@@ -53,6 +65,12 @@ public class CursoServicios implements ICursoServicios {
         }
     }
 
+    /**
+     * Valida nombre unico.
+     * @param curso valor de curso que se utilizará en la operación.
+     * @param cursos valor de cursos que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarNombreUnico(CursoDTO curso, List<Curso> cursos) throws NegocioException {
         String nombreNormalizado = normalizarNombre(curso.getNombre());
         if (cursos == null) {
@@ -68,6 +86,11 @@ public class CursoServicios implements ICursoServicios {
         }
     }
 
+    /**
+     * Normaliza nombre.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private String normalizarNombre(String nombre) {
         String texto = nombre == null ? "" : nombre.trim().replaceAll("\\s+", " ");
         String sinAcentos = Normalizer.normalize(texto, Normalizer.Form.NFD)
@@ -75,6 +98,11 @@ public class CursoServicios implements ICursoServicios {
         return sinAcentos.toLowerCase(Locale.ROOT);
     }
 
+    /**
+     * Actualiza curso.
+     * @param curso valor de curso que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarCurso(CursoDTO curso) throws NegocioException {
         validarCurso(curso);
@@ -91,6 +119,11 @@ public class CursoServicios implements ICursoServicios {
         }
     }
 
+    /**
+     * Elimina curso.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminarCurso(String id) throws NegocioException {
         validarId(id);
@@ -106,6 +139,11 @@ public class CursoServicios implements ICursoServicios {
         }
     }
 
+    /**
+     * Consulta todos los cursos.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<CursoDTO> consultarTodosLosCursos() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -172,6 +210,10 @@ public class CursoServicios implements ICursoServicios {
         }
     }
 
+    /**
+     * Obtiene los cursos iniciales para el catálogo.
+     * @return lista con los resultados.
+     */
     private List<CursoDTO> cursosIniciales() {
         java.time.LocalDate primerDia = java.time.LocalDate.now().plusDays(1);
         while (primerDia.getDayOfWeek() == java.time.DayOfWeek.SATURDAY || primerDia.getDayOfWeek() == java.time.DayOfWeek.SUNDAY) primerDia = primerDia.plusDays(1);
@@ -192,6 +234,11 @@ public class CursoServicios implements ICursoServicios {
         return cursos;
     }
 
+    /**
+     * Comprueba si existe un horario vigente.
+     * @param horarios valor de horarios que se utilizará en la operación.
+     * @return true si se cumple la condición; de lo contrario, false.
+     */
     private boolean tieneHorarioVigente(List<gym.persistencia.entidades.Horario> horarios) {
         if (horarios == null || horarios.isEmpty()) {
             return false;
@@ -207,6 +254,11 @@ public class CursoServicios implements ICursoServicios {
         return false;
     }
 
+    /**
+     * Valida curso.
+     * @param curso valor de curso que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarCurso(CursoDTO curso) throws NegocioException {
         if (curso == null) {
             throw new NegocioException("Los datos del curso son obligatorios.");
@@ -225,6 +277,11 @@ public class CursoServicios implements ICursoServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de curso es obligatorio.");

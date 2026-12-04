@@ -22,11 +22,20 @@ public class EmpleadoDAO extends BaseDAO implements IEmpleadoDAO {
 
     private final MongoCollection<Empleado> coleccion;
 
+    /**
+     * Crea una instancia de empleado dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public EmpleadoDAO(ClientSession sesion) {
         super(sesion);
         coleccion = obtenerColeccion("empleados", Empleado.class);
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Empleado empleado) throws PersistenciaException {
         try {
@@ -36,6 +45,11 @@ public class EmpleadoDAO extends BaseDAO implements IEmpleadoDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Empleado empleado) throws PersistenciaException {
         try {
@@ -45,6 +59,11 @@ public class EmpleadoDAO extends BaseDAO implements IEmpleadoDAO {
         }
     }
 
+    /**
+     * Elimina la operación solicitada.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminar(String id) throws PersistenciaException {
         try {
@@ -54,6 +73,12 @@ public class EmpleadoDAO extends BaseDAO implements IEmpleadoDAO {
         }
     }
 
+    /**
+     * Obtiene por id.
+     * @param id valor de id que se utilizará en la operación.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public Empleado obtenerPorId(String id) throws PersistenciaException {
         try {
@@ -63,6 +88,12 @@ public class EmpleadoDAO extends BaseDAO implements IEmpleadoDAO {
         }
     }
 
+    /**
+     * Obtiene por nip.
+     * @param nip valor de nip que se utilizará en la operación.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public Empleado obtenerPorNip(String nip) throws PersistenciaException {
         try {
@@ -72,6 +103,11 @@ public class EmpleadoDAO extends BaseDAO implements IEmpleadoDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Empleado> obtenerTodos() throws PersistenciaException {
         try {

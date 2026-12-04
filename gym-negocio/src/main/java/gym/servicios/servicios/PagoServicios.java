@@ -24,14 +24,26 @@ import java.util.List;
 public class PagoServicios implements IPagoServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de pago servicios.
+     */
     public PagoServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de pago servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public PagoServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra pago.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarPago(PagoDTO pago) throws NegocioException {
         validarPago(pago);
@@ -48,6 +60,11 @@ public class PagoServicios implements IPagoServicios {
         }
     }
 
+    /**
+     * Actualiza pago.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarPago(PagoDTO pago) throws NegocioException {
         validarPago(pago);
@@ -69,6 +86,12 @@ public class PagoServicios implements IPagoServicios {
         }
     }
 
+    /**
+     * Consulta pago.
+     * @param id valor de id que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public PagoDTO consultarPago(String id) throws NegocioException {
         validarId(id);
@@ -93,6 +116,11 @@ public class PagoServicios implements IPagoServicios {
         }
     }
 
+    /**
+     * Consulta todos los pagos.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<PagoDTO> consultarTodosLosPagos() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -118,6 +146,11 @@ public class PagoServicios implements IPagoServicios {
         }
     }
 
+    /**
+     * Valida pago.
+     * @param pago valor de pago que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarPago(PagoDTO pago) throws NegocioException {
         if (pago == null) {
             throw new NegocioException("Los datos del pago son obligatorios.");
@@ -141,6 +174,11 @@ public class PagoServicios implements IPagoServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de pago es obligatorio.");

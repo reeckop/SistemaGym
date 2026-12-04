@@ -27,10 +27,19 @@ public class ClienteDAO extends BaseDAO implements IClienteDAO {
 
     private static final String NOMBRE_COLECCION = "clientes";
 
+    /**
+     * Crea una instancia de cliente dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public ClienteDAO(ClientSession sesion) {
         super(sesion);
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Cliente cliente) throws PersistenciaException {
         try {
@@ -43,6 +52,11 @@ public class ClienteDAO extends BaseDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Cliente cliente) throws PersistenciaException {
         try {
@@ -66,6 +80,12 @@ public class ClienteDAO extends BaseDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Obtiene por id.
+     * @param id valor de id que se utilizará en la operación.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public Cliente obtenerPorId(String id) throws PersistenciaException {
         try {
@@ -76,6 +96,11 @@ public class ClienteDAO extends BaseDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Cliente> obtenerTodos() throws PersistenciaException {
         try {
@@ -86,6 +111,14 @@ public class ClienteDAO extends BaseDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Guarda compra membresia.
+     * @param idCliente identificador de cliente.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @param inicio valor de inicio que se utilizará en la operación.
+     * @param compra valor de compra que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardarCompraMembresia(String idCliente, Membresia membresia, LocalDate inicio, CompraMembresia compra)
             throws PersistenciaException {
@@ -109,6 +142,11 @@ public class ClienteDAO extends BaseDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Obtiene clientes con compras membresia.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<ClienteConComprasMembresia> obtenerClientesConComprasMembresia() throws PersistenciaException {
         try {

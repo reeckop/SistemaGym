@@ -18,9 +18,18 @@ final class ExportadorReporte {
     private static final String HOJA = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm");
 
+    /**
+     * Crea una instancia de exportador reporte.
+     */
     private ExportadorReporte() {
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param destino valor de destino que se utilizará en la operación.
+     * @param filas valor de filas que se utilizará en la operación.
+     * @throws IOException si ocurre un error durante la operación.
+     */
     static void guardar(Path destino, List<FilaReporte> filas) throws IOException {
         Path temporal = Files.createTempFile(destino.toAbsolutePath().getParent(), "reporte-", ".tmp");
         try {
@@ -31,6 +40,12 @@ final class ExportadorReporte {
         }
     }
 
+    /**
+     * Escribe el archivo de reporte con el formato de hoja de cálculo.
+     * @param destino valor de destino que se utilizará en la operación.
+     * @param filas valor de filas que se utilizará en la operación.
+     * @throws IOException si ocurre un error durante la operación.
+     */
     private static void escribirLibro(Path destino, List<FilaReporte> filas) throws IOException {
         try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(destino))) {
             agregar(zip, "[Content_Types].xml", """
@@ -79,12 +94,25 @@ final class ExportadorReporte {
         }
     }
 
+    /**
+     * Agrega la operación solicitada.
+     * @param zip valor de zip que se utilizará en la operación.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     * @param xml valor de xml que se utilizará en la operación.
+     * @throws IOException si ocurre un error durante la operación.
+     */
     private static void agregar(ZipOutputStream zip, String nombre, String xml) throws IOException {
         zip.putNextEntry(new ZipEntry(nombre));
         zip.write(xml.getBytes(StandardCharsets.UTF_8));
         zip.closeEntry();
     }
 
+    /**
+     * Escribe las celdas de una fila en el reporte.
+     * @param xml valor de xml que se utilizará en la operación.
+     * @param celdas valor de celdas que se utilizará en la operación.
+     * @throws XMLStreamException si ocurre un error durante la operación.
+     */
     private static void escribirFila(XMLStreamWriter xml, Object... celdas) throws XMLStreamException {
         xml.writeStartElement("row");
         for (Object valor : celdas) {

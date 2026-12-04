@@ -26,14 +26,26 @@ import java.util.UUID;
 public class EmpleadoServicios implements IEmpleadoServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de empleado servicios.
+     */
     public EmpleadoServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de empleado servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public EmpleadoServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra empleado.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarEmpleado(EmpleadoDTO empleado) throws NegocioException {
         validarEmpleado(empleado);
@@ -65,6 +77,13 @@ public class EmpleadoServicios implements IEmpleadoServicios {
         }
     }
 
+    /**
+     * Inicia sesion.
+     * @param nip valor de nip que se utilizará en la operación.
+     * @param contrasena valor de contrasena que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public EmpleadoDTO iniciarSesion(String nip, String contrasena)
             throws NegocioException {
@@ -100,6 +119,11 @@ public class EmpleadoServicios implements IEmpleadoServicios {
         }
     }
 
+    /**
+     * Actualiza empleado.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarEmpleado(EmpleadoDTO empleado) throws NegocioException {
         validarEmpleado(empleado);
@@ -130,6 +154,11 @@ public class EmpleadoServicios implements IEmpleadoServicios {
         }
     }
 
+    /**
+     * Elimina empleado.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminarEmpleado(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
@@ -155,6 +184,11 @@ public class EmpleadoServicios implements IEmpleadoServicios {
         }
     }
 
+    /**
+     * Consulta todos los empleados.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<EmpleadoDTO> consultarTodosLosEmpleados() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -180,6 +214,11 @@ public class EmpleadoServicios implements IEmpleadoServicios {
         }
     }
 
+    /**
+     * Valida empleado.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarEmpleado(EmpleadoDTO empleado) throws NegocioException {
         if (empleado == null) {
             throw new NegocioException("Los datos del empleado son obligatorios.");

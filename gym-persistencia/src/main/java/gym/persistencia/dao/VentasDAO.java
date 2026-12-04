@@ -25,10 +25,19 @@ public class VentasDAO extends BaseDAO implements IVentaDAO {
 
     private static final String NOMBRE_COLECCION = "ventas";
     
+    /**
+     * Crea una instancia de ventas dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public VentasDAO(ClientSession sesion) { 
         super(sesion); 
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param venta valor de venta que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Venta venta) throws PersistenciaException {
         try {
@@ -39,6 +48,11 @@ public class VentasDAO extends BaseDAO implements IVentaDAO {
         }
     }
     
+    /**
+     * Actualiza venta.
+     * @param venta valor de venta que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarVenta(Venta venta) throws PersistenciaException {
         try {
@@ -55,6 +69,12 @@ public class VentasDAO extends BaseDAO implements IVentaDAO {
         }
     }
 
+    /**
+     * Obtiene por id.
+     * @param id valor de id que se utilizará en la operación.
+     * @return valor solicitado.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public Venta obtenerPorId(String id) throws PersistenciaException {
         try {
@@ -65,6 +85,11 @@ public class VentasDAO extends BaseDAO implements IVentaDAO {
         }
     }
 
+    /**
+     * Obtiene todas.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Venta> obtenerTodas() throws PersistenciaException {
         try {

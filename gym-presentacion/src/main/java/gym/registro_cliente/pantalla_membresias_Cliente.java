@@ -43,6 +43,13 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
 
     private JPanel panel_membresias;
 
+    /**
+     * Crea una instancia de pantalla membresias cliente.
+     * @param servicios valor de servicios que se utilizará en la operación.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     */
     public pantalla_membresias_Cliente(IMembresiaServicios servicios, ClienteDTO cliente, pantalla_registro_cliente2 pantallaAnterior, pantalla_principal pantallaPrincipal) {
         initComponents();
 
@@ -72,6 +79,9 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
         cargarMembresias();
     }
 
+    /**
+     * Configura navegacion.
+     */
     private void configurarNavegacion() {
         getContentPane().removeAll();
         getContentPane().setLayout(new java.awt.BorderLayout());
@@ -82,6 +92,10 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
         volver.setBackground(new Color(255, 0, 51));
         volver.setForeground(Color.WHITE);
         volver.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 pantalla_membresias_Cliente.this.dispose();
@@ -94,6 +108,9 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
         getContentPane().add(pie, java.awt.BorderLayout.SOUTH);
     }
 
+    /**
+     * Carga membresias.
+     */
     public void cargarMembresias() {
         panel_membresias.removeAll();
 
@@ -131,6 +148,11 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
         panel_membresias.repaint();
     }
 
+    /**
+     * Crea tarjeta.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private JPanel crearTarjeta(MembresiaDTO membresia) {
         JPanel tarjeta = new JPanel();
 
@@ -179,12 +201,20 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
 
         // Evento seleccionar
         seleccionar.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 pantalla_registro_cliene3 pantalla = new pantalla_registro_cliene3(cliente, membresia, pantalla_membresias_Cliente.this, pantallaPrincipal);
                 pantalla_membresias_Cliente.this.setVisible(false);
                 pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
                 pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                    /**
+                     * Maneja el cierre de la ventana.
+                     * @param evento evento que activa el método.
+                     */
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent evento) {
                         pantalla_membresias_Cliente.this.setVisible(true);
@@ -207,6 +237,13 @@ public class pantalla_membresias_Cliente extends javax.swing.JFrame {
         return tarjeta;
     }
 
+    /**
+     * Carga imagen membresia.
+     * @param ruta valor de ruta que se utilizará en la operación.
+     * @param ancho valor de ancho que se utilizará en la operación.
+     * @param alto valor de alto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private ImageIcon cargarImagenMembresia(String ruta, int ancho, int alto) {
         if (ruta == null || ruta.isBlank()) {
             return null;

@@ -86,6 +86,12 @@ public class pantalla_reportes extends JFrame {
     private final JButton exportar = boton("EXPORTAR EXCEL");
     private final JLabel estado = new JLabel("", JLabel.CENTER);
     private final DefaultTableModel modelo = new DefaultTableModel(FilaReporte.COLUMNAS, 0) {
+        /**
+         * Indica si cell editable.
+         * @param fila valor de fila que se utilizará en la operación.
+         * @param columna valor de columna que se utilizará en la operación.
+         * @return true si se cumple la condición; de lo contrario, false.
+         */
         @Override
         public boolean isCellEditable(int fila, int columna) {
             return false;
@@ -94,6 +100,10 @@ public class pantalla_reportes extends JFrame {
     private final JTable tabla = new JTable(modelo);
     private List<FilaReporte> resultados = List.of();
 
+    /**
+     * Crea una instancia de pantalla reportes.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     */
     public pantalla_reportes(IVentaServicios ventaServicios) {
         super("Reporte de ventas");
         this.ventaServicios = ventaServicios;
@@ -103,6 +113,10 @@ public class pantalla_reportes extends JFrame {
         setMinimumSize(new Dimension(770, 710));
         getRootPane().setDefaultButton(generar);
         generar.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 generarReporte();
@@ -110,12 +124,20 @@ public class pantalla_reportes extends JFrame {
         });
         exportar.setEnabled(false);
         exportar.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 exportarReporte();
             }
         });
         addWindowListener(new WindowAdapter() {
+            /**
+             * Maneja la apertura de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowOpened(WindowEvent evento) {
                 generarReporte();
@@ -123,6 +145,10 @@ public class pantalla_reportes extends JFrame {
         });
     }
 
+    /**
+     * Crea contenido.
+     * @return componente visual creado.
+     */
     private JPanel crearContenido() {
         JPanel contenido = new JPanel(new BorderLayout());
         contenido.setBackground(FONDO);
@@ -185,6 +211,10 @@ public class pantalla_reportes extends JFrame {
         return contenido;
     }
 
+    /**
+     * Crea tabla.
+     * @return componente visual creado.
+     */
     private JScrollPane crearTabla() {
         tabla.setBackground(new Color(0x181818));
         tabla.setForeground(TEXTO);
@@ -199,6 +229,16 @@ public class pantalla_reportes extends JFrame {
         tabla.getTableHeader().setResizingAllowed(false);
         tabla.getTableHeader().setPreferredSize(new Dimension(0, 36));
         tabla.getTableHeader().setDefaultRenderer(new DefaultTableCellRenderer() {
+            /**
+             * Devuelve el valor de table cell renderer component.
+             * @param table valor de table que se utilizará en la operación.
+             * @param valor valor de valor que se utilizará en la operación.
+             * @param seleccionado valor de seleccionado que se utilizará en la operación.
+             * @param foco valor de foco que se utilizará en la operación.
+             * @param fila valor de fila que se utilizará en la operación.
+             * @param columna valor de columna que se utilizará en la operación.
+             * @return valor solicitado.
+             */
             @Override
             public Component getTableCellRendererComponent(JTable table, Object valor,
                     boolean seleccionado, boolean foco, int fila, int columna) {
@@ -211,6 +251,16 @@ public class pantalla_reportes extends JFrame {
             }
         });
         tabla.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            /**
+             * Devuelve el valor de table cell renderer component.
+             * @param table valor de table que se utilizará en la operación.
+             * @param valor valor de valor que se utilizará en la operación.
+             * @param seleccionado valor de seleccionado que se utilizará en la operación.
+             * @param foco valor de foco que se utilizará en la operación.
+             * @param fila valor de fila que se utilizará en la operación.
+             * @param columna valor de columna que se utilizará en la operación.
+             * @return valor solicitado.
+             */
             @Override
             public Component getTableCellRendererComponent(JTable table, Object valor,
                     boolean seleccionado, boolean foco, int fila, int columna) {
@@ -236,6 +286,9 @@ public class pantalla_reportes extends JFrame {
         return scroll;
     }
 
+    /**
+     * Genera reporte.
+     */
     private void generarReporte() {
         LocalDate desde;
         LocalDate hasta;
@@ -259,6 +312,11 @@ public class pantalla_reportes extends JFrame {
         estado.setText("Consultando ventas…");
 
         new SwingWorker<List<FilaReporte>, Void>() {
+            /**
+             * Genera los datos del reporte en segundo plano.
+             * @return lista con los resultados.
+             * @throws Exception si ocurre un error durante la operación.
+             */
             @Override
             protected List<FilaReporte> doInBackground() throws Exception {
                 List<FilaReporte> filas = new ArrayList<>();
@@ -271,6 +329,12 @@ public class pantalla_reportes extends JFrame {
                 }
 
                 Collections.sort(filas, new Comparator<FilaReporte>() {
+                    /**
+                     * Compara dos filas del reporte según la columna seleccionada.
+                     * @param primera valor de primera que se utilizará en la operación.
+                     * @param segunda valor de segunda que se utilizará en la operación.
+                     * @return valor calculado.
+                     */
                     @Override
                     public int compare(FilaReporte primera, FilaReporte segunda) {
                         if (primera.fecha() == null && segunda.fecha() == null) {
@@ -288,6 +352,9 @@ public class pantalla_reportes extends JFrame {
                 return filas;
             }
 
+            /**
+             * Actualiza la interfaz cuando termina la tarea en segundo plano.
+             */
             @Override
             protected void done() {
                 try {
@@ -311,6 +378,10 @@ public class pantalla_reportes extends JFrame {
         }.execute();
     }
 
+    /**
+     * Muestra la operación solicitada.
+     * @param ventas valor de ventas que se utilizará en la operación.
+     */
     private void mostrar(List<FilaReporte> ventas) {
         resultados = ventas;
         modelo.setRowCount(0);
@@ -327,6 +398,11 @@ public class pantalla_reportes extends JFrame {
         totalTienda.setText(importe(total("Tienda")) + " MXN");
     }
 
+    /**
+     * Obtiene tipos.
+     * @param ventas valor de ventas que se utilizará en la operación.
+     * @return lista con los resultados.
+     */
     private List<String> obtenerTipos(List<FilaReporte> ventas) {
         List<String> tipos = new ArrayList<>();
         for (FilaReporte fila : ventas) {
@@ -335,6 +411,11 @@ public class pantalla_reportes extends JFrame {
         return tipos;
     }
 
+    /**
+     * Obtiene metodos.
+     * @param ventas valor de ventas que se utilizará en la operación.
+     * @return lista con los resultados.
+     */
     private List<String> obtenerMetodos(List<FilaReporte> ventas) {
         List<String> metodos = new ArrayList<>();
         for (FilaReporte fila : ventas) {
@@ -343,6 +424,11 @@ public class pantalla_reportes extends JFrame {
         return metodos;
     }
 
+    /**
+     * Obtiene membresias.
+     * @param ventas valor de ventas que se utilizará en la operación.
+     * @return lista con los resultados.
+     */
     private List<String> obtenerMembresias(List<FilaReporte> ventas) {
         List<String> membresias = new ArrayList<>();
         for (FilaReporte fila : ventas) {
@@ -351,6 +437,17 @@ public class pantalla_reportes extends JFrame {
         return membresias;
     }
 
+    /**
+     * Filtra ventas.
+     * @param ventas valor de ventas que se utilizará en la operación.
+     * @param id valor de id que se utilizará en la operación.
+     * @param tipoElegido valor de tipo elegido que se utilizará en la operación.
+     * @param metodoElegido valor de metodo elegido que se utilizará en la operación.
+     * @param membresiaElegida valor de membresia elegida que se utilizará en la operación.
+     * @param desde fecha inicial del periodo.
+     * @param hasta fecha final del periodo.
+     * @return lista con los resultados.
+     */
     private List<FilaReporte> filtrarVentas(List<FilaReporte> ventas, String id,
             String tipoElegido, String metodoElegido, String membresiaElegida,
             LocalDate desde, LocalDate hasta) {
@@ -372,6 +469,11 @@ public class pantalla_reportes extends JFrame {
         return filtradas;
     }
 
+    /**
+     * Suma los importes de las ventas que coinciden con el tipo indicado.
+     * @param tipoVenta valor de tipo venta que se utilizará en la operación.
+     * @return valor calculado.
+     */
     private double total(String tipoVenta) {
         double suma = 0;
         for (FilaReporte fila : resultados) {
@@ -382,6 +484,9 @@ public class pantalla_reportes extends JFrame {
         return suma;
     }
 
+    /**
+     * Exporta reporte.
+     */
     private void exportarReporte() {
         JFileChooser selector = new JFileChooser();
         selector.setDialogTitle("Exportar reporte de ventas");
@@ -407,6 +512,12 @@ public class pantalla_reportes extends JFrame {
         }
     }
 
+    /**
+     * Crea una tarjeta visual para mostrar un indicador del reporte.
+     * @param titulo valor de titulo que se utilizará en la operación.
+     * @param valor valor de valor que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private static JPanel tarjeta(String titulo, JLabel valor) {
         JPanel tarjeta = new JPanel(new GridBagLayout());
         tarjeta.setBackground(TARJETA);
@@ -424,6 +535,12 @@ public class pantalla_reportes extends JFrame {
         return tarjeta;
     }
 
+    /**
+     * Crea una fila de filtro con su etiqueta y control.
+     * @param titulo valor de titulo que se utilizará en la operación.
+     * @param control valor de control que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private static JPanel filtro(String titulo, JComponent control) {
         JPanel panel = new JPanel(new BorderLayout(0, 6));
         panel.setOpaque(false);
@@ -434,6 +551,11 @@ public class pantalla_reportes extends JFrame {
         return panel;
     }
 
+    /**
+     * Coloca el componente en el centro del panel.
+     * @param control valor de control que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private static JPanel centrar(JComponent control) {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setOpaque(false);
@@ -442,6 +564,14 @@ public class pantalla_reportes extends JFrame {
         return panel;
     }
 
+    /**
+     * Crea una etiqueta con el texto y el estilo indicados.
+     * @param texto texto que se va a procesar.
+     * @param size valor de size que se utilizará en la operación.
+     * @param estilo valor de estilo que se utilizará en la operación.
+     * @param color valor de color que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private static JLabel etiqueta(String texto, int size, int estilo, Color color) {
         JLabel etiqueta = new JLabel(texto);
         etiqueta.setFont(new Font("Segoe UI", estilo, size));
@@ -449,6 +579,10 @@ public class pantalla_reportes extends JFrame {
         return etiqueta;
     }
 
+    /**
+     * Crea el indicador visual de carga.
+     * @return componente visual creado.
+     */
     private static JLabel indicador() {
         JLabel valor = new JLabel("", JLabel.CENTER);
         valor.setFont(new Font(Font.MONOSPACED, Font.BOLD, 23));
@@ -457,6 +591,11 @@ public class pantalla_reportes extends JFrame {
         return valor;
     }
 
+    /**
+     * Crea un botón con el estilo de la pantalla.
+     * @param texto texto que se va a procesar.
+     * @return componente visual creado.
+     */
     private static JButton boton(String texto) {
         JButton boton = new JButton(texto);
         boton.setBackground(ROJO);
@@ -468,6 +607,11 @@ public class pantalla_reportes extends JFrame {
         return boton;
     }
 
+    /**
+     * Crea un campo de texto con el texto de ayuda indicado.
+     * @param ayuda valor de ayuda que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private static JTextField campo(String ayuda) {
         JTextField campo = new JTextField();
         campo.setHorizontalAlignment(JTextField.CENTER);
@@ -478,22 +622,52 @@ public class pantalla_reportes extends JFrame {
         return campo;
     }
 
+    /**
+     * Crea una lista desplegable con las opciones indicadas.
+     * @param opciones valor de opciones que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private static JComboBox<String> selector(String... opciones) {
         JComboBox<String> selector = new JComboBox<>(opciones);
         selector.setUI(new BasicComboBoxUI() {
+            /**
+             * Dibuja el valor actual del selector con el estilo del reporte.
+             * @param g valor de g que se utilizará en la operación.
+             * @param bounds valor de bounds que se utilizará en la operación.
+             * @param foco valor de foco que se utilizará en la operación.
+             */
             @Override
             public void paintCurrentValue(Graphics g, Rectangle bounds, boolean foco) {
                 super.paintCurrentValue(g, bounds, false);
             }
 
+            /**
+             * Dibuja el fondo del valor actual del selector.
+             * @param g valor de g que se utilizará en la operación.
+             * @param bounds valor de bounds que se utilizará en la operación.
+             * @param foco valor de foco que se utilizará en la operación.
+             */
             @Override
             public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean foco) {
                 super.paintCurrentValueBackground(g, bounds, false);
             }
 
+            /**
+             * Crea arrow button.
+             * @return componente visual creado.
+             */
             @Override
             protected JButton createArrowButton() {
                 JButton flecha = new BasicArrowButton(SwingConstants.SOUTH, CAMPO, CAMPO, SECUNDARIO, CAMPO) {
+                    /**
+                     * Dibuja el indicador de despliegue del selector.
+                     * @param g valor de g que se utilizará en la operación.
+                     * @param x valor de x que se utilizará en la operación.
+                     * @param y valor de y que se utilizará en la operación.
+                     * @param size valor de size que se utilizará en la operación.
+                     * @param direccion valor de direccion que se utilizará en la operación.
+                     * @param habilitado valor de habilitado que se utilizará en la operación.
+                     */
                     @Override
                     public void paintTriangle(Graphics g, int x, int y, int size, int direccion, boolean habilitado) {
                         int margen = (size - 5) / 2;
@@ -506,6 +680,15 @@ public class pantalla_reportes extends JFrame {
         });
         ListCellRenderer<? super String> original = selector.getRenderer();
         selector.setRenderer(new ListCellRenderer<String>() {
+            /**
+             * Devuelve el valor de list cell renderer component.
+             * @param lista valor de lista que se utilizará en la operación.
+             * @param valor valor de valor que se utilizará en la operación.
+             * @param indice valor de indice que se utilizará en la operación.
+             * @param elegido valor de elegido que se utilizará en la operación.
+             * @param foco valor de foco que se utilizará en la operación.
+             * @return valor solicitado.
+             */
             @Override
             public Component getListCellRendererComponent(JList<? extends String> lista,
                     String valor, int indice, boolean elegido, boolean foco) {
@@ -524,6 +707,10 @@ public class pantalla_reportes extends JFrame {
         return selector;
     }
 
+    /**
+     * Aplica el estilo de la pantalla al campo indicado.
+     * @param campo valor de campo que se utilizará en la operación.
+     */
     private static void estiloCampo(JComponent campo) {
         campo.setBackground(CAMPO);
         campo.setForeground(TEXTO);
@@ -531,11 +718,19 @@ public class pantalla_reportes extends JFrame {
         campo.setPreferredSize(new Dimension(0, 34));
         campo.setBorder(bordeCampo(BORDE));
         campo.addFocusListener(new FocusAdapter() {
+            /**
+             * Aplica el estilo del campo cuando recibe el foco.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void focusGained(FocusEvent evento) {
                 campo.setBorder(bordeCampo(new Color(0x727272)));
             }
 
+            /**
+             * Restaura el estilo del campo cuando pierde el foco.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void focusLost(FocusEvent evento) {
                 campo.setBorder(bordeCampo(BORDE));
@@ -543,15 +738,31 @@ public class pantalla_reportes extends JFrame {
         });
     }
 
+    /**
+     * Crea el borde del campo con el color indicado.
+     * @param color valor de color que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private static javax.swing.border.Border bordeCampo(Color color) {
         return BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(color),
                 BorderFactory.createEmptyBorder(0, 9, 0, 9));
     }
 
+    /**
+     * Devuelve el valor seleccionado en la lista.
+     * @param selector valor de selector que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private static String seleccion(JComboBox<String> selector) {
         return selector.getSelectedIndex() <= 0 ? null : (String) selector.getSelectedItem();
     }
 
+    /**
+     * Actualiza opciones.
+     * @param selector valor de selector que se utilizará en la operación.
+     * @param todos valor de todos que se utilizará en la operación.
+     * @param opciones valor de opciones que se utilizará en la operación.
+     */
     private static void actualizarOpciones(JComboBox<String> selector, String todos, List<String> opciones) {
         String anterior = seleccion(selector);
         selector.removeAllItems();
@@ -579,11 +790,21 @@ public class pantalla_reportes extends JFrame {
         }
     }
 
+    /**
+     * Lee la fecha del campo y la convierte a una fecha del sistema.
+     * @param campo valor de campo que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private static LocalDate leerFecha(JTextField campo) {
         String texto = campo.getText().strip();
         return texto.isEmpty() ? null : LocalDate.parse(texto, FECHA);
     }
 
+    /**
+     * Formatea el importe con dos decimales.
+     * @param valor valor de valor que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private static String importe(double valor) {
         NumberFormat formato = NumberFormat.getNumberInstance(LOCALE);
         formato.setMinimumFractionDigits(valor == Math.rint(valor) ? 0 : 2);
@@ -591,10 +812,20 @@ public class pantalla_reportes extends JFrame {
         return formato.format(valor);
     }
 
+    /**
+     * Devuelve un texto que puede mostrarse al usuario.
+     * @param valor valor de valor que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private static String visible(String valor) {
         return valor.isBlank() ? "—" : valor;
     }
 
+    /**
+     * Obtiene el color asociado al nombre de la membresía.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private static Color colorMembresia(String nombre) {
         String valor = nombre.toLowerCase(Locale.ROOT);
         if (valor.equals("oro")) {

@@ -57,6 +57,9 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
         
     }
     
+    /**
+     * Carga datos.
+     */
     private void cargarDatos() {
         campo_txt_num_usuario_.setText(cliente.getIdCliente());
 
@@ -121,6 +124,9 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
         accesoPermitido = true;
     }
     
+    /**
+     * Registra entrada.
+     */
     private void registrarEntrada() {
         if (!accesoPermitido) {
             JOptionPane.showMessageDialog(this, "El cliente no cuenta con una membresía activa y vigente.", "Acceso denegado", JOptionPane.WARNING_MESSAGE);
@@ -269,6 +275,10 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
         btn_registrar_entrada.setForeground(new java.awt.Color(255, 255, 255));
         btn_registrar_entrada.setText("+ Registrar Entrada");
         btn_registrar_entrada.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_registrar_entradaActionPerformed(evt);
             }
@@ -279,6 +289,10 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
         btn_volver_control_acceso.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_control_acceso.setText("VOLVER");
         btn_volver_control_acceso.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_control_accesoActionPerformed(evt);
             }
@@ -379,10 +393,18 @@ public class pantalla_control_acceso2 extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control registrar entrada.
+     * @param evt evento que activa el método.
+     */
     private void btn_registrar_entradaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_entradaActionPerformed
         registrarEntrada();
     }//GEN-LAST:event_btn_registrar_entradaActionPerformed
 
+    /**
+     * Atiende la acción del control volver control acceso.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_control_accesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_control_accesoActionPerformed
         this.dispose();
         if (pantallaAnterior != null) {

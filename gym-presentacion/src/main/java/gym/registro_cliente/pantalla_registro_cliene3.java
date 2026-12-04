@@ -28,6 +28,13 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
     private final pantalla_membresias_Cliente pantallaAnterior;
     private final pantalla_principal pantallaPrincipal;
 
+    /**
+     * Crea una instancia de pantalla registro cliene3.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     */
     public pantalla_registro_cliene3(ClienteDTO cliente, MembresiaDTO membresia, pantalla_membresias_Cliente pantallaAnterior, pantalla_principal pantallaPrincipal) {
         initComponents();
 
@@ -42,6 +49,9 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         cargarDatos();
     }
 
+    /**
+     * Carga datos.
+     */
     private void cargarDatos() {
         // Datos del cliente
         campo_txt_nombre_cliente.setText(cliente.getNombre() + " " + cliente.getApellido());
@@ -60,6 +70,9 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         cargarBeneficios();
     }
 
+    /**
+     * Carga beneficios.
+     */
     private void cargarBeneficios() {
         JTextField[] nombres = {
             txtBeneficio1,
@@ -207,6 +220,10 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         btn_acepar_registro3.setForeground(new java.awt.Color(255, 255, 255));
         btn_acepar_registro3.setText("+ Aceptar");
         btn_acepar_registro3.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_acepar_registro3ActionPerformed(evt);
             }
@@ -229,6 +246,10 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         txtBeneficio1.setForeground(new java.awt.Color(255, 255, 255));
         txtBeneficio1.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtBeneficio1.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtBeneficio1ActionPerformed(evt);
             }
@@ -239,6 +260,10 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         txtBeneficio2.setForeground(new java.awt.Color(255, 255, 255));
         txtBeneficio2.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtBeneficio2.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtBeneficio2ActionPerformed(evt);
             }
@@ -249,6 +274,10 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         txtBeneficio3.setForeground(new java.awt.Color(255, 255, 255));
         txtBeneficio3.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtBeneficio3.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtBeneficio3ActionPerformed(evt);
             }
@@ -259,6 +288,10 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         txtbeneficio4.setForeground(new java.awt.Color(255, 255, 255));
         txtbeneficio4.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtbeneficio4.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtbeneficio4ActionPerformed(evt);
             }
@@ -391,12 +424,20 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control acepar registro3.
+     * @param evt evento que activa el método.
+     */
     private void btn_acepar_registro3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_acepar_registro3ActionPerformed
         pantalla_registro_cliente4 pantalla = new pantalla_registro_cliente4(cliente, membresia, pantallaAnterior, pantallaPrincipal);
 
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_registro_cliene3.this.setVisible(true);
@@ -406,15 +447,31 @@ public class pantalla_registro_cliene3 extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_acepar_registro3ActionPerformed
 
+    /**
+     * Atiende la acción del control beneficio1.
+     * @param evt evento que activa el método.
+     */
     private void txtBeneficio1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBeneficio1ActionPerformed
     }//GEN-LAST:event_txtBeneficio1ActionPerformed
 
+    /**
+     * Atiende la acción del control beneficio2.
+     * @param evt evento que activa el método.
+     */
     private void txtBeneficio2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBeneficio2ActionPerformed
     }//GEN-LAST:event_txtBeneficio2ActionPerformed
 
+    /**
+     * Atiende la acción del control beneficio3.
+     * @param evt evento que activa el método.
+     */
     private void txtBeneficio3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBeneficio3ActionPerformed
     }//GEN-LAST:event_txtBeneficio3ActionPerformed
 
+    /**
+     * Atiende la acción del control beneficio4.
+     * @param evt evento que activa el método.
+     */
     private void txtbeneficio4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtbeneficio4ActionPerformed
     }//GEN-LAST:event_txtbeneficio4ActionPerformed
 

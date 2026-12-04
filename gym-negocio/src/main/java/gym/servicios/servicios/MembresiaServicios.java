@@ -24,17 +24,32 @@ import java.util.List;
  * @author PC GAMER MASTER RACE
  */
 
+/**
+ * Crea una instancia de membresia servicios.
+ */
 public class MembresiaServicios implements IMembresiaServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de membresia servicios.
+     */
     public MembresiaServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de membresia servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public MembresiaServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra membresia.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarMembresia(MembresiaDTO membresia) throws NegocioException {
         validarMembresia(membresia);
@@ -58,6 +73,11 @@ public class MembresiaServicios implements IMembresiaServicios {
         }
     }
 
+    /**
+     * Actualiza membresia.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarMembresia(MembresiaDTO membresia) throws NegocioException {
         validarMembresia(membresia);
@@ -78,6 +98,11 @@ public class MembresiaServicios implements IMembresiaServicios {
         }
     }
 
+    /**
+     * Elimina membresia.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminarMembresia(String id) throws NegocioException {
         validarId(id);
@@ -95,6 +120,11 @@ public class MembresiaServicios implements IMembresiaServicios {
         }
     }
 
+    /**
+     * Consulta todas las membresias.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<MembresiaDTO> consultarTodasLasMembresias() throws NegocioException {
 
@@ -143,6 +173,12 @@ public class MembresiaServicios implements IMembresiaServicios {
         }
     }
 
+    /**
+     * Busca predeterminada.
+     * @param membresias valor de membresias que se utilizará en la operación.
+     * @param predeterminada valor de predeterminada que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private Membresia buscarPredeterminada(List<Membresia> membresias, MembresiaDTO predeterminada) {
         for (Membresia membresia : membresias) {
             if (membresia == null) continue;
@@ -154,6 +190,11 @@ public class MembresiaServicios implements IMembresiaServicios {
         return null;
     }
 
+    /**
+     * Valida membresia.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarMembresia(MembresiaDTO membresia)throws NegocioException {
         if (membresia == null) {
             throw new NegocioException("Los datos de la membresía son obligatorios.");
@@ -169,6 +210,11 @@ public class MembresiaServicios implements IMembresiaServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de membresía es obligatorio.");

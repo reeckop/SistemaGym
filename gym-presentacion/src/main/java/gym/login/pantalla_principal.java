@@ -103,6 +103,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_registro_cliente.setForeground(new java.awt.Color(255, 255, 255));
         btn_registro_cliente.setText("Registrar Cliente");
         btn_registro_cliente.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_registro_clienteActionPerformed(evt);
             }
@@ -113,6 +117,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_membresias.setForeground(new java.awt.Color(255, 255, 255));
         btn_membresias.setText("Membresias");
         btn_membresias.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_membresiasActionPerformed(evt);
             }
@@ -123,6 +131,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_cursos.setForeground(new java.awt.Color(255, 255, 255));
         btn_cursos.setText("Cursos");
         btn_cursos.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_cursosActionPerformed(evt);
             }
@@ -133,6 +145,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_ventas.setForeground(new java.awt.Color(255, 255, 255));
         btn_ventas.setText("Ventas");
         btn_ventas.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_ventasActionPerformed(evt);
             }
@@ -143,6 +159,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_reportes.setForeground(new java.awt.Color(255, 255, 255));
         btn_reportes.setText("Reportes");
         btn_reportes.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_reportesActionPerformed(evt);
             }
@@ -153,6 +173,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_notificaciones.setForeground(new java.awt.Color(255, 255, 255));
         btn_notificaciones.setText("Notificaciones");
         btn_notificaciones.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_notificacionesActionPerformed(evt);
             }
@@ -163,6 +187,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         btn_control_acceso.setForeground(new java.awt.Color(255, 255, 255));
         btn_control_acceso.setText("Control de acceso");
         btn_control_acceso.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_control_accesoActionPerformed(evt);
             }
@@ -244,12 +272,20 @@ public class pantalla_principal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control registro cliente.
+     * @param evt evento que activa el método.
+     */
     private void btn_registro_clienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registro_clienteActionPerformed
         pantalla_registro_cliente pantalla = new pantalla_registro_cliente(clienteServicios, this);
 
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_principal.this.setVisible(true);
@@ -259,12 +295,20 @@ public class pantalla_principal extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_registro_clienteActionPerformed
 
+    /**
+     * Atiende la acción del control membresias.
+     * @param evt evento que activa el método.
+     */
     private void btn_membresiasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_membresiasActionPerformed
         pantalla_membresias pantalla = new pantalla_membresias(membresiaServicios, this);
 
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_principal.this.setVisible(true);
@@ -274,11 +318,19 @@ public class pantalla_principal extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_membresiasActionPerformed
 
+    /**
+     * Atiende la acción del control cursos.
+     * @param evt evento que activa el método.
+     */
     private void btn_cursosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cursosActionPerformed
         pantalla_cursos_principal pantalla = new pantalla_cursos_principal(this, cursoServicios, inscripcionServicios, clienteServicios);
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_principal.this.setVisible(true);
@@ -288,11 +340,19 @@ public class pantalla_principal extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_cursosActionPerformed
 
+    /**
+     * Atiende la acción del control ventas.
+     * @param evt evento que activa el método.
+     */
     private void btn_ventasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ventasActionPerformed
         pantalla_ventas_principal pantalla = new pantalla_ventas_principal(this, productoServicios, ventaServicios, clienteServicios);
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_principal.this.setVisible(true);
@@ -302,11 +362,19 @@ public class pantalla_principal extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_ventasActionPerformed
 
+    /**
+     * Atiende la acción del control reportes.
+     * @param evt evento que activa el método.
+     */
     private void btn_reportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_reportesActionPerformed
         pantalla_reportes pantalla = new pantalla_reportes(ventaServicios);
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_principal.this.setVisible(true);
@@ -316,11 +384,19 @@ public class pantalla_principal extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_reportesActionPerformed
 
+    /**
+     * Atiende la acción del control control acceso.
+     * @param evt evento que activa el método.
+     */
     private void btn_control_accesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_control_accesoActionPerformed
         pantalla_control_acceso pantalla = new pantalla_control_acceso(this, clienteServicios, membresiaServicios, registroIngresoServicios);
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_principal.this.setVisible(true);
@@ -330,6 +406,10 @@ public class pantalla_principal extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_control_accesoActionPerformed
 
+    /**
+     * Atiende la acción del control notificaciones.
+     * @param evt evento que activa el método.
+     */
     private void btn_notificacionesActionPerformed(java.awt.event.ActionEvent evt) {
 
     }

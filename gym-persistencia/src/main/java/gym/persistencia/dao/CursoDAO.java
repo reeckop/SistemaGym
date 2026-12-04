@@ -21,10 +21,19 @@ public class CursoDAO extends BaseDAO implements ICursoDAO {
 
     private static final String NOMBRE_COLECCION = "cursos";
 
+    /**
+     * Crea una instancia de curso dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public CursoDAO(ClientSession sesion) {
         super(sesion);
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param curso valor de curso que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(Curso curso) throws PersistenciaException {
         try {
@@ -35,6 +44,11 @@ public class CursoDAO extends BaseDAO implements ICursoDAO {
         }
     }
 
+    /**
+     * Actualiza la operación solicitada.
+     * @param curso valor de curso que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizar(Curso curso) throws PersistenciaException {
         try {
@@ -50,6 +64,11 @@ public class CursoDAO extends BaseDAO implements ICursoDAO {
         }
     }
 
+    /**
+     * Elimina la operación solicitada.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminar(String id) throws PersistenciaException {
         try {
@@ -60,6 +79,11 @@ public class CursoDAO extends BaseDAO implements ICursoDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<Curso> obtenerTodos() throws PersistenciaException {
         try {

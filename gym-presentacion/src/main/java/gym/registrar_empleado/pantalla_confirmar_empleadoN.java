@@ -36,6 +36,18 @@ public class pantalla_confirmar_empleadoN extends javax.swing.JFrame {
     private final ICursoServicios cursoServicios;
     private final IInscripcionServicios inscripcionServicios;
 
+    /**
+     * Crea una instancia de pantalla confirmar empleado n.
+     * @param empleadoServicios valor de empleado servicios que se utilizará en la operación.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @param membresiaServicios valor de membresia servicios que se utilizará en la operación.
+     * @param clienteServicios valor de cliente servicios que se utilizará en la operación.
+     * @param registroIngresoServicios valor de registro ingreso servicios que se utilizará en la operación.
+     * @param productoServicios valor de producto servicios que se utilizará en la operación.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param cursoServicios valor de curso servicios que se utilizará en la operación.
+     * @param inscripcionServicios valor de inscripcion servicios que se utilizará en la operación.
+     */
     public pantalla_confirmar_empleadoN(IEmpleadoServicios empleadoServicios, EmpleadoDTO empleado, IMembresiaServicios membresiaServicios, IClienteServicios clienteServicios, IRegistroIngresoServicios registroIngresoServicios, IProductoServicios productoServicios, IVentaServicios ventaServicios, ICursoServicios cursoServicios, IInscripcionServicios inscripcionServicios) {
         this.empleadoServicios = empleadoServicios;
         this.empleado = empleado;
@@ -85,6 +97,10 @@ public class pantalla_confirmar_empleadoN extends javax.swing.JFrame {
         btn_aceptar_empleadoN2.setForeground(new java.awt.Color(255, 255, 255));
         btn_aceptar_empleadoN2.setText("Aceptar");
         btn_aceptar_empleadoN2.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_aceptar_empleadoN2ActionPerformed(evt);
             }
@@ -95,6 +111,10 @@ public class pantalla_confirmar_empleadoN extends javax.swing.JFrame {
         btn_volver_empleadoN2.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_empleadoN2.setText("Volver");
         btn_volver_empleadoN2.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_empleadoN2ActionPerformed(evt);
             }
@@ -150,6 +170,10 @@ public class pantalla_confirmar_empleadoN extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control aceptar empleado n2.
+     * @param evt evento que activa el método.
+     */
     private void btn_aceptar_empleadoN2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_aceptar_empleadoN2ActionPerformed
         try {
             empleadoServicios.registrarEmpleado(empleado);
@@ -166,6 +190,10 @@ public class pantalla_confirmar_empleadoN extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btn_aceptar_empleadoN2ActionPerformed
 
+    /**
+     * Atiende la acción del control volver empleado n2.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_empleadoN2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_empleadoN2ActionPerformed
         pantalla_registro_empleado pantalla = new pantalla_registro_empleado(empleadoServicios, empleado, membresiaServicios, clienteServicios, registroIngresoServicios, productoServicios, ventaServicios, cursoServicios, inscripcionServicios);
         this.dispose();

@@ -47,6 +47,12 @@ public class EditarMembresia extends javax.swing.JFrame {
 
     private File imagenSeleccionada;
 
+    /**
+     * Crea una instancia de editar membresia.
+     * @param servicios valor de servicios que se utilizará en la operación.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     */
     public EditarMembresia(IMembresiaServicios servicios, pantalla_membresias pantallaAnterior, MembresiaDTO membresia) {
 
             initComponents();
@@ -65,12 +71,20 @@ public class EditarMembresia extends javax.swing.JFrame {
             cargarDatosMembresia();
 
             btn_seleccionar_Imagen_membreciaN.addActionListener(new java.awt.event.ActionListener() {
+                /**
+                 * Procesa la acción realizada en el componente.
+                 * @param evento evento que activa el método.
+                 */
                 @Override
                 public void actionPerformed(java.awt.event.ActionEvent evento) {
                     seleccionarImagen();
                 }
             });
             btn_aceptar_agregar_membresia.addActionListener(new java.awt.event.ActionListener() {
+                /**
+                 * Procesa la acción realizada en el componente.
+                 * @param evento evento que activa el método.
+                 */
                 @Override
                 public void actionPerformed(java.awt.event.ActionEvent evento) {
                     actualizarMembresia();
@@ -78,6 +92,9 @@ public class EditarMembresia extends javax.swing.JFrame {
             });
         }
 
+    /**
+     * Carga datos membresia.
+     */
     private void cargarDatosMembresia() {
         campo_txt_nombre_membresiaN.setText(membresiaOriginal.getNombre());
 
@@ -125,6 +142,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Muestra imagen.
+     * @param archivo valor de archivo que se utilizará en la operación.
+     */
     private void mostrarImagen(File archivo) {
         ImageIcon imagen = new ImageIcon(archivo.getAbsolutePath());
 
@@ -145,6 +166,9 @@ public class EditarMembresia extends javax.swing.JFrame {
         txt_img_membresiaN.setIcon(new ImageIcon(imagenEscalada));
     }
     
+    /**
+     * Configura beneficios.
+     */
     private void configurarBeneficios() {
         campo_txt_descuentos_productos.setEnabled(false);
         campo_texto_sesiones_gratis.setEnabled(false);
@@ -161,6 +185,9 @@ public class EditarMembresia extends javax.swing.JFrame {
                 new ControlCampoBeneficio(checkB_invitaciones_mensuales, campo_texto_invitaciones_mensuales));
     }
 
+    /**
+     * Valida beneficios.
+     */
     private void validarBeneficios() {
         if (checkB_descuentos_productos.isSelected()) {
             validarValor(campo_txt_descuentos_productos, 100, "Descuento en productos");
@@ -179,6 +206,12 @@ public class EditarMembresia extends javax.swing.JFrame {
         }
     }
 
+    /**
+     * Valida valor.
+     * @param campo valor de campo que se utilizará en la operación.
+     * @param maximo valor de maximo que se utilizará en la operación.
+     * @param nombre valor de nombre que se utilizará en la operación.
+     */
     private void validarValor(JTextField campo, double maximo, String nombre) {
         if (campo.getText().trim().isEmpty()) {
             throw new NumberFormatException("Ingresa el valor de " + nombre);
@@ -195,6 +228,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         }
     }
 
+    /**
+     * Obtiene beneficios.
+     * @return lista con los resultados.
+     */
     private List<BeneficioDTO> obtenerBeneficios() {
         List<BeneficioDTO> beneficios = new ArrayList<>();
 
@@ -231,6 +268,9 @@ public class EditarMembresia extends javax.swing.JFrame {
         return beneficios;
     }
     
+    /**
+     * Selecciona imagen.
+     */
     private void seleccionarImagen() {
         JFileChooser selector = new JFileChooser();
 
@@ -248,6 +288,11 @@ public class EditarMembresia extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Guarda imagen.
+     * @return texto resultante.
+     * @throws IOException si ocurre un error durante la operación.
+     */
     private String guardarImagen() throws IOException {
         if (imagenSeleccionada == null) {
             return null;
@@ -270,6 +315,9 @@ public class EditarMembresia extends javax.swing.JFrame {
         return destino.toString().replace("\\", "/");
     }
     
+    /**
+     * Actualiza membresia.
+     */
     private void actualizarMembresia() {
         try {
 
@@ -334,6 +382,9 @@ public class EditarMembresia extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Configura apariencia.
+     */
     private void configurarApariencia() {
         // Fondo transparente de los checkbox
         checkB_descuentos_productos.setOpaque(false);
@@ -446,6 +497,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         campo_txt_nombre_membresiaN.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         campo_txt_nombre_membresiaN.setToolTipText("");
         campo_txt_nombre_membresiaN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 campo_txt_nombre_membresiaNActionPerformed(evt);
             }
@@ -494,6 +549,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         checkB_descuentos_productos.setText("Descuentos en productos: ");
         checkB_descuentos_productos.setToolTipText("");
         checkB_descuentos_productos.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 checkB_descuentos_productosActionPerformed(evt);
             }
@@ -514,6 +573,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         checkB_sesiones_gratis.setForeground(new java.awt.Color(255, 255, 255));
         checkB_sesiones_gratis.setText("Sesiones gratuitas: ");
         checkB_sesiones_gratis.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 checkB_sesiones_gratisActionPerformed(evt);
             }
@@ -551,6 +614,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         btn_volver_agregar_membresia.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_agregar_membresia.setText("Volver");
         btn_volver_agregar_membresia.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_agregar_membresiaActionPerformed(evt);
             }
@@ -561,6 +628,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarActionPerformed(evt);
             }
@@ -698,15 +769,31 @@ public class EditarMembresia extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control nombre membresia n.
+     * @param evt evento que activa el método.
+     */
     private void campo_txt_nombre_membresiaNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_txt_nombre_membresiaNActionPerformed
     }//GEN-LAST:event_campo_txt_nombre_membresiaNActionPerformed
 
+    /**
+     * Atiende la acción del control check b descuentos productos.
+     * @param evt evento que activa el método.
+     */
     private void checkB_descuentos_productosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkB_descuentos_productosActionPerformed
     }//GEN-LAST:event_checkB_descuentos_productosActionPerformed
 
+    /**
+     * Atiende la acción del control check b sesiones gratis.
+     * @param evt evento que activa el método.
+     */
     private void checkB_sesiones_gratisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkB_sesiones_gratisActionPerformed
     }//GEN-LAST:event_checkB_sesiones_gratisActionPerformed
 
+    /**
+     * Atiende la acción del control eliminar.
+     * @param evt evento que activa el método.
+     */
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de que deseas eliminar esta membresía?", "Confirmar eliminación", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
@@ -731,6 +818,10 @@ public class EditarMembresia extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
+    /**
+     * Atiende la acción del control volver agregar membresia.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_agregar_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_agregar_membresiaActionPerformed
         this.dispose();
         if (pantallaAnterior != null) {

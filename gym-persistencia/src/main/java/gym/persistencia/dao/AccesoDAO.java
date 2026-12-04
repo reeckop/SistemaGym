@@ -24,10 +24,19 @@ public class  AccesoDAO extends BaseDAO implements IAccesoDAO {
 
     private static final String NOMBRE_COLECCION = "accesos";
 
+    /**
+     * Crea una instancia de acceso dao.
+     * @param sesion valor de sesion que se utilizará en la operación.
+     */
     public AccesoDAO(ClientSession sesion) {
         super(sesion);
     }
 
+    /**
+     * Guarda la operación solicitada.
+     * @param registroIngreso valor de registro ingreso que se utilizará en la operación.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public void guardar(RegistroIngreso registroIngreso) throws PersistenciaException {
         try {
@@ -38,6 +47,12 @@ public class  AccesoDAO extends BaseDAO implements IAccesoDAO {
         }
     }
 
+    /**
+     * Obtiene por cliente.
+     * @param idCliente identificador de cliente.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<RegistroIngreso> obtenerPorCliente(String idCliente) throws PersistenciaException {
         try {
@@ -48,6 +63,11 @@ public class  AccesoDAO extends BaseDAO implements IAccesoDAO {
         }
     }
 
+    /**
+     * Obtiene todos.
+     * @return lista con los resultados.
+     * @throws PersistenciaException si ocurre un error durante la operación.
+     */
     @Override
     public List<RegistroIngreso> obtenerTodos() throws PersistenciaException {
         try {

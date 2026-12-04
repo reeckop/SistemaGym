@@ -43,6 +43,14 @@ public class pantalla_ventas_accesorios extends JFrame {
     private JPanel productos;
     private JButton carritoBoton;
 
+    /**
+     * Crea una instancia de pantalla ventas accesorios.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     * @param categoria valor de categoria que se utilizará en la operación.
+     * @param productoServicios valor de producto servicios que se utilizará en la operación.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param carrito valor de carrito que se utilizará en la operación.
+     */
     public pantalla_ventas_accesorios(pantalla_ventas_principal pantallaPrincipal, String categoria, IProductoServicios productoServicios, IVentaServicios ventaServicios, CarritoVentas carrito) {
         this.pantallaPrincipal = pantallaPrincipal;
         this.categoria = categoria;
@@ -53,6 +61,9 @@ public class pantalla_ventas_accesorios extends JFrame {
         cargarProductos();
     }
 
+    /**
+     * Construye la interfaz y configura la pantalla.
+     */
     private void construirPantalla() {
         setTitle(categoria + " | Ventas");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -80,6 +91,10 @@ public class pantalla_ventas_accesorios extends JFrame {
         acciones.setBackground(pantalla_ventas_principal.FONDO);
         JButton volver = pantalla_ventas_principal.boton("Volver a categorías");
         volver.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_ventas_accesorios.this.dispose();
@@ -90,6 +105,10 @@ public class pantalla_ventas_accesorios extends JFrame {
         });
         carritoBoton = pantalla_ventas_principal.boton("Carrito (" + carrito.obtenerCantidadTotal() + ")");
         carritoBoton.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 abrirCarrito();
@@ -101,6 +120,9 @@ public class pantalla_ventas_accesorios extends JFrame {
         add(acciones, BorderLayout.SOUTH);
     }
 
+    /**
+     * Carga productos.
+     */
     private void cargarProductos() {
         try {
             List<ProductoDTO> catalogo = productoServicios.consultarTodosLosProductos();
@@ -131,10 +153,20 @@ public class pantalla_ventas_accesorios extends JFrame {
         }
     }
 
+    /**
+     * Comprueba si la categoría del producto corresponde a la pantalla actual.
+     * @param categoriaProducto valor de categoria producto que se utilizará en la operación.
+     * @return true si se cumple la condición; de lo contrario, false.
+     */
     private boolean categoriaCoincide(String categoriaProducto) {
         return imagenCategoria(categoriaProducto).equals(imagenCategoria(categoria));
     }
 
+    /**
+     * Crea tarjeta.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private JPanel crearTarjeta(ProductoDTO producto) {
         JPanel tarjeta = new JPanel(new BorderLayout(8, 7));
         tarjeta.setBackground(new Color(29, 29, 29));
@@ -157,6 +189,10 @@ public class pantalla_ventas_accesorios extends JFrame {
         JButton agregar = pantalla_ventas_principal.boton(textoBoton);
         agregar.setEnabled(producto.getStock() > 0);
         agregar.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 agregarProducto(producto, (Integer) cantidad.getValue());
@@ -173,6 +209,11 @@ public class pantalla_ventas_accesorios extends JFrame {
         return tarjeta;
     }
 
+    /**
+     * Obtiene el nombre del archivo de imagen según la categoría.
+     * @param categoriaProducto valor de categoria producto que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private String imagenCategoria(String categoriaProducto) {
         String valor = "";
         if (categoriaProducto != null) {
@@ -188,6 +229,11 @@ public class pantalla_ventas_accesorios extends JFrame {
         return "accesorios.jpg";
     }
 
+    /**
+     * Selecciona la imagen adecuada para el producto indicado.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private String rutaImagenProducto(ProductoDTO producto) {
         String nombre = "";
         if (producto.getNombre() != null) {
@@ -215,6 +261,13 @@ public class pantalla_ventas_accesorios extends JFrame {
         return producto.getImagen();
     }
 
+    /**
+     * Carga icono producto.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @param ancho valor de ancho que se utilizará en la operación.
+     * @param alto valor de alto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private ImageIcon cargarIconoProducto(ProductoDTO producto, int ancho, int alto) {
         String ruta = rutaImagenProducto(producto);
         ImageIcon icono = cargarIcono(ruta, ancho, alto);
@@ -227,6 +280,13 @@ public class pantalla_ventas_accesorios extends JFrame {
         return icono;
     }
 
+    /**
+     * Carga icono.
+     * @param ruta valor de ruta que se utilizará en la operación.
+     * @param ancho valor de ancho que se utilizará en la operación.
+     * @param alto valor de alto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private ImageIcon cargarIcono(String ruta, int ancho, int alto) {
         if (ruta == null || ruta.isBlank()) {
             return null;
@@ -259,6 +319,11 @@ public class pantalla_ventas_accesorios extends JFrame {
         return new ImageIcon(imagen);
     }
 
+    /**
+     * Agrega producto.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @param cantidad valor de cantidad que se utilizará en la operación.
+     */
     private void agregarProducto(ProductoDTO producto, int cantidad) {
         int enCarrito = contarUnidadesEnCarrito(producto);
         if (enCarrito + cantidad > producto.getStock()) {
@@ -279,6 +344,11 @@ public class pantalla_ventas_accesorios extends JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Cuenta unidades en carrito.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @return valor calculado.
+     */
     private int contarUnidadesEnCarrito(ProductoDTO producto) {
         int unidades = 0;
         for (CarritoVentas.Item item : carrito.obtenerItems()) {
@@ -290,6 +360,9 @@ public class pantalla_ventas_accesorios extends JFrame {
         return unidades;
     }
 
+    /**
+     * Abre carrito.
+     */
     void abrirCarrito() {
         pantalla_ventas_carrito pantalla = new pantalla_ventas_carrito(pantallaPrincipal, carrito, ventaServicios, pantallaPrincipal.obtenerClienteServicios());
         this.dispose();

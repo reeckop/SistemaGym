@@ -46,6 +46,13 @@ public class pantalla_ventas_carrito extends JFrame {
     private final JLabel descuento = new JLabel("$0.00");
     private final JLabel total = new JLabel();
 
+    /**
+     * Crea una instancia de pantalla ventas carrito.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     * @param carrito valor de carrito que se utilizará en la operación.
+     * @param ventaServicios valor de venta servicios que se utilizará en la operación.
+     * @param clienteServicios valor de cliente servicios que se utilizará en la operación.
+     */
     public pantalla_ventas_carrito(pantalla_ventas_principal pantallaPrincipal, CarritoVentas carrito, IVentaServicios ventaServicios, IClienteServicios clienteServicios) {
         this.pantallaPrincipal = pantallaPrincipal;
         this.carrito = carrito;
@@ -56,6 +63,9 @@ public class pantalla_ventas_carrito extends JFrame {
         actualizarResumen();
     }
 
+    /**
+     * Construye la interfaz y configura la pantalla.
+     */
     private void construirPantalla() {
         setTitle("Carrito | Fit Life Gym");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -129,6 +139,10 @@ public class pantalla_ventas_carrito extends JFrame {
         JButton pagar = pantalla_ventas_principal.boton("+ ACEPTAR");
         pagar.setEnabled(!carrito.estaVacio());
         pagar.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 abrirPago();
@@ -136,6 +150,10 @@ public class pantalla_ventas_carrito extends JFrame {
         });
         JButton agregarMas = pantalla_ventas_principal.boton("Agregar más");
         agregarMas.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_ventas_carrito.this.dispose();
@@ -150,6 +168,9 @@ public class pantalla_ventas_carrito extends JFrame {
         add(acciones, BorderLayout.SOUTH);
     }
 
+    /**
+     * Actualiza resumen.
+     */
     private void actualizarResumen() {
         StringBuilder resumen = new StringBuilder();
         for (CarritoVentas.Item item : carrito.obtenerItems()) {
@@ -162,6 +183,9 @@ public class pantalla_ventas_carrito extends JFrame {
         total.setText(String.format(Locale.US, "$%.2f", carrito.obtenerTotal()));
     }
 
+    /**
+     * Abre pago.
+     */
     private void abrirPago() {
         ClienteDTO clienteSeleccionado = (ClienteDTO) clientes.getSelectedItem();
         String idCliente = null;
@@ -173,6 +197,10 @@ public class pantalla_ventas_carrito extends JFrame {
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(WindowEvent evento) {
                 pantalla_ventas_carrito.this.setVisible(true);
@@ -182,6 +210,9 @@ public class pantalla_ventas_carrito extends JFrame {
         pantalla.setVisible(true);
     }
 
+    /**
+     * Carga clientes.
+     */
     private void cargarClientes() {
         try {
             for (ClienteDTO cliente : clienteServicios.consultarTodosLosClientes()) {
@@ -197,10 +228,22 @@ public class pantalla_ventas_carrito extends JFrame {
         }
     }
 
+    /**
+     * Configura combo clientes.
+     */
     private void configurarComboClientes() {
         clientes.setBackground(new Color(38, 38, 38));
         clientes.setForeground(Color.WHITE);
         clientes.setRenderer(new DefaultListCellRenderer() {
+            /**
+             * Devuelve el valor de list cell renderer component.
+             * @param lista valor de lista que se utilizará en la operación.
+             * @param valor valor de valor que se utilizará en la operación.
+             * @param indice valor de indice que se utilizará en la operación.
+             * @param seleccionado valor de seleccionado que se utilizará en la operación.
+             * @param tieneFoco valor de tiene foco que se utilizará en la operación.
+             * @return valor solicitado.
+             */
             @Override
             public Component getListCellRendererComponent(
                     JList<?> lista, Object valor, int indice,
@@ -219,6 +262,11 @@ public class pantalla_ventas_carrito extends JFrame {
         });
     }
 
+    /**
+     * Crea una etiqueta con el texto y el estilo indicados.
+     * @param texto texto que se va a procesar.
+     * @return componente visual creado.
+     */
     private JLabel etiqueta(String texto) {
         JLabel label = new JLabel(texto);
         label.setForeground(Color.WHITE);
@@ -226,6 +274,10 @@ public class pantalla_ventas_carrito extends JFrame {
         return label;
     }
 
+    /**
+     * Aplica al total y al descuento el estilo visual de la pantalla.
+     * @param label valor de label que se utilizará en la operación.
+     */
     private void estilizarValor(JLabel label) {
         label.setForeground(Color.WHITE);
         label.setOpaque(true);

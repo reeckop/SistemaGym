@@ -24,14 +24,26 @@ import java.util.List;
 public class ProductoServicios implements IProductoServicios {
     private final IUnitOfWorkFactory unidadDeTrabajoFactory;
 
+    /**
+     * Crea una instancia de producto servicios.
+     */
     public ProductoServicios() {
         this(UnitOfWorkFactory.obtenerInstancia());
     }
 
+    /**
+     * Crea una instancia de producto servicios.
+     * @param unidadDeTrabajoFactory valor de unidad de trabajo factory que se utilizará en la operación.
+     */
     public ProductoServicios(IUnitOfWorkFactory unidadDeTrabajoFactory) {
         this.unidadDeTrabajoFactory = java.util.Objects.requireNonNull(unidadDeTrabajoFactory);
     }
 
+    /**
+     * Registra producto.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void registrarProducto(ProductoDTO producto) throws NegocioException {
         validarProducto(producto);
@@ -48,6 +60,11 @@ public class ProductoServicios implements IProductoServicios {
         }
     }
 
+    /**
+     * Actualiza producto.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void actualizarProducto(ProductoDTO producto) throws NegocioException {
         validarProducto(producto);
@@ -65,6 +82,11 @@ public class ProductoServicios implements IProductoServicios {
         }
     }
 
+    /**
+     * Elimina producto.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public void eliminarProducto(String id) throws NegocioException {
         validarId(id);
@@ -81,6 +103,11 @@ public class ProductoServicios implements IProductoServicios {
         }
     }
 
+    /**
+     * Consulta todos los productos.
+     * @return lista con los resultados.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     @Override
     public List<ProductoDTO> consultarTodosLosProductos() throws NegocioException {
         IUnitOfWork unitOfWork = unidadDeTrabajoFactory.crear();
@@ -136,6 +163,10 @@ public class ProductoServicios implements IProductoServicios {
         }
     }
 
+    /**
+     * Obtiene los productos iniciales para el catálogo.
+     * @return lista con los resultados.
+     */
     private List<ProductoDTO> productosIniciales() {
         return List.of(
                 new ProductoDTO("671000000000000000000001", "Mancuernas ajustables", "Accesorios", 899, 12, "/gym/ventas/productos/mancuernas.png"),
@@ -147,6 +178,11 @@ public class ProductoServicios implements IProductoServicios {
         );
     }
 
+    /**
+     * Valida producto.
+     * @param producto valor de producto que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarProducto(ProductoDTO producto) throws NegocioException {
         if (producto == null) {
             throw new NegocioException("Los datos del producto son obligatorios.");
@@ -169,6 +205,11 @@ public class ProductoServicios implements IProductoServicios {
         }
     }
 
+    /**
+     * Valida id.
+     * @param id valor de id que se utilizará en la operación.
+     * @throws NegocioException si ocurre un error durante la operación.
+     */
     private void validarId(String id) throws NegocioException {
         if (id == null || id.isBlank()) {
             throw new NegocioException("El ID de producto es obligatorio.");

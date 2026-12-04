@@ -63,12 +63,20 @@ public class pantalla_cursos_agregar extends JFrame {
     private String rutaImagen = "/gym/ventas/productos/accesorios.jpg";
     private JLabel etiquetaImagen;
 
+    /**
+     * Crea una instancia de pantalla cursos agregar.
+     * @param pantallaAnterior valor de pantalla anterior que se utilizará en la operación.
+     * @param cursoServicios valor de curso servicios que se utilizará en la operación.
+     */
     public pantalla_cursos_agregar(pantalla_cursos_principal pantallaAnterior, ICursoServicios cursoServicios) {
         this.pantallaAnterior = pantallaAnterior;
         this.cursoServicios = cursoServicios;
         construirPantalla();
     }
 
+    /**
+     * Construye la interfaz y configura la pantalla.
+     */
     private void construirPantalla() {
         setTitle("Agregar curso");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -102,6 +110,10 @@ public class pantalla_cursos_agregar extends JFrame {
         etiquetaImagen = new JLabel("Imagen local del proyecto", JLabel.CENTER);
         etiquetaImagen.setForeground(Color.LIGHT_GRAY);
         botonImagen.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 seleccionarImagen();
@@ -116,12 +128,20 @@ public class pantalla_cursos_agregar extends JFrame {
         JButton botonAceptar = crearBoton("+ Aceptar");
         JButton botonVolver = crearBoton("Volver");
         botonAceptar.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 guardarCurso();
             }
         });
         botonVolver.addActionListener(new ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(ActionEvent evento) {
                 pantalla_cursos_agregar.this.dispose();
@@ -135,6 +155,9 @@ public class pantalla_cursos_agregar extends JFrame {
         fondo.add(acciones, BorderLayout.SOUTH);
     }
 
+    /**
+     * Configura selector disciplina.
+     */
     private void configurarSelectorDisciplina() {
         comboDisciplina.setEditable(true);
         comboDisciplina.setBackground(new Color(40, 40, 40));
@@ -150,6 +173,9 @@ public class pantalla_cursos_agregar extends JFrame {
         cargarDisciplinasGuardadas();
     }
 
+    /**
+     * Carga disciplinas guardadas.
+     */
     private void cargarDisciplinasGuardadas() {
         try {
             List<CursoDTO> cursos = cursoServicios.consultarTodosLosCursos();
@@ -166,6 +192,11 @@ public class pantalla_cursos_agregar extends JFrame {
         }
     }
 
+    /**
+     * Obtiene la disciplina indicada antes del separador del curso.
+     * @param nombreCurso valor de nombre curso que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private String extraerDisciplina(String nombreCurso) {
         int separador = nombreCurso.indexOf(" - ");
         if (separador > 0) {
@@ -174,6 +205,10 @@ public class pantalla_cursos_agregar extends JFrame {
         return nombreCurso.trim();
     }
 
+    /**
+     * Agrega disciplina si no existe.
+     * @param disciplina valor de disciplina que se utilizará en la operación.
+     */
     private void agregarDisciplinaSiNoExiste(String disciplina) {
         if (disciplina == null || disciplina.trim().isEmpty()) {
             return;
@@ -187,6 +222,10 @@ public class pantalla_cursos_agregar extends JFrame {
         comboDisciplina.addItem(disciplina.trim());
     }
 
+    /**
+     * Obtiene disciplina.
+     * @return texto resultante.
+     */
     private String obtenerDisciplina() {
         Object valor = comboDisciplina.getEditor().getItem();
         if (valor == null) {
@@ -202,6 +241,11 @@ public class pantalla_cursos_agregar extends JFrame {
         return disciplina;
     }
 
+    /**
+     * Normaliza texto.
+     * @param texto texto que se va a procesar.
+     * @return texto resultante.
+     */
     private String normalizarTexto(String texto) {
         if (texto == null) {
             return "";
@@ -213,6 +257,12 @@ public class pantalla_cursos_agregar extends JFrame {
         return sinAcentos.toLowerCase(Locale.ROOT);
     }
 
+    /**
+     * Agrega campo.
+     * @param panel valor de panel que se utilizará en la operación.
+     * @param texto texto que se va a procesar.
+     * @param campo valor de campo que se utilizará en la operación.
+     */
     private void agregarCampo(JPanel panel, String texto, Component campo) {
         JLabel etiqueta = new JLabel(texto);
         etiqueta.setForeground(Color.WHITE);
@@ -224,6 +274,11 @@ public class pantalla_cursos_agregar extends JFrame {
         panel.add(campo);
     }
 
+    /**
+     * Crea boton.
+     * @param texto texto que se va a procesar.
+     * @return componente visual creado.
+     */
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
         boton.setBackground(new Color(205, 0, 0));
@@ -231,6 +286,9 @@ public class pantalla_cursos_agregar extends JFrame {
         return boton;
     }
 
+    /**
+     * Selecciona imagen.
+     */
     private void seleccionarImagen() {
         JFileChooser selector = new JFileChooser();
         selector.setFileFilter(new FileNameExtensionFilter("Imágenes (PNG, JPG, GIF)", "png", "jpg", "jpeg", "gif"));
@@ -241,6 +299,9 @@ public class pantalla_cursos_agregar extends JFrame {
         }
     }
 
+    /**
+     * Guarda curso.
+     */
     private void guardarCurso() {
         try {
             String nombre = campoNombre.getText().trim();
@@ -300,6 +361,14 @@ public class pantalla_cursos_agregar extends JFrame {
         }
     }
 
+    /**
+     * Valida datos.
+     * @param precio valor de precio que se utilizará en la operación.
+     * @param cupo valor de cupo que se utilizará en la operación.
+     * @param fecha valor de fecha que se utilizará en la operación.
+     * @param horaInicio valor de hora inicio que se utilizará en la operación.
+     * @param horaFin valor de hora fin que se utilizará en la operación.
+     */
     private void validarDatos(double precio, int cupo, LocalDate fecha, LocalTime horaInicio, LocalTime horaFin) {
         if (precio <= 0 || cupo <= 0) {
             throw new IllegalArgumentException("Precio y cupo deben ser mayores que cero.");
@@ -316,6 +385,13 @@ public class pantalla_cursos_agregar extends JFrame {
     }
 
 
+    /**
+     * Crea horarios.
+     * @param fechaInicial valor de fecha inicial que se utilizará en la operación.
+     * @param horaInicio valor de hora inicio que se utilizará en la operación.
+     * @param horaFin valor de hora fin que se utilizará en la operación.
+     * @return lista con los resultados.
+     */
     private List<HorarioDTO> crearHorarios(LocalDate fechaInicial, LocalTime horaInicio, LocalTime horaFin) {
         List<HorarioDTO> horarios = new ArrayList<>();
         String diasSeleccionados = (String) comboDias.getSelectedItem();
@@ -332,6 +408,12 @@ public class pantalla_cursos_agregar extends JFrame {
         return horarios;
     }
 
+    /**
+     * Comprueba dia.
+     * @param seleccion valor de seleccion que se utilizará en la operación.
+     * @param diaSemana valor de dia semana que se utilizará en la operación.
+     * @return true si se cumple la condición; de lo contrario, false.
+     */
     private boolean coincideDia(String seleccion, int diaSemana) {
         if ("Lunes a Viernes".equals(seleccion)) {
             return diaSemana <= 5;
@@ -345,6 +427,10 @@ public class pantalla_cursos_agregar extends JFrame {
         return "Sábado y Domingo".equals(seleccion) && diaSemana >= 6;
     }
 
+    /**
+     * Guarda imagen local.
+     * @return texto resultante.
+     */
     private String guardarImagenLocal() {
         if (rutaImagen.startsWith("/gym/")) {
             return rutaImagen;
@@ -369,6 +455,10 @@ public class pantalla_cursos_agregar extends JFrame {
         }
     }
 
+    /**
+     * Muestra error.
+     * @param mensaje texto que se va a procesar.
+     */
     private void mostrarError(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "No se guardó el curso", JOptionPane.WARNING_MESSAGE);
     }

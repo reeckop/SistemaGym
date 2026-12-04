@@ -40,6 +40,11 @@ public class pantalla_membresias extends javax.swing.JFrame {
 
     private JPanel panel_membresias;
 
+    /**
+     * Crea una instancia de pantalla membresias.
+     * @param servicios valor de servicios que se utilizará en la operación.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     */
     public pantalla_membresias(IMembresiaServicios servicios, pantalla_principal pantallaPrincipal) {
         initComponents();
 
@@ -63,6 +68,9 @@ public class pantalla_membresias extends javax.swing.JFrame {
         cargarMembresias();
     }
     
+    /**
+     * Carga membresias.
+     */
     public void cargarMembresias() {
         panel_membresias.removeAll();
 
@@ -90,6 +98,11 @@ public class pantalla_membresias extends javax.swing.JFrame {
         panel_membresias.repaint();
     }
     
+    /**
+     * Crea tarjeta.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @return componente visual creado.
+     */
     private JPanel crearTarjeta(MembresiaDTO membresia) {
         JPanel tarjeta = new JPanel();
 
@@ -142,12 +155,20 @@ public class pantalla_membresias extends javax.swing.JFrame {
         editar.setMaximumSize(new Dimension(75, 17));
         
         editar.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evento) {
                 EditarMembresia pantalla = new EditarMembresia(membresiaServicios, pantalla_membresias.this, membresia);
                 pantalla_membresias.this.setVisible(false);
                 pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
                 pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                    /**
+                     * Maneja el cierre de la ventana.
+                     * @param evento evento que activa el método.
+                     */
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent evento) {
                         pantalla_membresias.this.setVisible(true);
@@ -170,6 +191,13 @@ public class pantalla_membresias extends javax.swing.JFrame {
         return tarjeta;
     }
 
+    /**
+     * Carga imagen membresia.
+     * @param ruta valor de ruta que se utilizará en la operación.
+     * @param ancho valor de ancho que se utilizará en la operación.
+     * @param alto valor de alto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     private ImageIcon cargarImagenMembresia(String ruta, int ancho, int alto) {
         if (ruta == null || ruta.isBlank()) {
             return null;
@@ -236,6 +264,10 @@ public class pantalla_membresias extends javax.swing.JFrame {
         btn_agregar_membresia.setForeground(new java.awt.Color(255, 255, 255));
         btn_agregar_membresia.setText("+ AGREGAR");
         btn_agregar_membresia.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_agregar_membresiaActionPerformed(evt);
             }
@@ -246,6 +278,10 @@ public class pantalla_membresias extends javax.swing.JFrame {
         btn_volver_membresia.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_membresia.setText("VOLVER");
         btn_volver_membresia.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_membresiaActionPerformed(evt);
             }
@@ -307,12 +343,20 @@ public class pantalla_membresias extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control agregar membresia.
+     * @param evt evento que activa el método.
+     */
     private void btn_agregar_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_agregar_membresiaActionPerformed
         pantalla_agregar_membresia pantalla = new pantalla_agregar_membresia(membresiaServicios, this);
 
         this.setVisible(false);
         pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Maneja el cierre de la ventana.
+             * @param evento evento que activa el método.
+             */
             @Override
             public void windowClosing(java.awt.event.WindowEvent evento) {
                 pantalla_membresias.this.setVisible(true);
@@ -322,6 +366,10 @@ public class pantalla_membresias extends javax.swing.JFrame {
         pantalla.setVisible(true);
     }//GEN-LAST:event_btn_agregar_membresiaActionPerformed
 
+    /**
+     * Atiende la acción del control volver membresia.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_membresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_membresiaActionPerformed
         this.dispose();
         if (pantallaPrincipal != null) {

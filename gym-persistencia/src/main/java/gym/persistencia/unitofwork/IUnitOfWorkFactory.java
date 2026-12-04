@@ -7,5 +7,9 @@ package gym.persistencia.unitofwork;
  */
 @FunctionalInterface
 public interface IUnitOfWorkFactory {
+    /**
+     * Crea la operación solicitada.
+     * @return resultado de la operación.
+     */
     IUnitOfWork crear();
 }

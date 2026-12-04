@@ -26,6 +26,11 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
     private final IClienteServicios clienteServicios;
     private final pantalla_principal pantallaPrincipal;
 
+    /**
+     * Crea una instancia de pantalla registro cliente.
+     * @param servicios valor de servicios que se utilizará en la operación.
+     * @param pantallaPrincipal valor de pantalla principal que se utilizará en la operación.
+     */
     public pantalla_registro_cliente(IClienteServicios servicios, pantalla_principal pantallaPrincipal) {
         initComponents();
 
@@ -40,6 +45,9 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
     }
     
     
+    /**
+     * Registra cliente.
+     */
     private void registrarCliente() {
         String nombre = campo_txt_nombre_registroN.getText().trim();
         String apellido = campo_txy_apellido_registroN.getText().trim();
@@ -85,6 +93,10 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
             this.setVisible(false);
             pantalla.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
             pantalla.addWindowListener(new java.awt.event.WindowAdapter() {
+                /**
+                 * Maneja el cierre de la ventana.
+                 * @param evento evento que activa el método.
+                 */
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent evento) {
                     pantalla_registro_cliente.this.setVisible(true);
@@ -98,6 +110,9 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Cierra el formulario y regresa a la pantalla anterior.
+     */
     private void volver() {
         this.dispose();
         if (pantallaPrincipal != null) {
@@ -180,6 +195,10 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
         btn_aceptar_registroN.setForeground(new java.awt.Color(255, 255, 255));
         btn_aceptar_registroN.setText("+ Aceptar");
         btn_aceptar_registroN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_aceptar_registroNActionPerformed(evt);
             }
@@ -190,6 +209,10 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
         btn_volver_registroN.setForeground(new java.awt.Color(255, 255, 255));
         btn_volver_registroN.setText("Volver");
         btn_volver_registroN.addActionListener(new java.awt.event.ActionListener() {
+            /**
+             * Procesa la acción realizada en el componente.
+             * @param evt evento que activa el método.
+             */
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_volver_registroNActionPerformed(evt);
             }
@@ -273,11 +296,19 @@ public class pantalla_registro_cliente extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Atiende la acción del control aceptar registro n.
+     * @param evt evento que activa el método.
+     */
     private void btn_aceptar_registroNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_aceptar_registroNActionPerformed
         registrarCliente();
 
     }//GEN-LAST:event_btn_aceptar_registroNActionPerformed
 
+    /**
+     * Atiende la acción del control volver registro n.
+     * @param evt evento que activa el método.
+     */
     private void btn_volver_registroNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volver_registroNActionPerformed
         volver();
     }//GEN-LAST:event_btn_volver_registroNActionPerformed

@@ -41,6 +41,12 @@ import java.util.List;
  */
 public class Mappers {
     // CLIENTE
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @param membresia valor de membresia que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Cliente convertirAEntidad(ClienteDTO dto, Membresia membresia) {
         if (dto == null) return null;
 
@@ -57,6 +63,11 @@ public class Mappers {
         return entidad;
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static ClienteDTO convertirADTO(Cliente entidad) {
         if (entidad == null) return null;
 
@@ -77,6 +88,11 @@ public class Mappers {
     }
 
     // BENEFICIO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Beneficio convertirAEntidad(BeneficioDTO dto) {
         if (dto == null) return null;
 
@@ -88,6 +104,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static BeneficioDTO convertirADTO(Beneficio entidad) {
         if (entidad == null) return null;
 
@@ -100,6 +121,11 @@ public class Mappers {
     }
 
     // HORARIO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Horario convertirAEntidad(HorarioDTO dto) {
         if (dto == null) return null;
 
@@ -111,6 +137,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static HorarioDTO convertirADTO(Horario entidad) {
         if (entidad == null) return null;
 
@@ -123,6 +154,11 @@ public class Mappers {
     }
 
     // MEMBRESIA
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Membresia convertirAEntidad(MembresiaDTO dto) {
         if (dto == null) return null;
 
@@ -156,6 +192,11 @@ public class Mappers {
         return entidad;
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static MembresiaDTO convertirADTO(Membresia entidad) {
         if (entidad == null) return null;
 
@@ -182,6 +223,11 @@ public class Mappers {
     }
 
     // CURSO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Curso convertirAEntidad(CursoDTO dto) {
         if (dto == null) return null;
 
@@ -208,6 +254,11 @@ public class Mappers {
         return entidad;
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static CursoDTO convertirADTO(Curso entidad) {
         if (entidad == null) return null;
 
@@ -232,6 +283,12 @@ public class Mappers {
     }
 
     // INSCRIPCION
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Inscripcion convertirAEntidad(InscripcionDTO dto, Cliente cliente) {
         if (dto == null) return null;
 
@@ -255,6 +312,11 @@ public class Mappers {
         return entidad;
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static InscripcionDTO convertirADTO(Inscripcion entidad) {
         if (entidad == null) return null;
 
@@ -268,6 +330,12 @@ public class Mappers {
     }
 
     // REGISTRO DE INGRESO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static RegistroIngreso convertirAEntidad(RegistroIngresoDTO dto, Cliente cliente) {
         if (dto == null) return null;
 
@@ -280,6 +348,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static RegistroIngresoDTO convertirADTO(RegistroIngreso entidad) {
         if (entidad == null) return null;
 
@@ -293,6 +366,11 @@ public class Mappers {
     }
 
     // PRODUCTO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Producto convertirAEntidad(ProductoDTO dto) {
         if (dto == null) return null;
 
@@ -306,6 +384,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static ProductoDTO convertirADTO(Producto entidad) {
         if (entidad == null) return null;
 
@@ -320,6 +403,11 @@ public class Mappers {
     }
 
     // METODO DE PAGO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static MetodoPago convertirAEntidad(MetodoPagoDTO dto) {
         if (dto == null) return null;
 
@@ -329,6 +417,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static MetodoPagoDTO convertirADTO(MetodoPago entidad) {
         if (entidad == null) return null;
 
@@ -339,6 +432,11 @@ public class Mappers {
     }
 
     // PAGO
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Pago convertirAEntidad(PagoDTO dto) {
         if (dto == null) return null;
 
@@ -351,6 +449,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static PagoDTO convertirADTO(Pago entidad) {
         if (entidad == null) return null;
 
@@ -364,6 +467,11 @@ public class Mappers {
     }
 
     // DETALLE DE VENTA
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static DetalleVenta convertirAEntidad(DetalleVentaDTO dto) {
         if (dto == null) return null;
 
@@ -375,6 +483,11 @@ public class Mappers {
         );
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static DetalleVentaDTO convertirADTO(DetalleVenta entidad) {
         if (entidad == null) return null;
 
@@ -387,6 +500,12 @@ public class Mappers {
     }
 
     // VENTA
+    /**
+     * Convierte aentidad.
+     * @param dto valor de dto que se utilizará en la operación.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Venta convertirAEntidad(VentaDTO dto, Cliente cliente) {
         if (dto == null) return null;
 
@@ -415,6 +534,11 @@ public class Mappers {
         return entidad;
     }
 
+    /**
+     * Convierte adto.
+     * @param entidad valor de entidad que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static VentaDTO convertirADTO(Venta entidad) {
         if (entidad == null) return null;
 
@@ -448,6 +572,12 @@ public class Mappers {
         return dto;
     }
 
+    /**
+     * Convierte adto.
+     * @param compra valor de compra que se utilizará en la operación.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static VentaDTO convertirADTO(CompraMembresia compra, Cliente cliente) {
         PagoDTO pago = convertirADTO(compra.getPago());
         var dto = new VentaDTO(compra.getIdCompra(), pago.getFechaHora(), pago.getMonto(), 0,
@@ -458,12 +588,22 @@ public class Mappers {
         return dto;
     }
 
+    /**
+     * Combina el nombre y el apellido del cliente.
+     * @param cliente valor de cliente que se utilizará en la operación.
+     * @return texto resultante.
+     */
     private static String nombreCompleto(Cliente cliente) {
         return (java.util.Objects.toString(cliente.getNombre(), "") + " "
                 + java.util.Objects.toString(cliente.getApellido(), "")).strip();
     }
 
     // EMPLEADO
+    /**
+     * Convierte aentidad.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @return resultado de la operación.
+     */
     public static Empleado convertirAEntidad(EmpleadoDTO empleado) {
         Empleado entidad = new Empleado();
 
@@ -479,6 +619,11 @@ public class Mappers {
         return entidad;
     }
 
+    /**
+     * Convierte adto.
+     * @param empleado valor de empleado que se utilizará en la operación.
+     * @return objeto con los datos obtenidos.
+     */
     public static EmpleadoDTO convertirADTO(Empleado empleado) {
         EmpleadoDTO dto = new EmpleadoDTO();
 

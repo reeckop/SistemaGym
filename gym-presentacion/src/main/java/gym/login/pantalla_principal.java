@@ -387,7 +387,13 @@ public class pantalla_principal extends javax.swing.JFrame {
      * @param evt evento que activa el método.
      */
     private void btn_notificacionesActionPerformed(java.awt.event.ActionEvent evt) {
-
+        String notificaciones = """
+                • Membresía: tu membresía vence pronto.
+                • Cursos: tienes una clase programada para mañana.
+                • Pagos: recibimos tu pago de membresía.
+                """;
+        javax.swing.JOptionPane.showMessageDialog(this, notificaciones.stripTrailing(),
+                "Notificaciones simuladas", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
 
   
